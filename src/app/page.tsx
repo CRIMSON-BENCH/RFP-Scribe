@@ -70,11 +70,28 @@ const testimonials = [
 
 const pricingPlans = [
   {
-    name: "Pay-Per-Proposal",
-    price: "$29",
-    period: "/proposal",
+    name: "Free Trial",
+    price: "$0",
+    period: "",
+    subtitle: "Your first draft is on us.",
+    description: "Sign up, search RFPs, and generate one full proposal — free. No card required.",
+    features: [
+      "1 free proposal draft",
+      "Match-score before you draft",
+      "Word & PDF export",
+      "Full SAM.gov search access",
+      "No credit card required",
+    ],
+    cta: "Get your free draft",
+    href: "/signup",
+    popular: false,
+  },
+  {
+    name: "Pay-Per-Draft",
+    price: "$2",
+    period: "/draft",
     subtitle: "No subscription. Just win.",
-    description: "Found an RFP worth chasing? Pay $29, get a full draft, walk away.",
+    description: "Need another draft? Two bucks. No commitment, no card stored.",
     features: [
       "1 complete proposal draft",
       "Match-score before you pay",
@@ -82,18 +99,18 @@ const pricingPlans = [
       "Search & start before paying",
       "No recurring charges",
     ],
-    cta: "Buy a single draft — $29",
+    cta: "Buy a draft — $2",
     href: "/signup",
     popular: false,
   },
   {
     name: "Solo",
-    price: "$49",
+    price: "$19",
     period: "/mo",
     subtitle: "For freelance grant writers",
-    description: "Land your first 5 clients without drowning in deadlines.",
+    description: "Cheaper than 10 pay-per-drafts. One Brain, all your proposals.",
     features: [
-      "5 proposals / month",
+      "10 proposals / month",
       "1 Company Brain profile",
       "Word & PDF export",
       "Match-score on every RFP",
@@ -105,12 +122,12 @@ const pricingPlans = [
   },
   {
     name: "Pro",
-    price: "$99",
+    price: "$49",
     period: "/mo",
     subtitle: "For full-time consultants",
-    description: "Bid on everything that fits — skip what doesn't.",
+    description: "Unlimited drafts, custom voice, everything serious bidders need.",
     features: [
-      "15 proposals / month",
+      "Unlimited proposals",
       "2 Company Brain profiles",
       "Custom AI tone of voice",
       "Priority generation queue",
@@ -121,24 +138,6 @@ const pricingPlans = [
     href: "/signup?plan=pro",
     popular: true,
   },
-  {
-    name: "Agency",
-    price: "$299",
-    period: "/mo",
-    subtitle: "For boutique agencies & non-profits",
-    description: "Run a full proposal pipeline across multiple clients.",
-    features: [
-      "Unlimited proposals",
-      "5 Company Brain profiles",
-      "Multi-client switching",
-      "Pipeline value dashboard",
-      "Priority queue + support",
-      "Reviewer rubric scoring",
-    ],
-    cta: "Start Agency",
-    href: "/signup?plan=agency",
-    popular: false,
-  },
 ];
 
 const faqs = [
@@ -147,8 +146,8 @@ const faqs = [
     a: "Yes. Search live SAM.gov RFPs, save one to your workspace, and see a match-score and outline — all free. You only pay when you want the full generated draft.",
   },
   {
-    q: "When does the $29 pay-per-proposal make sense?",
-    a: "If you bid occasionally — a few proposals a year — or want to test the engine on a real RFP before subscribing. No commitment, no card stored.",
+    q: "Why is it only $2 per draft?",
+    a: "We want you to try it on real RFPs without thinking twice. At $2, just use it. If you're doing more than a few a month, Solo ($19/mo for 10 drafts) saves you money.",
   },
   {
     q: "What counts as a proposal generation?",
@@ -239,7 +238,7 @@ export default function Home() {
                   href="/pricing"
                   className="rounded-lg border border-border-light px-8 py-3.5 text-center text-base font-semibold text-navy transition hover:bg-gray-50 dark:border-border-dark dark:text-white dark:hover:bg-navy-light/30"
                 >
-                  or buy one proposal for $29 &rarr;
+                  or buy one draft for $2 &rarr;
                 </Link>
               </div>
 
@@ -431,7 +430,7 @@ export default function Home() {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-gray-600 dark:text-gray-300">
               Search live federal RFPs and see a match-scored outline for free.
-              Then choose: pay just for a single proposal at <strong className="text-navy dark:text-white">$29</strong>, or subscribe.
+              Then choose: pay just <strong className="text-navy dark:text-white">$2 per draft</strong>, or subscribe from $19/mo.
             </p>
           </div>
 

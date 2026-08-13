@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: {
+    default: "RFP Scribe — AI Proposal Engine for Government Contracts",
+    template: "%s | RFP Scribe",
+  },
+  description:
+    "Search live federal RFPs on SAM.gov, score the fit against your Company Brain, and generate winning proposals in minutes. Start free — pay $29 per draft.",
+  metadataBase: new URL("https://www.rfpscribe.com"),
+  openGraph: {
+    type: "website",
+    siteName: "RFP Scribe",
+    title: "RFP Scribe — AI Proposal Engine for Government Contracts",
+    description:
+      "Search live federal RFPs, score fit, and generate winning proposals in minutes.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RFP Scribe — AI Proposal Engine for Government Contracts",
+    description:
+      "Search live federal RFPs, score fit, and generate winning proposals in minutes.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className="h-full antialiased">
+      <body className="flex min-h-full flex-col bg-warm dark:bg-navy-dark">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Federal Government Contracts by Agency & State",
   description:
-    "Browse federal contract opportunities by agency and state. Find RFPs from DHS, DOD, NASA, HHS, VA, and 20+ agencies across all 50 states.",
+    "Browse federal contract opportunities by agency and state. Find RFPs from DHS, DOD, NASA, HHS, VA, and 70+ agencies across all 50 states.",
 };
 
 export default function WinHub() {
@@ -31,25 +31,22 @@ export default function WinHub() {
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {agencies.map((agency) => (
-              <div key={agency.code} className="rounded-lg border border-border-light bg-white p-4 dark:border-border-dark dark:bg-surface-dark">
-                <h3 className="font-semibold text-navy dark:text-white">{agency.shortName}</h3>
+              <div key={agency.abbreviation} className="rounded-lg border border-border-light bg-white p-4 dark:border-border-dark dark:bg-surface-dark">
+                <h3 className="font-semibold text-navy dark:text-white">{agency.abbreviation}</h3>
                 <p className="mt-1 text-xs text-gray-500">{agency.name}</p>
                 <div className="mt-3 flex flex-wrap gap-1">
                   {states.slice(0, 5).map((state) => (
                     <Link
                       key={state.code}
-                      href={`/win/${agency.code}-contracts-${state.slug}`}
+                      href={`/win/${agency.abbreviation.toLowerCase()}-contracts-${state.slug}`}
                       className="text-xs text-slate hover:underline dark:text-slate-light"
                     >
                       {state.code}
                     </Link>
                   ))}
-                  <Link
-                    href={`#${agency.code}-states`}
-                    className="text-xs text-gray-400 hover:text-slate"
-                  >
+                  <span className="text-xs text-gray-400">
                     +{states.length - 5} more
-                  </Link>
+                  </span>
                 </div>
               </div>
             ))}
@@ -70,11 +67,11 @@ export default function WinHub() {
                 <div className="mt-3 flex flex-wrap gap-1">
                   {agencies.slice(0, 6).map((agency) => (
                     <Link
-                      key={agency.code}
-                      href={`/win/${agency.code}-contracts-${state.slug}`}
+                      key={agency.abbreviation}
+                      href={`/win/${agency.abbreviation.toLowerCase()}-contracts-${state.slug}`}
                       className="text-xs text-slate hover:underline dark:text-slate-light"
                     >
-                      {agency.shortName}
+                      {agency.abbreviation}
                     </Link>
                   ))}
                   <span className="text-xs text-gray-400">+{agencies.length - 6} more</span>

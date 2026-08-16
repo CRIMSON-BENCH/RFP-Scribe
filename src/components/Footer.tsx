@@ -8,23 +8,27 @@ const footerSections = [
       { label: "Pricing", href: "/pricing" },
       { label: "How It Works", href: "/how-it-works" },
       { label: "Templates", href: "/templates" },
+      { label: "Compare Tools", href: "/compare" },
     ],
   },
   {
     title: "Federal Contracts",
     links: [
-      { label: "Browse by Agency", href: "/win" },
+      { label: "Browse by Agency", href: "/agencies" },
       { label: "Browse by NAICS", href: "/naics" },
       { label: "Browse by Industry", href: "/industries" },
-      { label: "RFP Glossary", href: "/glossary" },
+      { label: "Contract Vehicles", href: "/contract-vehicles" },
+      { label: "Set-Asides", href: "/set-asides" },
     ],
   },
   {
     title: "Resources",
     links: [
       { label: "Guides", href: "/guides" },
-      { label: "SAM.gov Search", href: "/signup" },
-      { label: "Company Brain", href: "/features#company-brain" },
+      { label: "RFP Glossary", href: "/glossary" },
+      { label: "FAR Reference", href: "/far" },
+      { label: "Certifications", href: "/certifications" },
+      { label: "Free Tools", href: "/tools" },
     ],
   },
   {
@@ -73,7 +77,7 @@ export default function Footer() {
 
         <div className="mt-12 border-t border-border-light pt-8 dark:border-border-dark">
           <p className="text-center text-xs text-gray-400 dark:text-gray-500">
-            &copy; {new Date().getFullYear()} RFP Scribe. All rights reserved.
+            &copy; {new Date().getFullYear()} RFP Scribe. All rights reserved. RFP Scribe is not affiliated with or endorsed by any federal agency. Content is for informational purposes only and does not constitute legal, financial, or procurement advice.
           </p>
         </div>
       </div>

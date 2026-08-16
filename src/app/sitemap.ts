@@ -5,6 +5,13 @@ import { getAllIndustrySlugs } from "@/data/industries";
 import { getAllTemplateSlugs } from "@/data/templates";
 import { getAllGlossarySlugs } from "@/data/glossary";
 import { getAllGuideSlugs } from "@/data/guides";
+import { getAllAgencySlugs } from "@/data/agencies";
+import { getAllCertificationSlugs } from "@/data/certifications";
+import { getAllContractVehicleSlugs } from "@/data/contract-vehicles";
+import { getAllSetAsideSlugs } from "@/data/set-asides";
+import { getAllFarClauseSlugs } from "@/data/far-clauses";
+import { getAllComparisonSlugs } from "@/data/comparisons";
+import { getAllToolPageSlugs } from "@/data/tools-pages";
 
 const BASE = "https://www.rfpscribe.com";
 
@@ -22,6 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/templates`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/glossary`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/guides`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/agencies`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/certifications`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/contract-vehicles`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/set-asides`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/far`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/tools`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
@@ -68,6 +82,55 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  const agencyPages: MetadataRoute.Sitemap = getAllAgencySlugs().map((slug) => ({
+    url: `${BASE}/agencies/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  const certPages: MetadataRoute.Sitemap = getAllCertificationSlugs().map((slug) => ({
+    url: `${BASE}/certifications/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  const vehiclePages: MetadataRoute.Sitemap = getAllContractVehicleSlugs().map((slug) => ({
+    url: `${BASE}/contract-vehicles/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  const setAsidePages: MetadataRoute.Sitemap = getAllSetAsideSlugs().map((slug) => ({
+    url: `${BASE}/set-asides/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  const farPages: MetadataRoute.Sitemap = getAllFarClauseSlugs().map((slug) => ({
+    url: `${BASE}/far/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  const comparePages: MetadataRoute.Sitemap = getAllComparisonSlugs().map((slug) => ({
+    url: `${BASE}/compare/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  const toolPages: MetadataRoute.Sitemap = getAllToolPageSlugs().map((slug) => ({
+    url: `${BASE}/tools/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
   return [
     ...staticPages,
     ...winPages,
@@ -76,5 +139,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...templatePages,
     ...glossaryPages,
     ...guidePages,
+    ...agencyPages,
+    ...certPages,
+    ...vehiclePages,
+    ...setAsidePages,
+    ...farPages,
+    ...comparePages,
+    ...toolPages,
   ];
 }

@@ -229,7 +229,79 @@ Create `/api-access` with:
 - "Join Waitlist" form → saves to api_waitlist table
 - Add footer link
 
-## PART 8: PRICING PAGE UPDATE
+## PART 8: ADDITIONAL MONETIZATION FEATURES
+
+### Feature A: Teaming Partner Marketplace
+Create a `/teaming` page where contractors can post their capabilities and find teaming partners for large contracts.
+
+**Database — `teaming_profiles` table:**
+- id (uuid, primary key)
+- user_id (references auth.users)
+- company_name, cage_code, uei_number (text)
+- naics_codes (text[]), certifications (text[])
+- capabilities_summary (text)
+- looking_for (text) — what kind of partner they need
+- past_performance_summary (text)
+- contact_email (text)
+- is_active (boolean, default true)
+- created_at
+
+**Pricing:**
+- Free: View listings only (no posting)
+- Solo/Pro: 1 active listing
+- Agency: 5 active listings
+- Featured listing: $29/mo (shown at top of results)
+
+### Feature B: RFP Source Document Upload Credits
+Let users upload their own RFP documents (PDF/DOCX) for AI analysis beyond the free tier.
+
+**Pricing:**
+- Free: 1 upload (first RFP free)
+- Solo: 5 uploads/mo
+- Pro: 20 uploads/mo
+- Agency: Unlimited
+- Additional uploads: $3 each
+
+### Feature C: Proposal Template Marketplace
+Let Agency-tier users sell their custom proposal templates to other users.
+
+**Database — `template_marketplace` table:**
+- id (uuid, primary key)
+- seller_id (references auth.users)
+- title, description (text)
+- category (text), naics_codes (text[])
+- price (integer, in cents) — $5-$99
+- download_count (integer, default 0)
+- rating (decimal, nullable)
+- is_active (boolean, default true)
+- created_at
+
+**Revenue:** RFP Scribe takes 30% commission on each sale.
+
+### Feature D: Referral Program
+Add a referral system in the dashboard.
+
+**Database — `referrals` table:**
+- id (uuid, primary key)
+- referrer_id (references auth.users)
+- referred_email (text)
+- referred_user_id (uuid, nullable, references auth.users)
+- status (text) — "invited", "signed_up", "converted"
+- reward_type (text) — "credit" or "commission"
+- reward_amount (integer, default 0)
+- created_at, converted_at
+
+**Pricing:** Referrer gets $5 credit per paying signup OR 20% of first month's subscription. Add "Referral" tab in dashboard with unique referral link and stats.
+
+### Feature E: White-Label Reports
+Let users generate branded PDF reports with their company logo for client-facing deliverables.
+
+**Pricing:**
+- $4 per branded report (one-time)
+- Agency plan: 10 branded reports/mo included
+- Add as option when generating any proposal or bid score
+
+## PART 9: PRICING PAGE UPDATE
 
 Update /pricing to show the new features included in each plan. Add rows for:
 - Company Brains (0 / 1 / 2 / 5)
@@ -237,14 +309,17 @@ Update /pricing to show the new features included in each plan. Add rows for:
 - Compliance Matrices (0 / 1 / 3 / Unlimited)
 - Saved Alerts (1 / 3 / 10 / Unlimited)
 - Expert Reviews (0 / 0 / 0 / 2/mo)
+- RFP Uploads (1 / 5 / 20 / Unlimited)
+- Teaming Listings (0 / 1 / 1 / 5)
+- Branded Reports (0 / 0 / 0 / 10/mo)
 
-## PART 9: FOOTER UPDATE
+## PART 10: FOOTER UPDATE
 
-Add new columns/links:
-- Resources: Templates, Guides, Glossary, FAR Reference
-- Discover: Industries, NAICS Codes, Agencies, Contract Vehicles
-- Tools: SAM.gov Search, Bid Scorer, Compliance Matrix, Compare Tools
-- Company: Pricing, API Access, Privacy, Terms
+The footer has already been updated in the repo with new columns. Just make sure it renders correctly with TanStack routing. The footer links to:
+- Product: Features, Pricing, How It Works, Templates, Compare Tools
+- Federal Contracts: Agencies, NAICS Codes, Industries, Contract Vehicles, Set-Asides
+- Resources: Guides, Glossary, FAR Reference, Certifications, Free Tools
+- Company: Privacy, Terms, Contact
 
 ## DO NOT MODIFY
 

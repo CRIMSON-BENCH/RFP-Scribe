@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { comparisons } from "@/data/comparisons";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "RFP Scribe vs Competitors — See the Difference",
@@ -47,6 +48,16 @@ export default function CompareHub() {
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Why Contractors Switch to RFP Scribe"
+        subheadline="AI-powered services you won't find anywhere else."
+        services={[
+          { name: "First Draft Free", price: "$0", desc: "Generate a full compliance-mapped proposal draft — no card needed.", href: "/signup" },
+          { name: "Competitive Intelligence", price: "$20", desc: "See who wins contracts in your space and their pricing patterns.", href: "/services/competitive-intelligence" },
+          { name: "Priority Processing", price: "$5", desc: "Skip the queue and get drafts in under 2 minutes.", href: "/services/priority-processing" },
+        ]}
+      />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { industries } from "@/data/industries";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "Government Contracts by Industry",
@@ -37,6 +38,16 @@ export default function IndustriesHub() {
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Industry-Specific AI Tools"
+        subheadline="From intelligence to proposals — tools built for government contractors."
+        services={[
+          { name: "Competitive Intelligence", price: "$20", desc: "Market analysis for any industry in the federal space.", href: "/services/competitive-intelligence" },
+          { name: "Solicitation Monitor", price: "$12/mo", desc: "Automated alerts for new RFPs in your industry.", href: "/services/solicitation-monitor" },
+          { name: "Past Performance Writer", price: "$5", desc: "Narrative-ready past performance for your industry wins.", href: "/services/past-performance-writer" },
+        ]}
+      />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { certifications } from "@/data/certifications";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "Small Business Certifications for Government Contracting — RFP Scribe",
@@ -52,6 +53,16 @@ export default function CertificationsHub() {
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Put Your Certifications to Work"
+        subheadline="AI tools that help certified businesses compete and win set-aside contracts."
+        services={[
+          { name: "Capability Statement", price: "$10", desc: "Professional cap statements that highlight your certifications.", href: "/services/capability-statement-generator" },
+          { name: "Past Performance Writer", price: "$5", desc: "Write CPARS-ready narratives that prove your certified track record.", href: "/services/past-performance-writer" },
+          { name: "Proposal Draft", price: "$2", desc: "Generate a full proposal draft from any RFP in minutes.", href: "/signup" },
+        ]}
+      />
     </>
   );
 }

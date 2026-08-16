@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTemplate, getAllTemplateSlugs, templates } from "@/data/templates";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllTemplateSlugs().map((slug) => ({ slug }));
@@ -97,6 +98,16 @@ export default async function TemplateDetail({ params }: { params: Promise<{ slu
           </div>
         </section>
       )}
+
+      <ServiceUpsell
+        headline="Beyond Templates"
+        subheadline="Let AI generate custom, compliance-mapped content — not just fill-in-the-blank."
+        services={[
+          { name: "Proposal Draft", price: "$2", desc: "AI generates a full proposal from your RFP — not a template.", href: "/signup" },
+          { name: "Past Performance Writer", price: "$5", desc: "Custom narratives, not generic templates, for each contract.", href: "/services/past-performance-writer" },
+          { name: "Boilerplate Library", price: "$9/mo", desc: "500+ pre-written sections you can customize and reuse.", href: "/services/boilerplate-library" },
+        ]}
+      />
 
       <section className="bg-navy py-12 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">

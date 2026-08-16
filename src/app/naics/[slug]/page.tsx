@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getNaicsPage, getAllNaicsSlugs, naicsPages } from "@/data/naics-pages";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllNaicsSlugs().map((slug) => ({ slug }));
@@ -95,6 +96,16 @@ export default async function NaicsDetail({ params }: { params: Promise<{ slug: 
           )}
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Win Contracts in Your NAICS Code"
+        subheadline="AI-powered tools built for contractors competing in your industry."
+        services={[
+          { name: "Competitive Intelligence", price: "$20", desc: "See who wins contracts under this NAICS code and their pricing.", href: "/services/competitive-intelligence" },
+          { name: "Solicitation Monitor", price: "$12/mo", desc: "Get alerts when new RFPs are posted under this NAICS code.", href: "/services/solicitation-monitor" },
+          { name: "Proposal Draft", price: "$2", desc: "Generate a full proposal from any solicitation in this space.", href: "/signup" },
+        ]}
+      />
 
       <section className="bg-navy py-16 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">

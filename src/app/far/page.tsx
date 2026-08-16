@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getFarClausesByCategory } from "@/data/far-clauses";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "FAR & DFARS Clause Reference — RFP Scribe",
@@ -50,6 +51,16 @@ export default function FarHub() {
           ))}
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="From Clauses to Compliance"
+        subheadline="AI tools that turn FAR knowledge into winning, compliant proposals."
+        services={[
+          { name: "Compliance Scan", price: "$2", desc: "Cross-reference your proposal against every stated requirement.", href: "/services/compliance-readability-scan" },
+          { name: "Source Selection Simulator", price: "$8", desc: "Simulate how evaluators score your proposal against criteria.", href: "/services/source-selection-simulator" },
+          { name: "Boilerplate Library", price: "$9/mo", desc: "500+ pre-written, FAR-compliant proposal sections.", href: "/services/boilerplate-library" },
+        ]}
+      />
     </>
   );
 }

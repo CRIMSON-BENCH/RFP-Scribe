@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { contractVehicles } from "@/data/contract-vehicles";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "Government Contract Vehicles — RFP Scribe",
@@ -50,6 +51,16 @@ export default function ContractVehiclesHub() {
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Win More Task Orders"
+        subheadline="AI-powered tools to help you compete on any contract vehicle."
+        services={[
+          { name: "Pricing Volume Builder", price: "$10", desc: "Compliant B-1/B-2 pricing tables with loaded labor rates.", href: "/services/pricing-volume-builder" },
+          { name: "Incumbent Tracker", price: "$29/mo", desc: "Track current contract holders and recompete dates.", href: "/services/incumbent-tracker" },
+          { name: "Proposal Draft", price: "$2", desc: "Full AI proposal draft from any task order RFP.", href: "/signup" },
+        ]}
+      />
     </>
   );
 }

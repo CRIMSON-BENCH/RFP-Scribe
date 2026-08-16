@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getFarClause, getAllFarClauseSlugs, farClauses } from "@/data/far-clauses";
 import Disclaimer from "@/components/Disclaimer";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllFarClauseSlugs().map((clause) => ({ clause }));
@@ -102,6 +103,16 @@ export default async function FarClauseDetail({ params }: { params: Promise<{ cl
           </div>
         </section>
       )}
+
+      <ServiceUpsell
+        headline="Stay Compliant, Win More"
+        subheadline="AI tools that check your proposal against FAR requirements automatically."
+        services={[
+          { name: "Compliance & Readability Scan", price: "$2", desc: "Verify every FAR requirement is addressed in your proposal.", href: "/services/compliance-readability-scan" },
+          { name: "RFP Plain-English Summary", price: "$3", desc: "Translate dense solicitations with FAR references into actionable checklists.", href: "/services/rfp-plain-english-summary" },
+          { name: "Contract Mod Writer", price: "$10", desc: "Generate compliant modification requests with proper FAR citations.", href: "/services/contract-modification-writer" },
+        ]}
+      />
 
       <Disclaimer />
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getIndustry, getAllIndustrySlugs, industries } from "@/data/industries";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllIndustrySlugs().map((slug) => ({ slug }));
@@ -108,6 +109,16 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Win More Contracts in Your Industry"
+        subheadline="AI-powered tools tailored to government contractors in your sector."
+        services={[
+          { name: "Competitive Intelligence", price: "$20", desc: "See who wins contracts in your industry and their pricing patterns.", href: "/services/competitive-intelligence" },
+          { name: "Capability Statement", price: "$10", desc: "Generate a professional cap statement highlighting your industry expertise.", href: "/services/capability-statement-generator" },
+          { name: "Proposal Draft", price: "$2", desc: "Full AI proposal draft from any solicitation in your industry.", href: "/signup" },
+        ]}
+      />
 
       <section className="bg-navy py-12 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">

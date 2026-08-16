@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getGuide, getAllGuideSlugs, guides } from "@/data/guides";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllGuideSlugs().map((slug) => ({ slug }));
@@ -66,6 +67,16 @@ export default async function GuideDetail({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       )}
+
+      <ServiceUpsell
+        headline="Put This Guide Into Practice"
+        subheadline="AI tools that do the work this guide teaches you about."
+        services={[
+          { name: "Proposal Draft", price: "$2", desc: "Apply what you've learned — generate a full AI proposal from any RFP.", href: "/signup" },
+          { name: "Source Selection Simulator", price: "$8", desc: "Test how evaluators would score your proposal.", href: "/services/source-selection-simulator" },
+          { name: "GovCon Masterclass", price: "From $99", desc: "Go deeper with structured video courses and certification.", href: "/services/govcon-masterclass" },
+        ]}
+      />
 
       <section className="bg-navy py-12 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">

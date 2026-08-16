@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAgency, getAllAgencySlugs } from "@/data/agencies";
 import Disclaimer from "@/components/Disclaimer";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllAgencySlugs().map((slug) => ({ slug }));
@@ -111,6 +112,16 @@ export default async function AgencyDetail({ params }: { params: Promise<{ slug:
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline={`Win More ${agency.abbreviation} Contracts`}
+        subheadline={`AI-powered tools to help you compete for ${agency.name} opportunities.`}
+        services={[
+          { name: "Competitive Intelligence", price: "$20", desc: "See who else wins contracts at this agency and their pricing patterns.", href: "/services/competitive-intelligence" },
+          { name: "Incumbent Tracker", price: "$29/mo", desc: "Know when current contracts recompete so you can position early.", href: "/services/incumbent-tracker" },
+          { name: "Source Selection Simulator", price: "$8", desc: "Test how evaluators would score your proposal before you submit.", href: "/services/source-selection-simulator" },
+        ]}
+      />
 
       <Disclaimer />
 

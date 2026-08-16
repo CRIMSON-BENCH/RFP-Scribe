@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getComparison, getAllComparisonSlugs } from "@/data/comparisons";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllComparisonSlugs().map((slug) => ({ slug }));
@@ -177,6 +178,16 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="See RFP Scribe in Action"
+        subheadline="Try the AI-powered tools that set us apart from the competition."
+        services={[
+          { name: "Free Proposal Draft", price: "Free", desc: "Generate your first full proposal draft — on the house.", href: "/signup" },
+          { name: "Source Selection Simulator", price: "$8", desc: "Test how your proposal would score against evaluation criteria.", href: "/services/source-selection-simulator" },
+          { name: "Bulk Credit Packs", price: "From $75", desc: "50-250 draft credits at up to 50% off. Credits never expire.", href: "/services/bulk-credit-packs" },
+        ]}
+      />
 
       <section className="bg-navy py-12 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">

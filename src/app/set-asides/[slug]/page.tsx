@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getSetAside, getAllSetAsideSlugs, setAsides } from "@/data/set-asides";
 import Disclaimer from "@/components/Disclaimer";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllSetAsideSlugs().map((slug) => ({ slug }));
@@ -132,6 +133,16 @@ export default async function SetAsideDetail({ params }: { params: Promise<{ slu
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Win More Set-Aside Contracts"
+        subheadline="AI-powered tools built for small businesses competing in set-aside procurements."
+        services={[
+          { name: "Capability Statement", price: "$10", desc: "Professional cap statement highlighting your set-aside eligibility.", href: "/services/capability-statement-generator" },
+          { name: "Competitive Intelligence", price: "$20", desc: "See who else competes for set-aside contracts in your NAICS.", href: "/services/competitive-intelligence" },
+          { name: "Proposal Draft", price: "$2", desc: "Generate a full proposal from any set-aside solicitation.", href: "/signup" },
+        ]}
+      />
 
       <Disclaimer />
 

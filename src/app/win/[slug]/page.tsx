@@ -5,6 +5,7 @@ import { getWinPage, getAllWinSlugs } from "@/data/win-pages";
 import { agencies } from "@/data/agencies";
 import { states } from "@/data/states";
 import Disclaimer from "@/components/Disclaimer";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllWinSlugs().map((slug) => ({ slug }));
@@ -186,6 +187,16 @@ export default async function WinPage({
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Tools to Win This Contract"
+        subheadline="AI-powered services that help you compete — from first draft to final submission."
+        services={[
+          { name: "Proposal Draft", price: "$2", desc: "Generate a full, compliance-mapped proposal from this RFP.", href: "/signup" },
+          { name: "Past Performance Writer", price: "$5", desc: "Turn your contract history into evaluator-ready narratives.", href: "/services/past-performance-writer" },
+          { name: "Source Selection Simulator", price: "$8", desc: "Test how evaluators would score your proposal before you submit.", href: "/services/source-selection-simulator" },
+        ]}
+      />
 
       <Disclaimer />
 

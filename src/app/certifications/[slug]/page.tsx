@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCertification, getAllCertificationSlugs, certifications } from "@/data/certifications";
 import Disclaimer from "@/components/Disclaimer";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllCertificationSlugs().map((slug) => ({ slug }));
@@ -156,6 +157,16 @@ export default async function CertificationDetail({ params }: { params: Promise<
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline={`Leverage Your ${cert.abbreviation} Certification`}
+        subheadline="Turn your certification into contract wins with AI-powered proposal tools."
+        services={[
+          { name: "Capability Statement", price: "$10", desc: "Generate a professional cap statement highlighting your certification.", href: "/services/capability-statement-generator" },
+          { name: "RFP Match Score", price: "Free", desc: "See which set-aside opportunities match your certified status.", href: "/signup" },
+          { name: "Compliance Scan", price: "$2", desc: "Verify your proposal meets all certification-related requirements.", href: "/services/compliance-readability-scan" },
+        ]}
+      />
 
       <Disclaimer />
 

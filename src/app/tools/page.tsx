@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { toolPages } from "@/data/tools-pages";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "Free Government Contracting Tools — RFP Scribe",
@@ -32,6 +33,16 @@ export default function ToolsHub() {
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Need More Power?"
+        subheadline="Free tools get you started. Paid services get you winning."
+        services={[
+          { name: "Full Proposal Draft", price: "$2", desc: "AI generates a complete, compliance-mapped proposal from any RFP.", href: "/signup" },
+          { name: "Source Selection Simulator", price: "$8", desc: "Simulate evaluator scoring before you submit.", href: "/services/source-selection-simulator" },
+          { name: "GovCon Masterclass", price: "From $99", desc: "Video courses on capture, proposals, and pricing strategy.", href: "/services/govcon-masterclass" },
+        ]}
+      />
     </>
   );
 }

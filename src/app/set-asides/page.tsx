@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { setAsides } from "@/data/set-asides";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "Set-Aside Types for Federal Contracts — RFP Scribe",
@@ -49,6 +50,16 @@ export default function SetAsidesHub() {
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Turn Eligibility Into Awards"
+        subheadline="AI tools that help certified small businesses compete and win."
+        services={[
+          { name: "Capability Statement", price: "$10", desc: "Showcase your set-aside certifications in a professional PDF.", href: "/services/capability-statement-generator" },
+          { name: "Past Performance Writer", price: "$5", desc: "Narratives that prove your track record on similar set-asides.", href: "/services/past-performance-writer" },
+          { name: "RFP Match Score", price: "Free", desc: "Find set-aside opportunities that match your company profile.", href: "/signup" },
+        ]}
+      />
     </>
   );
 }

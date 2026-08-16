@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { naicsPages } from "@/data/naics-pages";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "NAICS Codes for Federal Contracting",
@@ -44,6 +45,15 @@ export default function NaicsHub() {
           </div>
         </div>
       </section>
+      <ServiceUpsell
+        headline="Go Beyond NAICS Lookup"
+        subheadline="AI tools to find and win contracts in your industry."
+        services={[
+          { name: "Solicitation Monitor", price: "$12/mo", desc: "Automated alerts when RFPs match your NAICS codes.", href: "/services/solicitation-monitor" },
+          { name: "Incumbent Tracker", price: "$29/mo", desc: "Track current contract holders in your NAICS space.", href: "/services/incumbent-tracker" },
+          { name: "Price-to-Win Estimator", price: "$12", desc: "Competitive pricing ranges based on historical NAICS award data.", href: "/services/price-to-win-estimator" },
+        ]}
+      />
     </>
   );
 }

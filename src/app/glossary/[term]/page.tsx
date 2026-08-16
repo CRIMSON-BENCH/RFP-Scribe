@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getGlossaryTerm, getAllGlossarySlugs, glossaryTerms } from "@/data/glossary";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllGlossarySlugs().map((term) => ({ term }));
@@ -69,6 +70,16 @@ export default async function GlossaryDetail({ params }: { params: Promise<{ ter
           </div>
         </section>
       )}
+
+      <ServiceUpsell
+        headline="From Knowledge to Action"
+        subheadline="Turn govcon expertise into winning proposals with AI-powered tools."
+        services={[
+          { name: "RFP Plain-English Summary", price: "$3", desc: "Translate jargon-heavy solicitations into clear, actionable language.", href: "/services/rfp-plain-english-summary" },
+          { name: "Proposal Draft", price: "$2", desc: "Generate a full, compliance-mapped proposal from any RFP.", href: "/signup" },
+          { name: "GovCon Masterclass", price: "From $99", desc: "Video courses on capture, proposals, and pricing strategy.", href: "/services/govcon-masterclass" },
+        ]}
+      />
 
       <section className="bg-navy py-12 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">

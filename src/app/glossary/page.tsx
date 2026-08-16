@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getGlossaryByCategory } from "@/data/glossary";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "Government Contracting Glossary — 125 Terms Explained",
@@ -46,6 +47,16 @@ export default function GlossaryHub() {
           ))}
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Beyond Definitions"
+        subheadline="AI tools that turn govcon knowledge into contract wins."
+        services={[
+          { name: "RFP Summary", price: "$3", desc: "Translate any RFP into plain English with actionable checklists.", href: "/services/rfp-plain-english-summary" },
+          { name: "Compliance Scan", price: "$2", desc: "Verify your proposal addresses every stated requirement.", href: "/services/compliance-readability-scan" },
+          { name: "Proposal Draft", price: "$2", desc: "Full AI-generated proposal from any solicitation.", href: "/signup" },
+        ]}
+      />
     </>
   );
 }

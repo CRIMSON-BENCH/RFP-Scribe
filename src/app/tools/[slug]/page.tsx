@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getToolPage, getAllToolPageSlugs } from "@/data/tools-pages";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllToolPageSlugs().map((slug) => ({ slug }));
@@ -94,6 +95,16 @@ export default async function ToolDetail({ params }: { params: Promise<{ slug: s
           </div>
         </section>
       )}
+
+      <ServiceUpsell
+        headline="Go Beyond Free Tools"
+        subheadline="Upgrade to AI-powered services that do the heavy lifting for you."
+        services={[
+          { name: "Proposal Draft", price: "$2", desc: "Full AI-generated proposal from any RFP — not just an outline.", href: "/signup" },
+          { name: "Compliance Matrix", price: "$5", desc: "AI extracts every requirement into a structured compliance matrix.", href: "/signup" },
+          { name: "Past Performance Writer", price: "$5", desc: "Turn bullet points into evaluator-ready narratives.", href: "/services/past-performance-writer" },
+        ]}
+      />
 
       <section className="bg-navy py-12 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getContractVehicle, getAllContractVehicleSlugs, contractVehicles } from "@/data/contract-vehicles";
 import Disclaimer from "@/components/Disclaimer";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export async function generateStaticParams() {
   return getAllContractVehicleSlugs().map((slug) => ({ slug }));
@@ -157,6 +158,16 @@ export default async function ContractVehicleDetail({ params }: { params: Promis
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline={`Compete on ${vehicle.abbreviation}`}
+        subheadline="AI tools to help you find and win task orders on this vehicle."
+        services={[
+          { name: "Pricing Volume Builder", price: "$10", desc: "Generate compliant pricing tables with labor categories and rates.", href: "/services/pricing-volume-builder" },
+          { name: "Technical Volume Outline", price: "$5", desc: "AI-mapped outline with page allocations for your proposal.", href: "/services/technical-volume-outline" },
+          { name: "Price-to-Win Estimator", price: "$12", desc: "See competitive pricing ranges from historical award data.", href: "/services/price-to-win-estimator" },
+        ]}
+      />
 
       <Disclaimer />
 

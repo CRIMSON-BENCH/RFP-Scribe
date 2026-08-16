@@ -2,6 +2,7 @@ import Link from "next/link";
 import { agencies } from "@/data/agencies";
 import { states } from "@/data/states";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "Federal Government Contracts by Agency & State",
@@ -81,6 +82,16 @@ export default function WinHub() {
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="From Research to Revenue"
+        subheadline="AI tools that help you find, compete for, and win government contracts."
+        services={[
+          { name: "Solicitation Monitor", price: "$12/mo", desc: "Get alerts when new opportunities match your company profile.", href: "/services/solicitation-monitor" },
+          { name: "Competitive Intelligence", price: "$20", desc: "See who wins contracts in your space and their pricing patterns.", href: "/services/competitive-intelligence" },
+          { name: "Proposal Draft", price: "$2", desc: "Full AI-generated proposal from any RFP in minutes.", href: "/signup" },
+        ]}
+      />
 
       <script
         type="application/ld+json"

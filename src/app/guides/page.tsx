@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { guides } from "@/data/guides";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "Government Contracting Guides — From Registration to Win",
@@ -43,6 +44,16 @@ export default function GuidesHub() {
           ))}
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Learn, Then Win"
+        subheadline="Pair our guides with AI tools that do the heavy lifting."
+        services={[
+          { name: "GovCon Masterclass", price: "From $99", desc: "Structured video courses from first bid to agency-level pipelines.", href: "/services/govcon-masterclass" },
+          { name: "Proposal Writing Certification", price: "$199", desc: "Get certified and stand out to primes and agencies.", href: "/services/proposal-writing-certification" },
+          { name: "Live Webinars", price: "$19/mo", desc: "Weekly live sessions with Q&A from experienced proposal managers.", href: "/services/live-webinars" },
+        ]}
+      />
     </>
   );
 }

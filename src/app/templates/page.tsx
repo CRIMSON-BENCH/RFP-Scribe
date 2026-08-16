@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { templates } from "@/data/templates";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "Proposal & Grant Templates That Actually Win",
@@ -44,6 +45,16 @@ export default function TemplatesHub() {
           ))}
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Templates Are Just the Start"
+        subheadline="Upgrade from templates to AI-generated, compliance-mapped proposals."
+        services={[
+          { name: "Full AI Proposal", price: "$2", desc: "Generate a complete proposal from any RFP — no templates needed.", href: "/signup" },
+          { name: "Boilerplate Library", price: "$9/mo", desc: "500+ pre-written, reusable proposal sections.", href: "/services/boilerplate-library" },
+          { name: "Resume Formatter", price: "$3", desc: "Format key personnel resumes to match any RFP's requirements.", href: "/services/resume-formatter" },
+        ]}
+      />
     </>
   );
 }

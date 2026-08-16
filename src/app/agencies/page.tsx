@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { agencies } from "@/data/agencies";
 import type { Metadata } from "next";
+import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
   title: "Federal Agency Contract Guide — RFP Scribe",
@@ -34,6 +35,16 @@ export default function AgenciesHub() {
           </div>
         </div>
       </section>
+
+      <ServiceUpsell
+        headline="Go Beyond Research"
+        subheadline="Turn agency intelligence into winning proposals with AI-powered tools."
+        services={[
+          { name: "Competitive Intelligence", price: "$20", desc: "See who wins contracts at any agency and their pricing patterns.", href: "/services/competitive-intelligence" },
+          { name: "Procurement Calendar", price: "$29/yr", desc: "Know when agencies plan to release solicitations before they hit SAM.gov.", href: "/services/procurement-calendar" },
+          { name: "Past Performance Writer", price: "$5", desc: "Turn contract history into evaluator-ready narratives in minutes.", href: "/services/past-performance-writer" },
+        ]}
+      />
 
       <script
         type="application/ld+json"

@@ -12,6 +12,7 @@ import { getAllSetAsideSlugs } from "@/data/set-asides";
 import { getAllFarClauseSlugs } from "@/data/far-clauses";
 import { getAllComparisonSlugs } from "@/data/comparisons";
 import { getAllToolPageSlugs } from "@/data/tools-pages";
+import { getAllServiceSlugs } from "@/data/services";
 
 const BASE = "https://www.rfpscribe.com";
 
@@ -36,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/far`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/tools`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
@@ -131,6 +133,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  const servicePages: MetadataRoute.Sitemap = getAllServiceSlugs().map((slug) => ({
+    url: `${BASE}/services/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
   return [
     ...staticPages,
     ...winPages,
@@ -146,5 +155,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...farPages,
     ...comparePages,
     ...toolPages,
+    ...servicePages,
   ];
 }

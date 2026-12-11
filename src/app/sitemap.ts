@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { getAllWinSlugs } from "@/data/win-pages";
 import { getAllNaicsSlugs } from "@/data/naics-pages";
 import { getAllIndustrySlugs } from "@/data/industries";
 import { getAllTemplateSlugs } from "@/data/templates";
@@ -74,12 +73,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const winPages: MetadataRoute.Sitemap = getAllWinSlugs().map((slug) => ({
-    url: `${BASE}/win/${slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  // /win/[agency]-contracts-[state] pages are built but NOT indexed yet
+  // (SEO-CONTENT-PLAYBOOK §5 anti-thin gate): each combines per-agency data
+  // (identical across states) + per-state data (identical across agencies), so
+  // they are near-duplicate with no unique per-pair data point. They stay
+  // noindex + out of the sitemap until fleshed out with real per-(agency,state)
+  // data (e.g. live SAM.gov award volume) in an owner-approved wave.
 
   const naicsPages: MetadataRoute.Sitemap = getAllNaicsSlugs().map((slug) => ({
     url: `${BASE}/naics/${slug}`,
@@ -174,7 +173,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages,
-    ...winPages,
     ...naicsPages,
     ...industryPages,
     ...templatePages,

@@ -16,6 +16,7 @@ export default function Header() {
         <nav className="hidden items-center gap-8 md:flex">
           <Link href="/features" className="text-sm font-medium text-navy-light hover:text-navy dark:text-gray-300 dark:hover:text-white">Features</Link>
           <Link href="/how-it-works" className="text-sm font-medium text-navy-light hover:text-navy dark:text-gray-300 dark:hover:text-white">How It Works</Link>
+          <Link href="/studio" className="text-sm font-medium text-navy-light hover:text-navy dark:text-gray-300 dark:hover:text-white">AI Studio</Link>
           <Link href="/templates" className="text-sm font-medium text-navy-light hover:text-navy dark:text-gray-300 dark:hover:text-white">Templates</Link>
           <Link href="/pricing" className="text-sm font-medium text-navy-light hover:text-navy dark:text-gray-300 dark:hover:text-white">Pricing</Link>
           <Link href="/win" className="text-sm font-medium text-navy-light hover:text-navy dark:text-gray-300 dark:hover:text-white">Federal Contracts</Link>
@@ -48,6 +49,7 @@ export default function Header() {
           <div className="flex flex-col gap-4">
             <Link href="/features" className="text-sm font-medium text-navy dark:text-gray-300" onClick={() => setOpen(false)}>Features</Link>
             <Link href="/how-it-works" className="text-sm font-medium text-navy dark:text-gray-300" onClick={() => setOpen(false)}>How It Works</Link>
+            <Link href="/studio" className="text-sm font-medium text-navy dark:text-gray-300" onClick={() => setOpen(false)}>AI Studio</Link>
             <Link href="/templates" className="text-sm font-medium text-navy dark:text-gray-300" onClick={() => setOpen(false)}>Templates</Link>
             <Link href="/pricing" className="text-sm font-medium text-navy dark:text-gray-300" onClick={() => setOpen(false)}>Pricing</Link>
             <Link href="/win" className="text-sm font-medium text-navy dark:text-gray-300" onClick={() => setOpen(false)}>Federal Contracts</Link>

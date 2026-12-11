@@ -17,7 +17,7 @@ import {
   type ChatMessage,
 } from "@crimson-bench/core/ai";
 import { InsufficientTokensError } from "@crimson-bench/core/wallet";
-import { getAuthedUserId } from "./auth";
+import { getAuthedUserId, isAuthConfigured } from "./auth";
 import { APP_ID } from "./app";
 
 export { MODELS, type ModelTier, type ChatMessage };
@@ -83,8 +83,14 @@ export interface RunArgs<T> {
 export async function runMeteredOrPreview<T = string>(
   args: RunArgs<T>,
 ): Promise<MeteredOutcome<T>> {
-  const userId =
-    args.userId !== undefined ? args.userId : await getAuthedUserId();
+  let userId: string | null;
+  if (args.userId !== undefined) {
+    userId = args.userId;
+  } else if (isAuthConfigured()) {
+    userId = await getAuthedUserId().catch(() => null);
+  } else {
+    userId = null;
+  }
 
   const asPreview = async (reason: GateReason, upsellUrl = UPSELL_URL) => ({
     mode: "preview" as const,

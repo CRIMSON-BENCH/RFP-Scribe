@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Scan @crimson-bench/core's built components so their utility classes
+   (brand-*, etc.) are generated in RFPScribe's Tailwind build (§3.1). */
+@source "../../node_modules/@crimson-bench/core/dist";
+
+/* Class-based dark mode so a user toggle (and the no-FOUC script) control it. */
+@custom-variant dark (&:is(.dark *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -42,11 +49,9 @@
   --foreground: #1A2744;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0F1829;
-    --foreground: #E2E0DB;
-  }
+.dark {
+  --background: #0F1829;
+  --foreground: #E2E0DB;
 }
 
 html {

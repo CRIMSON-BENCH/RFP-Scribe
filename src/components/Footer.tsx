@@ -31,6 +31,7 @@ const footerSections = [
       { label: "FAR Reference", href: "/far" },
       { label: "Certifications", href: "/certifications" },
       { label: "Blog", href: "/blog" },
+      { label: "Developers / API", href: "/developers" },
     ],
   },
   {

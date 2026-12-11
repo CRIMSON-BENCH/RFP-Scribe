@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAuthedUserId, isAuthConfigured } from "@/lib/auth";
+import ApiKeys from "@/components/ApiKeys";
 
 export const dynamic = "force-dynamic";
 
@@ -37,13 +38,16 @@ export default async function AccountPage() {
         Manage your profile, billing, and API keys. Developer access (REST + MCP) is available on Pro and above.
       </p>
       <div className="mt-8 rounded-xl border border-border-light bg-white p-6 dark:border-border-dark dark:bg-surface-dark">
-        <h2 className="font-semibold text-navy dark:text-white">API keys</h2>
+        <div className="flex items-center justify-between">
+          <h2 className="font-semibold text-navy dark:text-white">API keys</h2>
+          <Link href="/developers" className="text-sm font-medium text-slate hover:underline dark:text-slate-light">API docs →</Link>
+        </div>
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          Create keyed, metered access to the RFPScribe API and MCP server. Manage keys here.
+          Keyed, metered access to the RFPScribe REST API and MCP server. Keys spend your token balance, same as the app.
         </p>
-        <Link href="/pricing" className="mt-4 inline-block rounded-lg bg-slate px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-light">
-          See developer plans
-        </Link>
+        <div className="mt-5">
+          <ApiKeys />
+        </div>
       </div>
     </section>
   );

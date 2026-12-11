@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Markdown from "@/components/Markdown";
+import AiDisclaimer from "@/components/AiDisclaimer";
 
 interface Opp {
   id: string;
@@ -151,6 +152,7 @@ export default function OpportunitySearch() {
                 ) : (
                   <Markdown source={(fit[o.id] as Extract<FitOutcome, { mode: "ai" }>).text} />
                 )}
+                <AiDisclaimer />
               </div>
             )}
           </div>

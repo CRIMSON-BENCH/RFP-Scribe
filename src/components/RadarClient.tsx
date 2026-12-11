@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Markdown from "@/components/Markdown";
+import AiDisclaimer from "@/components/AiDisclaimer";
 
 interface Factor { name: string; weight: number; points: number; note: string }
 interface Win { score: number; band: string; factors: Factor[] }
@@ -77,6 +78,7 @@ export default function RadarClient() {
         ) : (
           <Markdown source={o.text} />
         )}
+        <AiDisclaimer />
       </div>
     );
   }

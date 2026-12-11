@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Markdown from "@/components/Markdown";
+import AiDisclaimer from "@/components/AiDisclaimer";
 import type { ToolField } from "@/lib/tool-forms";
 
 type Outcome =
@@ -129,6 +130,7 @@ export default function StudioRunner({ slug, name, blurb, price, fields }: Props
             <div className="text-sm"><Markdown source={outcome.preview} /></div>
           </div>
         )}
+        {outcome && <AiDisclaimer />}
       </div>
     </div>
   );

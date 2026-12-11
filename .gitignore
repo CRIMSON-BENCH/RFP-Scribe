@@ -34,3 +34,10 @@ next-env.d.ts
 # local tooling
 /coverage
 /.turbo
+
+# native build artifacts (Capacitor / Tauri)
+/src-tauri/target
+/src-tauri/gen
+/ios/App/Pods
+/android/.gradle
+/android/app/build

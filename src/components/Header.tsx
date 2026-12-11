@@ -27,6 +27,7 @@ const RESOURCES: NavLink[] = [
 
 const TOP: NavLink[] = [
   { label: "AI Studio", href: "/studio" },
+  { label: "Catalog", href: "/catalog" },
   { label: "Templates", href: "/templates" },
   { label: "Pricing", href: "/pricing" },
 ];

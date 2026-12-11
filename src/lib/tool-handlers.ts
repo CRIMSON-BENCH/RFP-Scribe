@@ -4,6 +4,16 @@
  * → the free, no-AI fallback (BUILD-SPEC §3.3, guardrail #3). buildPreview must
  * never call AI: it is pure string work over the user's own input.
  */
+import {
+  scoreWinProbability,
+  estimatePriceToWin,
+  winMarkdown,
+  type WinSignals,
+  type Incumbency,
+  type PricePosition,
+  type Capacity,
+} from "./winprob";
+
 type Input = Record<string, string>;
 
 export interface ToolHandler {
@@ -32,7 +42,56 @@ function bullets(text: string, max = 8): string[] {
     .slice(0, max);
 }
 
+function winSignals(input: Input): {
+  signals: WinSignals;
+  targetCents: number | null;
+  pos: PricePosition;
+} {
+  const posRaw = v(input, "pricePosition").toLowerCase();
+  const pos: PricePosition = posRaw.includes("below")
+    ? "below"
+    : posRaw.includes("above")
+      ? "above"
+      : posRaw.includes("at")
+        ? "at"
+        : "unknown";
+  const incRaw = v(input, "incumbency").toLowerCase();
+  const incumbency: Incumbency = incRaw.includes("prime") ? "prime" : incRaw.includes("sub") ? "sub" : "none";
+  const capRaw = v(input, "capacity").toLowerCase();
+  const capacity: Capacity = capRaw.includes("high") ? "high" : capRaw.includes("low") ? "low" : "med";
+  const num = parseFloat(v(input, "targetPrice").replace(/[^0-9.]/g, ""));
+  const targetCents = Number.isNaN(num) || num <= 0 ? null : Math.round(num * 100);
+  const signals: WinSignals = {
+    setAsideMatch: v(input, "setAsideMatch") === "Yes",
+    domainMatch: v(input, "domainMatch") === "Yes",
+    pastPerfCount: Math.min(5, parseInt(v(input, "pastPerfCount") || "0", 10) || 0),
+    incumbency,
+    pricePosition: pos,
+    capacity,
+  };
+  return { signals, targetCents, pos };
+}
+
 export const TOOL_HANDLERS: Record<string, ToolHandler> = {
+  "win-probability": {
+    maxTokens: 2500,
+    estTokens: 5000,
+    system:
+      "You are a transparent capture strategist for small businesses and nonprofits. You explain your win-probability reasoning in plain language, state assumptions, and never present a probability or price as a guarantee.",
+    buildPrompt: (input) => {
+      const { signals, targetCents, pos } = winSignals(input);
+      const model = scoreWinProbability(signals);
+      const ptw = estimatePriceToWin(targetCents, pos);
+      return `A transparent model scored this pursuit at ${model.score}% (${model.band}) from these factors:\n${model.factors
+        .map((f) => `- ${f.name}: ${f.points}/${f.weight} — ${f.note}`)
+        .join("\n")}\nPrice-to-win band: ${ptw ? `$${Math.round(ptw.low / 100)}–$${Math.round(ptw.high / 100)}` : "n/a"}\n\nOPPORTUNITY:\n${v(input, "opportunity")}\n\nOUR ORGANIZATION:\n${v(input, "profile")}\n\nWrite a reasoned assessment that (1) states the win probability with your reasoning, (2) gives a refined price-to-win with assumptions and award-history context, (3) gives a clear go/no-go, and (4) lists the top 3 actions that would most raise the probability. Markdown.`;
+    },
+    buildPreview: (input) => {
+      const { signals, targetCents, pos } = winSignals(input);
+      return winMarkdown(scoreWinProbability(signals), estimatePriceToWin(targetCents, pos));
+    },
+  },
+
   "compliance-matrix": {
     maxTokens: 4000,
     estTokens: 6000,

@@ -14,8 +14,10 @@ const footerSections = [
     ],
   },
   {
-    title: "Government Contracts",
+    title: "Contracts & Grants",
     links: [
+      { label: "Opportunity Radar", href: "/radar" },
+      { label: "Grants (how to win)", href: "/grants" },
       { label: "Browse by Agency", href: "/agencies" },
       { label: "Browse by NAICS", href: "/naics" },
       { label: "Contract Vehicles", href: "/contract-vehicles" },

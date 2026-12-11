@@ -15,6 +15,7 @@ import { getAllToolPageSlugs } from "@/data/tools-pages";
 import { getAllServiceSlugs } from "@/data/services";
 import { getAllBlogSlugs } from "@/data/blog";
 import { getAllCatalogSlugs } from "@/data/catalog";
+import { getAllGrantProgramSlugs } from "@/data/grant-programs";
 import { STUDIO_TOOLS } from "@/lib/tools";
 
 const BASE = "https://www.rfpscribe.com";
@@ -42,6 +43,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/tools`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/studio`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/radar`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/grants`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/catalog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/developers`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
@@ -69,6 +72,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const catalogPages: MetadataRoute.Sitemap = getAllCatalogSlugs().map((slug) => ({
     url: `${BASE}/catalog/${slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  const grantPages: MetadataRoute.Sitemap = getAllGrantProgramSlugs().map((slug) => ({
+    url: `${BASE}/grants/${slug}`,
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.7,
@@ -191,5 +201,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...studioPages,
     ...blogPages,
     ...catalogPages,
+    ...grantPages,
   ];
 }

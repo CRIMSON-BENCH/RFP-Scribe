@@ -19,6 +19,15 @@ export interface StudioTool {
 
 export const STUDIO_TOOLS: StudioTool[] = [
   {
+    slug: "win-probability",
+    name: "Win-Probability + Price-to-Win",
+    blurb:
+      "A transparent win-probability score — every factor shown, not a black box — plus a price-to-win band for any contract or grant. Built for small orgs and nonprofits.",
+    price: "$10–$25",
+    tier: "standard",
+    feature: "win-probability",
+  },
+  {
     slug: "compliance-matrix",
     name: "Compliance Matrix",
     blurb:

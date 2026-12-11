@@ -7,6 +7,7 @@ import ThemeToggle from "./ThemeToggle";
 type NavLink = { label: string; href: string };
 
 const GOVCON: NavLink[] = [
+  { label: "Grants (how to win)", href: "/grants" },
   { label: "Browse by Agency", href: "/agencies" },
   { label: "Browse by NAICS", href: "/naics" },
   { label: "Set-Asides", href: "/set-asides" },
@@ -26,9 +27,9 @@ const RESOURCES: NavLink[] = [
 ];
 
 const TOP: NavLink[] = [
+  { label: "Radar", href: "/radar" },
   { label: "AI Studio", href: "/studio" },
   { label: "Catalog", href: "/catalog" },
-  { label: "Templates", href: "/templates" },
   { label: "Pricing", href: "/pricing" },
 ];
 

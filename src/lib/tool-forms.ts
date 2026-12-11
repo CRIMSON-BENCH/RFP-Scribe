@@ -13,6 +13,29 @@ export interface ToolField {
 }
 
 export const TOOL_FIELDS: Record<string, ToolField[]> = {
+  "win-probability": [
+    {
+      name: "opportunity",
+      label: "Opportunity (title, agency, program/NAICS, type)",
+      type: "textarea",
+      placeholder: "e.g. HRSA Community Health Innovation Grant, ALN 93.224 — or a SAM.gov RFP with its NAICS and set-aside.",
+      required: true,
+    },
+    {
+      name: "profile",
+      label: "Your organization (capabilities, certifications, past performance)",
+      type: "textarea",
+      placeholder: "What you do, your set-aside/eligibility, relevant past awards or projects.",
+      required: true,
+    },
+    { name: "setAsideMatch", label: "Do you match the set-aside / eligibility?", type: "select", options: ["Yes", "No"], required: true },
+    { name: "domainMatch", label: "Does your core work match the scope?", type: "select", options: ["Yes", "No"], required: true },
+    { name: "pastPerfCount", label: "Relevant past-performance references", type: "select", options: ["0", "1", "2", "3", "4", "5"], required: true },
+    { name: "incumbency", label: "Your relationship to this work", type: "select", options: ["None", "Supported as a sub", "Incumbent prime"], required: true },
+    { name: "pricePosition", label: "Where will you price?", type: "select", options: ["Below the likely band", "At the likely band", "Above the likely band", "Unknown"], required: true },
+    { name: "capacity", label: "Capacity to deliver now", type: "select", options: ["High", "Medium", "Low"] },
+    { name: "targetPrice", label: "Target price (optional, for the PTW band)", type: "text", placeholder: "e.g. $450,000 or $185/hr" },
+  ],
   "compliance-matrix": [
     {
       name: "rfpText",

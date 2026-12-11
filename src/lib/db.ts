@@ -1,13 +1,17 @@
 /**
- * Postgres access (server-only). Holds the auditable records the DoD requires:
- * consent records (BUILD-SPEC §3.6), Stripe entitlements (§3.5 gating), API keys
- * (§3.9), token-grant log, and the paid-download audit (§3.5).
+ * Postgres access (server-only) against the SHARED Crimson Bench Supabase project
+ * (BUILD-SPEC §3; mother-session shared infra). Operational tables live in the
+ * central `public` schema keyed by app_id='rfp' (legal_consents, entitlements,
+ * purchases, api_keys, app_flags, leads — provisioned centrally, v2 live). This
+ * app only creates its own domain tables in the `rfp` schema.
  *
- * Env-guarded: with no DATABASE_URL the app still builds and every public SEO page
- * renders — only the authed/paid paths require the DB, and they fail with a clear
- * message instead of crashing the build.
+ * Env-guarded: with no DATABASE_URL the app still builds and every public SEO
+ * page renders — only authed/paid paths need the DB, and they degrade cleanly.
  */
 import { Pool, type QueryResult, type QueryResultRow } from "pg";
+import { APP_ID } from "./app";
+
+export { APP_ID };
 
 let _pool: Pool | null = null;
 let _schemaReady: Promise<void> | null = null;
@@ -19,7 +23,7 @@ export function isDbConfigured(): boolean {
 function pool(): Pool {
   if (!isDbConfigured()) {
     throw new Error(
-      "DATABASE_URL is not set — database features are unavailable. Add it in the RFPScribe Vercel env.",
+      "DATABASE_URL is not set — database features are unavailable. Point it at the shared Supabase project.",
     );
   }
   if (!_pool) {
@@ -27,7 +31,6 @@ function pool(): Pool {
       connectionString: process.env.DATABASE_URL,
       max: 5,
       idleTimeoutMillis: 30_000,
-      // Managed Postgres (Supabase/Neon/Vercel) terminates TLS at the pooler.
       ssl: process.env.DATABASE_URL?.includes("localhost")
         ? undefined
         : { rejectUnauthorized: false },
@@ -36,70 +39,25 @@ function pool(): Pool {
   return _pool;
 }
 
-const SCHEMA = `
-CREATE TABLE IF NOT EXISTS consent_records (
-  id           BIGSERIAL PRIMARY KEY,
-  user_id      TEXT NOT NULL,
-  version      TEXT NOT NULL,
-  app_id       TEXT NOT NULL,
-  ip           TEXT,
-  user_agent   TEXT,
-  accepted_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+// Only this app's OWN domain tables, in the `rfp` schema. The operational
+// public.* tables are owned + migrated centrally — never created here.
+const RFP_SCHEMA = `
+CREATE SCHEMA IF NOT EXISTS rfp;
+CREATE TABLE IF NOT EXISTS rfp.download_audit (
+  id         BIGSERIAL PRIMARY KEY,
+  user_id    TEXT NOT NULL,
+  product_id TEXT NOT NULL,
+  pathname   TEXT NOT NULL,
+  ip         TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX IF NOT EXISTS consent_user_idx ON consent_records (user_id);
-
-CREATE TABLE IF NOT EXISTS entitlements (
-  id           BIGSERIAL PRIMARY KEY,
-  user_id      TEXT NOT NULL,
-  product_id   TEXT NOT NULL,
-  kind         TEXT NOT NULL DEFAULT 'one_time',  -- one_time | subscription
-  plan         TEXT,                               -- free|starter|pro|team|agency|enterprise
-  status       TEXT NOT NULL DEFAULT 'active',     -- active | canceled | past_due
-  stripe_ref   TEXT,
-  granted_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
-  expires_at   TIMESTAMPTZ,
-  UNIQUE (user_id, product_id)
-);
-CREATE INDEX IF NOT EXISTS entitlement_user_idx ON entitlements (user_id);
-
-CREATE TABLE IF NOT EXISTS token_grants (
-  id           BIGSERIAL PRIMARY KEY,
-  user_id      TEXT NOT NULL,
-  tokens       BIGINT NOT NULL,
-  stripe_ref   TEXT,
-  reason       TEXT,
-  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-
-CREATE TABLE IF NOT EXISTS api_keys (
-  id           BIGSERIAL PRIMARY KEY,
-  user_id      TEXT NOT NULL,
-  name         TEXT,
-  key_hash     TEXT NOT NULL UNIQUE,
-  prefix       TEXT NOT NULL,
-  scopes       TEXT NOT NULL DEFAULT 'read',
-  revoked      BOOLEAN NOT NULL DEFAULT false,
-  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
-  last_used_at TIMESTAMPTZ
-);
-CREATE INDEX IF NOT EXISTS api_keys_user_idx ON api_keys (user_id);
-
-CREATE TABLE IF NOT EXISTS download_audit (
-  id           BIGSERIAL PRIMARY KEY,
-  user_id      TEXT NOT NULL,
-  product_id   TEXT NOT NULL,
-  pathname     TEXT NOT NULL,
-  ip           TEXT,
-  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-CREATE INDEX IF NOT EXISTS download_audit_user_idx ON download_audit (user_id);
+CREATE INDEX IF NOT EXISTS rfp_download_audit_user_idx ON rfp.download_audit (user_id);
 `;
 
-/** Create tables on first use (idempotent). */
 export async function ensureSchema(): Promise<void> {
   if (!_schemaReady) {
     _schemaReady = pool()
-      .query(SCHEMA)
+      .query(RFP_SCHEMA)
       .then(() => undefined)
       .catch((err) => {
         _schemaReady = null;
@@ -109,6 +67,15 @@ export async function ensureSchema(): Promise<void> {
   return _schemaReady;
 }
 
+/** Query without the rfp-schema bootstrap (for the central public.* tables). */
+export async function queryRaw<T extends QueryResultRow = QueryResultRow>(
+  text: string,
+  params: unknown[] = [],
+): Promise<QueryResult<T>> {
+  return pool().query<T>(text, params);
+}
+
+/** Query, ensuring this app's rfp schema exists first (for rfp.* tables). */
 export async function query<T extends QueryResultRow = QueryResultRow>(
   text: string,
   params: unknown[] = [],

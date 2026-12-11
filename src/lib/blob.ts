@@ -45,7 +45,7 @@ export async function issueGatedDownload(args: {
 
   if (isDbConfigured()) {
     await query(
-      `INSERT INTO download_audit (user_id, product_id, pathname, ip)
+      `INSERT INTO rfp.download_audit (user_id, product_id, pathname, ip)
        VALUES ($1, $2, $3, $4)`,
       [args.userId, args.productId, args.pathname, args.ip ?? null],
     );

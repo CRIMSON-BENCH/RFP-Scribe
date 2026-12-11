@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type Stripe from "stripe";
-import { stripe, isStripeConfigured, planProductId, TOKEN_PACKS } from "@/lib/stripe";
+import { stripe, isStripeConfigured, tokenPackProductId, TOKEN_PACKS } from "@/lib/stripe";
 import {
   grantSubscription,
   recordTokenGrant,
@@ -42,36 +42,25 @@ export async function POST(req: NextRequest) {
       const md = (s.metadata ?? {}) as Record<string, string>;
       if (userId) {
         if (md.kind === "plan" && md.id) {
-          const plan = md.id as PlanId;
-          await grantSubscription({
-            userId,
-            plan,
-            productId: planProductId(plan),
-            stripeRef: s.id,
-          });
+          await grantSubscription({ userId, plan: md.id as PlanId });
         } else if (md.kind === "tokens" && md.id) {
           const pack = TOKEN_PACKS.find((t) => t.id === md.id);
-          const tokens = pack?.tokens ?? Number(md.tokens ?? 0);
-          await recordTokenGrant({
-            userId,
-            tokens,
-            stripeRef: s.id,
-            reason: `token_pack:${md.id}`,
-          });
-          // TODO(cb-core): call wallet.credit(userId, tokens) once the shared
-          // wallet client exposes a credit/grant method (flagged to mother).
+          if (pack) {
+            await recordTokenGrant({
+              userId,
+              productId: tokenPackProductId(pack.id),
+              stripeSessionId: s.id,
+            });
+            // TODO(cb-core): call wallet.credit(userId, pack.tokens) once the
+            // shared wallet client exposes a credit/grant method (flagged up).
+          }
         }
       }
     } else if (event.type === "customer.subscription.deleted") {
       const sub = event.data.object as Stripe.Subscription;
       const userId = (sub.metadata as Record<string, string>)?.userId;
       if (userId) {
-        await grantSubscription({
-          userId,
-          plan: "free",
-          productId: planProductId("free"),
-          status: "canceled",
-        });
+        await grantSubscription({ userId, plan: "free", cancelAtPeriodEnd: true });
       }
     }
     return NextResponse.json({ received: true });

@@ -1,10 +1,10 @@
 /**
- * Legal consent records (BUILD-SPEC §3.6, guardrail #5). Every signup posts the
- * <LegalConsent/> checkbox; we persist a versioned, timestamped row so acceptance
- * is auditable. Consent content/version comes from @crimson-bench/core/legal.
+ * Legal consent records (BUILD-SPEC §3.6, guardrail #5) → shared
+ * public.legal_consents (app_id='rfp', kind='signup'). Versioned + timestamped
+ * so acceptance is auditable. Version/content from @crimson-bench/core/legal.
  */
 import { buildConsentRecord, LEGAL_VERSION } from "@crimson-bench/core/legal";
-import { query, isDbConfigured } from "./db";
+import { queryRaw, isDbConfigured } from "./db";
 import { APP_ID } from "./app";
 
 export { LEGAL_VERSION };
@@ -14,6 +14,7 @@ export interface RecordConsentInput {
   version?: string;
   ip?: string;
   userAgent?: string;
+  kind?: string;
 }
 
 export async function recordConsent(input: RecordConsentInput) {
@@ -29,19 +30,19 @@ export async function recordConsent(input: RecordConsentInput) {
     return { ...rec, version, persisted: false as const };
   }
 
-  await query(
-    `INSERT INTO consent_records (user_id, version, app_id, ip, user_agent)
-     VALUES ($1, $2, $3, $4, $5)`,
-    [rec.userId, version, rec.appId ?? APP_ID, rec.ip ?? null, rec.userAgent ?? null],
+  await queryRaw(
+    `INSERT INTO public.legal_consents (user_id, app_id, version, kind, ip, user_agent)
+     VALUES ($1, $2, $3, $4, $5, $6)`,
+    [rec.userId, APP_ID, version, input.kind ?? "signup", rec.ip ?? null, rec.userAgent ?? null],
   );
   return { ...rec, version, persisted: true as const };
 }
 
 export async function hasConsented(userId: string): Promise<boolean> {
   if (!isDbConfigured()) return false;
-  const r = await query(
-    `SELECT 1 FROM consent_records WHERE user_id = $1 AND version = $2 LIMIT 1`,
-    [userId, LEGAL_VERSION],
+  const r = await queryRaw(
+    `SELECT 1 FROM public.legal_consents WHERE user_id = $1 AND app_id = $2 AND version = $3 LIMIT 1`,
+    [userId, APP_ID, LEGAL_VERSION],
   );
   return (r.rowCount ?? 0) > 0;
 }

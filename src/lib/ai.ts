@@ -18,6 +18,7 @@ import {
 } from "@crimson-bench/core/ai";
 import { InsufficientTokensError } from "@crimson-bench/core/wallet";
 import { getAuthedUserId, isAuthConfigured } from "./auth";
+import { isAiPaused } from "./flags";
 import { APP_ID } from "./app";
 
 export { MODELS, type ModelTier, type ChatMessage };
@@ -28,7 +29,8 @@ export const UPSELL_URL = "/pricing#tokens";
 export type GateReason =
   | "unauthenticated"
   | "insufficient_tokens"
-  | "ai_unconfigured";
+  | "ai_unconfigured"
+  | "paused";
 
 const GATE_NOTE: Record<GateReason, string> = {
   unauthenticated:
@@ -37,6 +39,8 @@ const GATE_NOTE: Record<GateReason, string> = {
     "You're out of tokens. Add a token pack or upgrade your plan to run the full AI pass — this is a free preview.",
   ai_unconfigured:
     "The AI engine isn't live yet. This is the free, deterministic preview.",
+  paused:
+    "AI runs are briefly paused for maintenance. This is the free, deterministic preview — try the full pass again shortly.",
 };
 
 export type MeteredOutcome<T> =
@@ -104,6 +108,8 @@ export async function runMeteredOrPreview<T = string>(
   if (!userId) return asPreview("unauthenticated");
   // Gate 2: no key → no paid path. (meteredGenerate also enforces this.)
   if (!isClaudeConfigured()) return asPreview("ai_unconfigured");
+  // Gate 3: Command Center kill-switch (app_flags.ai_paused) — pause paid AI.
+  if (await isAiPaused()) return asPreview("paused");
 
   try {
     const res = await meteredGenerate<T>({

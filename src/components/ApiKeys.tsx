@@ -3,12 +3,11 @@
 import { useCallback, useEffect, useState } from "react";
 
 interface KeyRow {
-  prefix: string;
+  key_prefix: string | null;
   name: string | null;
-  scopes: string;
+  active: boolean;
   created_at: string;
   last_used_at: string | null;
-  revoked: boolean;
 }
 
 export default function ApiKeys() {
@@ -97,13 +96,13 @@ export default function ApiKeys() {
         ) : (
           <ul className="divide-y divide-border-light dark:divide-border-dark">
             {keys.map((k) => (
-              <li key={k.prefix} className="flex items-center justify-between py-3">
+              <li key={k.key_prefix} className="flex items-center justify-between py-3">
                 <div>
-                  <span className="font-mono text-sm text-navy dark:text-white">{k.prefix}…</span>
-                  <span className="ml-2 text-xs text-gray-400">{k.name} · {k.scopes}{k.revoked ? " · revoked" : ""}</span>
+                  <span className="font-mono text-sm text-navy dark:text-white">{k.key_prefix}…</span>
+                  <span className="ml-2 text-xs text-gray-400">{k.name}{k.active ? "" : " · revoked"}</span>
                 </div>
-                {!k.revoked && (
-                  <button onClick={() => revoke(k.prefix)} className="text-xs font-medium text-red hover:underline">
+                {k.active && k.key_prefix && (
+                  <button onClick={() => revoke(k.key_prefix!)} className="text-xs font-medium text-red hover:underline">
                     Revoke
                   </button>
                 )}

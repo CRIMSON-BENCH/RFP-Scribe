@@ -13,6 +13,8 @@ import { getAllFarClauseSlugs } from "@/data/far-clauses";
 import { getAllComparisonSlugs } from "@/data/comparisons";
 import { getAllToolPageSlugs } from "@/data/tools-pages";
 import { getAllServiceSlugs } from "@/data/services";
+import { getAllBlogSlugs } from "@/data/blog";
+import { STUDIO_TOOLS } from "@/lib/tools";
 
 const BASE = "https://www.rfpscribe.com";
 
@@ -38,9 +40,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/tools`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/studio`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/cookies`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${BASE}/acceptable-use`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${BASE}/refunds`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${BASE}/dmca`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
+
+  const studioPages: MetadataRoute.Sitemap = STUDIO_TOOLS.map((t) => ({
+    url: `${BASE}/studio/${t.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const blogPages: MetadataRoute.Sitemap = getAllBlogSlugs().map((slug) => ({
+    url: `${BASE}/blog/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
 
   const winPages: MetadataRoute.Sitemap = getAllWinSlugs().map((slug) => ({
     url: `${BASE}/win/${slug}`,
@@ -156,5 +178,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...comparePages,
     ...toolPages,
     ...servicePages,
+    ...studioPages,
+    ...blogPages,
   ];
 }

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
-  title: "FAR & DFARS Clause Reference — RFP Scribe",
+  title: "FAR & DFARS Clause Reference — RFPScribe",
   description: "Plain-English explanations of the clauses that show up in every government solicitation — what they mean for your proposal.",
 };
 

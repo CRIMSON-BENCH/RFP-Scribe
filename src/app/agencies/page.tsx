@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
-  title: "Federal Agency Contract Guide — RFP Scribe",
+  title: "Federal Agency Contract Guide — RFPScribe",
   description: "How each federal agency buys, what evaluators weigh, and how to position your proposal to win. Explore 25+ agency profiles with NAICS codes, set-asides, and tips.",
 };
 

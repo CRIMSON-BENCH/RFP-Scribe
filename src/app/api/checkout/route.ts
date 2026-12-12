@@ -11,6 +11,7 @@ import {
 } from "@/lib/stripe";
 import { requireUser, isAuthConfigured } from "@/lib/auth";
 import { SITE_URL } from "@/lib/app";
+import { track } from "@vercel/analytics/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -80,6 +81,17 @@ export async function POST(req: NextRequest) {
       allowPromotionCodes: true,
       metadata,
     });
+    // Conversion funnel (step 2 of signup → checkout → paid). Best-effort.
+    try {
+      await track("checkout_started", {
+        kind: body.kind ?? "",
+        id: body.id ?? "",
+        mode,
+        cadence: metadata.cadence ?? "",
+      });
+    } catch {
+      /* analytics is best-effort — never fail checkout on it */
+    }
     return NextResponse.json({ url: session.url });
   } catch (e) {
     return NextResponse.json(

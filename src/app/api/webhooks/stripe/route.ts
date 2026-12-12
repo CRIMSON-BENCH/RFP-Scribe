@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type Stripe from "stripe";
-import { stripe, isStripeConfigured, tokenPackProductId, TOKEN_PACKS } from "@/lib/stripe";
+import { stripe, isStripeConfigured, TOKEN_PACKS } from "@/lib/stripe";
 import {
   grantSubscription,
   recordTokenGrant,
@@ -48,11 +48,13 @@ export async function POST(req: NextRequest) {
           if (pack) {
             await recordTokenGrant({
               userId,
-              productId: tokenPackProductId(pack.id),
+              packId: pack.id,
+              tokens: pack.tokens,
               stripeSessionId: s.id,
             });
-            // TODO(cb-core): call wallet.credit(userId, pack.tokens) once the
-            // shared wallet client exposes a credit/grant method (flagged up).
+            // The ledger row above is idempotent (unique on the Stripe session).
+            // A reconciliation applies the wallet credit once cb-core's wallet
+            // client exposes credit(); see STRIPE-GOLIVE.md for the go-live gate.
           }
         }
       }

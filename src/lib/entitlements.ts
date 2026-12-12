@@ -6,7 +6,8 @@
  *   gates paid downloads + token packs (§3.5).
  * With no DB everyone is treated as Free (public SEO still works).
  */
-import { queryRaw, isDbConfigured } from "./db";
+import { randomUUID } from "node:crypto";
+import { queryRaw, query, isDbConfigured } from "./db";
 import { APP_ID } from "./app";
 
 export type PlanId = "free" | "starter" | "pro" | "team" | "agency" | "enterprise";
@@ -78,12 +79,40 @@ export async function grantOneTime(args: {
   );
 }
 
-/** Token-pack fulfillment: record the purchase; the shared wallet service
- * applies the actual token credit (cb-core wallet needs a credit() — flagged). */
+/**
+ * Token-pack fulfillment ledger (rfp.token_grants). Token packs are consumable
+ * and repeatable, so they get a per-transaction ledger row — NOT a one-time
+ * ownership row. Idempotent on the Stripe session id, so webhook retries never
+ * double-grant. Records the exact token amount as 'pending'; the shared wallet
+ * applies the credit once cb-core's wallet client exposes a credit() method
+ * (flagged upstream — see STRIPE-GOLIVE.md).
+ */
 export async function recordTokenGrant(args: {
   userId: string;
-  productId: string;
+  packId: string;
+  tokens: number;
   stripeSessionId?: string;
 }): Promise<void> {
-  await grantOneTime(args);
+  if (!isDbConfigured()) return;
+  await query(
+    `INSERT INTO rfp.token_grants (id, user_id, pack_id, tokens, stripe_session_id, status)
+     VALUES ($1, $2, $3, $4, $5, 'pending')
+     ON CONFLICT (stripe_session_id) DO NOTHING`,
+    [randomUUID(), args.userId, args.packId, args.tokens, args.stripeSessionId ?? randomUUID()],
+  );
+}
+
+/** Tokens purchased but not yet credited to the wallet (pending activation). */
+export async function pendingTokenTotal(userId: string): Promise<number> {
+  if (!isDbConfigured()) return 0;
+  try {
+    const r = await query<{ sum: string | null }>(
+      `SELECT COALESCE(SUM(tokens), 0)::text AS sum FROM rfp.token_grants
+       WHERE user_id = $1 AND status = 'pending'`,
+      [userId],
+    );
+    return Number(r.rows[0]?.sum ?? 0);
+  } catch {
+    return 0;
+  }
 }

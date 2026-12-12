@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTemplate, getAllTemplateSlugs, templates } from "@/data/templates";
 import ProductPageTemplate, { type ProductPageData } from "@/components/ProductPageTemplate";
 import { SITE_URL } from "@/lib/app";
+import { LICENSE_SUMMARY, LICENSE_HREF } from "@/lib/license";
 
 export async function generateStaticParams() {
   return getAllTemplateSlugs().map((slug) => ({ slug }));
@@ -54,6 +55,7 @@ export default async function TemplateDetail({ params }: { params: Promise<{ slu
     url: `${SITE_URL}/templates/${t.slug}`,
     cta: { label: "Generate this with AI", href: "/studio/draft" },
     secondaryCta: { label: "Check it with AI", href: "/studio/compliance-matrix" },
+    license: { summary: LICENSE_SUMMARY, href: LICENSE_HREF },
   };
 
   return <ProductPageTemplate data={data} />;

@@ -90,7 +90,12 @@ export default function CatalogDownload({
       {state === "error" && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{msg}</p>}
       <p className="mt-3 text-[11px] leading-relaxed text-gray-400">
         Editable Word + PDF. Yours to customize per bid. A free account keeps your downloads and
-        powers the AI tools when you add tokens.
+        powers the AI tools when you add tokens. Licensed for single-business use — no resale or
+        redistribution (each download includes a LICENSE.txt);{" "}
+        <Link href="/license" className="underline hover:text-slate dark:hover:text-slate-light">
+          see the License
+        </Link>
+        .
       </p>
     </div>
   );

@@ -33,6 +33,8 @@ export interface ProductPageData {
   secondaryCta?: { label: string; href: string };
   /** Monetization cards (e.g. the catalog item's 8 revenue hooks). */
   upsells?: { title: string; desc?: string; href: string; badge?: string }[];
+  /** Commercial-use license notice for downloadable template products. */
+  license?: { summary: string; href: string };
 }
 
 export default function ProductPageTemplate({
@@ -214,6 +216,15 @@ export default function ProductPageTemplate({
           <Link href={data.cta.href} className="mt-6 inline-block rounded-lg bg-white px-8 py-3.5 font-semibold text-navy transition hover:bg-gray-100">
             {data.cta.label}
           </Link>
+          {data.license && (
+            <p className="mx-auto mt-6 max-w-2xl text-xs text-gray-400">
+              {data.license.summary}{" "}
+              <Link href={data.license.href} className="text-gray-300 underline hover:text-white">
+                See the License
+              </Link>
+              .
+            </p>
+          )}
           <p className="mx-auto mt-8 max-w-2xl text-xs leading-relaxed text-gray-400">{RIDER_SHORT}</p>
         </div>
       </section>

@@ -13,6 +13,7 @@ import {
 import ProductPageTemplate, { type ProductPageData } from "@/components/ProductPageTemplate";
 import CatalogDownload from "@/components/CatalogDownload";
 import { SITE_URL } from "@/lib/app";
+import { LICENSE_SUMMARY, LICENSE_HREF } from "@/lib/license";
 
 // Prerender the committed slice; everything else renders on demand from the DB
 // once the full catalog is loaded.
@@ -107,6 +108,11 @@ export default async function CatalogItemPage({
         answer: "Yes — editable Word and PDF, with a filled example and a blank working copy.",
       },
       {
+        question: "How am I licensed to use it?",
+        answer:
+          "Single-business use: prepare unlimited bids for your own business or your employer's/client's, and edit freely. You may not resell, redistribute, or publish the templates. Agencies and resellers need a white-label license. Every download includes a LICENSE.txt; see the License.",
+      },
+      {
         question: "Does it guarantee an award?",
         answer:
           "No. It's a starting structure; award decisions rest solely with the agency. RFPScribe guarantees no outcome.",
@@ -130,6 +136,7 @@ export default async function CatalogItemPage({
     cta: { label: "Check your draft with AI", href: "/studio/compliance-audit" },
     secondaryCta: { label: "Generate with AI instead", href: "/studio/draft" },
     upsells: itemUpsells(it),
+    license: { summary: LICENSE_SUMMARY, href: LICENSE_HREF },
   };
 
   return (

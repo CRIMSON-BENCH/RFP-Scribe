@@ -41,6 +41,7 @@ const footerSections = [
     links: [
       { label: "Terms", href: "/terms" },
       { label: "Privacy", href: "/privacy" },
+      { label: "License", href: "/license" },
       { label: "Cookies", href: "/cookies" },
       { label: "Acceptable Use", href: "/acceptable-use" },
       { label: "Refunds", href: "/refunds" },

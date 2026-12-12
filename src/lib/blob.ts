@@ -7,7 +7,7 @@
  * entitlement. The 260,970-ZIP catalog is uploaded to Blob separately (via the
  * catalog/upload_to_blob.py script); its paths live in public.product_files.
  */
-import { head, getDownloadUrl } from "@vercel/blob";
+import { head, issueSignedToken, presignUrl } from "@vercel/blob";
 import { hasEntitlement } from "./entitlements";
 import { query, queryRaw, isDbConfigured } from "./db";
 
@@ -60,12 +60,41 @@ async function auditDownload(userId: string, productId: string, pathname: string
   }
 }
 
+/** Short lifetime for a download link — long enough to start the transfer,
+ *  short enough that a leaked URL is useless minutes later. */
+const DOWNLOAD_TTL_MS = 5 * 60_000;
+
+/**
+ * Mint a short-lived SIGNED download URL for a PRIVATE blob. The store is
+ * private (catalog/upload_to_blob.py uploads with x-vercel-blob-access:
+ * private), so a blob's own URL is never publicly reachable; the only way to
+ * read it is a signed URL we issue here, scoped to this one pathname, GET only,
+ * and valid for DOWNLOAD_TTL_MS. The client fetches the bytes straight from
+ * Blob storage with that URL — we never return a permanent or public link, and
+ * there is no public-link fallback. clientSigningToken is
+ * HMAC-SHA256(store secret, delegationToken); the CDN re-derives and verifies
+ * it, so the URL carries its own authorization and expires on its own.
+ */
 async function signed(pathname: string): Promise<GatedDownload> {
-  const meta = await head(pathname, { token: process.env.BLOB_READ_WRITE_TOKEN });
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  const meta = await head(pathname, { token });
+  const validUntil = Date.now() + DOWNLOAD_TTL_MS;
+  const delegated = await issueSignedToken({
+    token,
+    pathname,
+    operations: ["get"],
+    validUntil,
+  });
+  const { presignedUrl } = await presignUrl(delegated, {
+    operation: "get",
+    pathname,
+    validUntil,
+    access: "private",
+  });
   return {
-    url: meta.url,
+    url: presignedUrl,
     pathname: meta.pathname,
-    downloadUrl: getDownloadUrl(meta.url),
+    downloadUrl: presignedUrl,
     size: meta.size,
   };
 }

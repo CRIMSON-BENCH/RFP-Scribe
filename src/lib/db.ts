@@ -75,6 +75,21 @@ CREATE TABLE IF NOT EXISTS rfp.token_grants (
   credited_at       TIMESTAMPTZ
 );
 CREATE INDEX IF NOT EXISTS rfp_token_grants_user_idx ON rfp.token_grants (user_id, status);
+CREATE TABLE IF NOT EXISTS rfp.pipeline (
+  id          TEXT PRIMARY KEY,
+  app_id      TEXT NOT NULL DEFAULT 'rfp',
+  user_id     TEXT NOT NULL,
+  title       TEXT NOT NULL,
+  agency      TEXT,
+  stage       TEXT NOT NULL DEFAULT 'identify',
+  value_cents BIGINT,
+  due_date    DATE,
+  source_url  TEXT,
+  notes       TEXT,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS rfp_pipeline_user_idx ON rfp.pipeline (user_id, stage);
 `;
 
 export async function ensureSchema(): Promise<void> {

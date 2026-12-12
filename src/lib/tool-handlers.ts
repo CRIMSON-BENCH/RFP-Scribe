@@ -23,6 +23,13 @@ import {
   type MarketContext,
   type MarketQuery,
 } from "./award-data";
+import {
+  extractRequirements,
+  diffMatrices,
+  matrixMarkdown,
+  diffMarkdown,
+  requirementsDigest,
+} from "./compliance";
 
 type Input = Record<string, string>;
 
@@ -179,26 +186,24 @@ export const TOOL_HANDLERS: Record<string, ToolHandler> = {
     maxTokens: 4000,
     estTokens: 6000,
     system:
-      "You are a federal proposal compliance analyst. You build precise, auditable compliance matrices from solicitation text. You never invent requirements.",
-    buildPrompt: (input) =>
-      `Build a compliance matrix from the following solicitation text. Output a GitHub-flavored markdown table with columns: #, Requirement (verbatim or tightly paraphrased), Type (Shall/Must/Should/Will), Source (section if identifiable), How to Address (one concrete sentence). Then list any ambiguous or missing items under a "Gaps & clarifications" heading.\n\nSOLICITATION:\n"""\n${v(input, "rfpText")}\n"""`,
-    buildPreview: (input) => {
-      const reqs = sentences(v(input, "rfpText")).filter((s) =>
-        /\b(shall|must|will|should|is required to|are required to|required)\b/i.test(s),
-      );
-      if (!reqs.length) {
-        return "No obligation sentences (shall/must/should/will) were detected in the text you pasted. Paste Section L & M or the SOW/PWS, then run the AI pass to build a full, mapped compliance matrix.";
+      "You are a federal proposal compliance analyst. You build precise, auditable, section-mapped compliance matrices from solicitation text, keep each requirement traceable by its given ID, and explain amendment changes. You never invent requirements.",
+    buildPrompt: (input) => {
+      const base = extractRequirements(v(input, "rfpText"));
+      const amendText = v(input, "amendment");
+      if (amendText) {
+        const diff = diffMatrices(base, extractRequirements(amendText));
+        return `A deterministic parser matched the base solicitation against its amendment by stable requirement ID.\n\nADDED (${diff.added.length}):\n${requirementsDigest(diff.added)}\n\nREMOVED (${diff.removed.length}):\n${requirementsDigest(diff.removed)}\n\nFULL AMENDED REQUIREMENT SET:\n${requirementsDigest(extractRequirements(amendText))}\n\nProduce: (1) the updated compliance matrix (columns: ID, Requirement, Type, Section, How to Address) keeping each given ID; (2) an "Amendment impact" section explaining, for each added/removed requirement, what must change in the outline, section assignments, and any existing draft; (3) "Gaps & clarifications" for anything ambiguous. Markdown.`;
       }
-      const rows = reqs.slice(0, 40).map((s, i) => {
-        const type = /\bshall|must\b/i.test(s)
-          ? "Shall/Must"
-          : /\bshould\b/i.test(s)
-            ? "Should"
-            : "Will";
-        const req = s.length > 160 ? s.slice(0, 157) + "…" : s;
-        return `| ${i + 1} | ${req.replace(/\|/g, "\\|")} | ${type} | — run AI to verify — |`;
-      });
-      return `## Compliance matrix — free preview (${reqs.length} requirements detected)\n\n| # | Requirement | Type | Addressed? |\n| --- | --- | --- | --- |\n${rows.join("\n")}\n\n_This deterministic preview extracts obligation sentences only. Run the AI pass to map each to a section, verify coverage, and surface gaps._`;
+      return `A deterministic parser extracted these section-tagged requirements (keep each given ID for traceability):\n\n${requirementsDigest(base)}\n\nBuild a compliance matrix as a GitHub-flavored markdown table with columns: ID, Requirement (verbatim or tightly paraphrased), Type (Shall/Must/Should/Will), Section (L/M/C), How to Address (one concrete sentence). Verify each requirement's section mapping and correct any the parser mis-tagged. Then list ambiguous or missing items under a "Gaps & clarifications" heading.\n\nSOLICITATION:\n"""\n${v(input, "rfpText")}\n"""`;
+    },
+    buildPreview: (input) => {
+      const base = extractRequirements(v(input, "rfpText"));
+      const matrix = matrixMarkdown(base);
+      const amendText = v(input, "amendment");
+      if (amendText) {
+        return `${matrix}\n\n${diffMarkdown(diffMatrices(base, extractRequirements(amendText)))}`;
+      }
+      return matrix;
     },
   },
 

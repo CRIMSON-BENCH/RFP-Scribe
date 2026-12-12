@@ -6,10 +6,15 @@ import AiDisclaimer from "@/components/AiDisclaimer";
 
 interface Factor { name: string; weight: number; points: number; note: string }
 interface Win { score: number; band: string; factors: Factor[] }
+interface Band { lowCents: number; medianCents: number; highCents: number; count: number; source: string }
 interface Item {
   id: string; title: string; agency: string; type: string; naics: string;
   setAside: string; posted: string; deadline: string; url: string; description?: string;
-  source: "sam" | "grants"; win: Win;
+  source: "sam" | "grants"; win: Win; band?: Band;
+}
+
+function usd(cents: number): string {
+  return `$${Math.round(cents / 100).toLocaleString("en-US")}`;
 }
 type DraftOutcome =
   | { mode: "ai"; text: string; model: string; tokensCharged: number }
@@ -117,6 +122,11 @@ export default function RadarClient() {
                 </div>
                 <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{o.agency} · {o.naics} · {o.setAside}</p>
                 <p className="mt-1 text-xs text-gray-400">Posted {o.posted || "—"} · Due {o.deadline || "—"}</p>
+                {o.band && (
+                  <p className="mt-1 text-xs text-slate dark:text-slate-light">
+                    Award history ({o.band.source}): <strong>{usd(o.band.lowCents)}–{usd(o.band.highCents)}</strong> competitive band · median {usd(o.band.medianCents)} · {o.band.count} comparable awards
+                  </p>
+                )}
               </div>
               <div className="shrink-0 text-right">
                 <div className="font-display text-2xl font-bold text-navy dark:text-white">{o.win.score}%</div>

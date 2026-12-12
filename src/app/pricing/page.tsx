@@ -5,7 +5,8 @@ import { faqLd } from "@/lib/seo";
 import PricingTable, { type PlanView } from "@/components/PricingTable";
 import TokenPacks, { type PackView } from "@/components/TokenPacks";
 import { PLANS, TOKEN_PACKS, BUNDLES, DFY_PACKAGES, MATCH_PLANS, dollars, yearlyPerMonth } from "@/lib/stripe";
-import { RIDER_SHORT } from "@/lib/app";
+import { RIDER_SHORT, APP_NAME } from "@/lib/app";
+import { acknowledgementText } from "@crimson-bench/core/legal";
 
 export const metadata: Metadata = {
   title: "Pricing — Plans & Tokens",
@@ -57,6 +58,10 @@ export default function PricingPage() {
     blurb: t.blurb,
   }));
 
+  // Per-purchase clickwrap copy, shown at the point of purchase; the checkout
+  // route records the matching ConsentRecord to public.legal_consents.
+  const purchaseAck = acknowledgementText({ appName: APP_NAME, context: "purchase" });
+
   return (
     <>
       <JsonLd data={faqLd(FAQS)} />
@@ -69,7 +74,7 @@ export default function PricingPage() {
         </div>
 
         <div className="mt-12">
-          <PricingTable plans={plans} />
+          <PricingTable plans={plans} acknowledgement={purchaseAck} />
         </div>
 
         <div id="tokens" className="mt-20 scroll-mt-24">
@@ -80,7 +85,7 @@ export default function PricingPage() {
             </p>
           </div>
           <div className="mt-10">
-            <TokenPacks packs={packs} />
+            <TokenPacks packs={packs} acknowledgement={purchaseAck} />
           </div>
         </div>
 

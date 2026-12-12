@@ -11,6 +11,7 @@ import {
 } from "@/lib/stripe";
 import { requireUser, isAuthConfigured } from "@/lib/auth";
 import { SITE_URL } from "@/lib/app";
+import { recordConsent } from "@/lib/consent";
 import { track } from "@vercel/analytics/server";
 
 export const runtime = "nodejs";
@@ -81,6 +82,15 @@ export async function POST(req: NextRequest) {
       allowPromotionCodes: true,
       metadata,
     });
+    // Per-purchase clickwrap: record the consent the buyer accepted at checkout,
+    // versioned + tied to this order (session id). Best-effort — never block.
+    try {
+      const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || undefined;
+      const userAgent = req.headers.get("user-agent") || undefined;
+      await recordConsent({ userId, kind: "purchase", ref: session.id, ip, userAgent });
+    } catch {
+      /* consent logging is best-effort */
+    }
     // Conversion funnel (step 2 of signup → checkout → paid). Best-effort.
     try {
       await track("checkout_started", {

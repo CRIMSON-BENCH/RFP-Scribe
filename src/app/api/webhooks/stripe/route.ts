@@ -12,6 +12,7 @@ import {
 import {
   grantSubscription,
   recordTokenGrant,
+  creditTokenGrant,
   type PlanId,
 } from "@/lib/entitlements";
 import { sendTransactional, emailUrl } from "@/lib/email";
@@ -58,15 +59,24 @@ export async function POST(req: NextRequest) {
         } else if (md.kind === "tokens" && md.id) {
           const pack = TOKEN_PACKS.find((t) => t.id === md.id);
           if (pack) {
+            // Ledger row (idempotent on the session id) …
             await recordTokenGrant({
               userId,
               packId: pack.id,
               tokens: pack.tokens,
               stripeSessionId: s.id,
             });
-            // The ledger row above is idempotent (unique on the Stripe session).
-            // A reconciliation applies the wallet credit once cb-core's wallet
-            // client exposes credit(); see STRIPE-GOLIVE.md for the go-live gate.
+            // … then apply the actual wallet credit (cb-core 0.3.1 credit()),
+            // idempotent on the Stripe payment id so a replay never double-credits.
+            // This is the top-up that makes paid tokens spendable.
+            const ref =
+              typeof s.payment_intent === "string" ? s.payment_intent : s.id;
+            await creditTokenGrant({
+              userId,
+              tokens: pack.tokens,
+              ref,
+              stripeSessionId: s.id,
+            });
           }
         }
       }

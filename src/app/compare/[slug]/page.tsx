@@ -27,7 +27,7 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
     },
     {
       question: `How much can I save switching from ${comp.competitorName} to RFPScribe?`,
-      answer: `${comp.savings}. RFPScribe starts with a free trial, then $2/draft or $19–$149/mo, compared to ${comp.competitorName} at ${comp.competitorPricing}.`,
+      answer: `${comp.savings}. RFPScribe starts with a free tier, then plans from $29/mo (to $399 Agency) plus pay-as-you-go token packs from $9, compared to ${comp.competitorName} at ${comp.competitorPricing}.`,
     },
     {
       question: `What does RFPScribe offer that ${comp.competitorName} doesn't?`,

@@ -1,10 +1,12 @@
 /**
  * The six shared legal pages (BUILD-SPEC §3.6) rendered from
- * @crimson-bench/core/legal with RFPScribe's operative riders (no award
- * guarantee, no agency affiliation, not advice — BUILD-SPEC §6.4).
+ * @crimson-bench/core/legal over the Delaware master Terms, with RFPScribe's
+ * canonical operative rider pulled in by appId ("rfp" → no award guarantee /
+ * no agency affiliation / not advice). The rider is the single source of truth
+ * in cb-core (APP_RIDERS.rfp) and stays in step with the email footer.
  */
 import { getLegalPages, type LegalPage } from "@crimson-bench/core/legal";
-import { APP_NAME, COMPANY, DOMAIN, SUPPORT_EMAIL, RIDERS } from "./app";
+import { APP_NAME, COMPANY, DOMAIN, SUPPORT_EMAIL } from "./app";
 
 export type { LegalPage };
 
@@ -24,7 +26,7 @@ export function legalPages(): LegalPage[] {
     domain: DOMAIN,
     contactEmail: SUPPORT_EMAIL,
     governingLaw: "State of Delaware, USA",
-    riders: RIDERS,
+    appId: "rfp",
   });
 }
 

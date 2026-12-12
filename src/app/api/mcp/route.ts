@@ -11,8 +11,8 @@ export const dynamic = "force-dynamic";
 
 /**
  * RFPScribe MCP server (BUILD-SPEC §3.9) — minimal JSON-RPC over HTTP:
- * initialize, tools/list, tools/call. The six studio tools are exposed as MCP
- * tools; tools/call is keyed (Authorization: Bearer <api key>) and metered
+ * initialize, tools/list, tools/call. Every studio tool is exposed as an MCP
+ * tool; tools/call is keyed (Authorization: Bearer <api key>) and metered
  * against the key owner's wallet, same house rule as the app and REST API.
  * Add as a Claude connector at {SITE_URL}/api/mcp.
  */

@@ -14,8 +14,9 @@ export default function StudioIndex() {
     <section className="mx-auto max-w-6xl px-6 py-14">
       <h1 className="font-display text-4xl font-bold text-navy dark:text-white">AI Studio</h1>
       <p className="mt-3 max-w-2xl text-gray-600 dark:text-gray-300">
-        Six capture tools, one token balance. Try any of them free — you&rsquo;ll get a deterministic
-        preview and an upsell. Add tokens to run the full AI pass. Free tools never spend tokens.
+        {STUDIO_TOOLS.length} capture tools, one token balance. Try any of them free — you&rsquo;ll get a
+        deterministic preview and an upsell. Add tokens to run the full AI pass. Free tools never
+        spend tokens.
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { productLd, faqLd, breadcrumbLd } from "@/lib/seo";
@@ -30,9 +31,19 @@ export interface ProductPageData {
   url: string;
   cta: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
+  /** Monetization cards (e.g. the catalog item's 8 revenue hooks). */
+  upsells?: { title: string; desc?: string; href: string; badge?: string }[];
 }
 
-export default function ProductPageTemplate({ data }: { data: ProductPageData }) {
+export default function ProductPageTemplate({
+  data,
+  downloadSlot,
+  extraSection,
+}: {
+  data: ProductPageData;
+  downloadSlot?: ReactNode;
+  extraSection?: ReactNode;
+}) {
   return (
     <>
       <JsonLd
@@ -84,6 +95,8 @@ export default function ProductPageTemplate({ data }: { data: ProductPageData })
               </Link>
             )}
           </div>
+
+          {downloadSlot && <div className="mt-8">{downloadSlot}</div>}
         </div>
       </section>
 
@@ -109,6 +122,8 @@ export default function ProductPageTemplate({ data }: { data: ProductPageData })
         </div>
       </section>
 
+      {extraSection}
+
       {data.outcomes && data.outcomes.length > 0 && (
         <section className="bg-white py-14 dark:bg-navy-dark">
           <div className="mx-auto max-w-3xl px-6">
@@ -118,6 +133,36 @@ export default function ProductPageTemplate({ data }: { data: ProductPageData })
                 <li key={o} className="rounded-lg border border-border-light bg-warm p-4 text-sm text-gray-700 dark:border-border-dark dark:bg-surface-dark dark:text-gray-300">{o}</li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {data.upsells && data.upsells.length > 0 && (
+        <section className="bg-white py-14 dark:bg-navy-dark">
+          <div className="mx-auto max-w-3xl px-6">
+            <h2 className="font-display text-2xl font-bold text-navy dark:text-white">Go further</h2>
+            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+              The template is free. These add the AI, the bundle, and the done-for-you help that win the bid.
+            </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {data.upsells.map((u) => (
+                <Link
+                  key={u.title}
+                  href={u.href}
+                  className="group rounded-lg border border-border-light bg-warm p-4 transition hover:border-slate hover:shadow-sm dark:border-border-dark dark:bg-surface-dark"
+                >
+                  {u.badge && (
+                    <span className="inline-block rounded-full bg-sky px-2 py-0.5 text-[10px] font-semibold text-slate dark:bg-sky-dark dark:text-slate-light">
+                      {u.badge}
+                    </span>
+                  )}
+                  <p className="mt-1 text-sm font-semibold text-navy group-hover:text-slate dark:text-white dark:group-hover:text-slate-light">
+                    {u.title}
+                  </p>
+                  {u.desc && <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{u.desc}</p>}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       )}

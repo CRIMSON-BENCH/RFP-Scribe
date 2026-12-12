@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { faqLd } from "@/lib/seo";
 import PricingTable, { type PlanView } from "@/components/PricingTable";
 import TokenPacks, { type PackView } from "@/components/TokenPacks";
-import { PLANS, TOKEN_PACKS, dollars, yearlyPerMonth } from "@/lib/stripe";
+import { PLANS, TOKEN_PACKS, BUNDLES, DFY_PACKAGES, MATCH_PLANS, dollars, yearlyPerMonth } from "@/lib/stripe";
 import { RIDER_SHORT } from "@/lib/app";
 
 export const metadata: Metadata = {
@@ -80,6 +81,88 @@ export default function PricingPage() {
           </div>
           <div className="mt-10">
             <TokenPacks packs={packs} />
+          </div>
+        </div>
+
+        <div id="bundles" className="mt-20 scroll-mt-24">
+          <div className="text-center">
+            <h2 className="font-display text-3xl font-bold text-navy dark:text-white">Template bundles</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-gray-600 dark:text-gray-300">
+              Every one of the 260,970 templates is free with a free account. Bundles are the
+              one-off on-ramp: grab a whole agency in one download, or unlock the entire catalog.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {BUNDLES.map((b) => (
+              <div key={b.id} className="rounded-xl border border-border-light bg-white p-6 dark:border-border-dark dark:bg-surface-dark">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="font-display text-lg font-bold text-navy dark:text-white">{b.name}</h3>
+                  <span className="font-display text-2xl font-bold text-navy dark:text-white">{dollars(b.priceCents)}</span>
+                </div>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{b.blurb}</p>
+                <Link href="/signup" className="mt-5 inline-block rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-light dark:bg-slate dark:hover:bg-slate-light">
+                  Get {b.name.toLowerCase()}
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div id="match" className="mt-20 scroll-mt-24">
+          <div className="text-center">
+            <h2 className="font-display text-3xl font-bold text-navy dark:text-white">Funder Match</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-gray-600 dark:text-gray-300">
+              The subscription that replaces the listing sites. Your profile in, ranked grants and
+              RFPs out — scored on fit across SAM.gov and Grants.gov, with eligibility checks and an
+              auto-drafted first response. A fraction of what Instrumentl charges.
+            </p>
+          </div>
+          <div className="mx-auto mt-10 grid max-w-3xl gap-5 md:grid-cols-2">
+            {MATCH_PLANS.map((m) => (
+              <div key={m.id} className="rounded-xl border border-border-light bg-white p-6 dark:border-border-dark dark:bg-surface-dark">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="font-display text-lg font-bold text-navy dark:text-white">{m.name}</h3>
+                  <span className="font-display text-2xl font-bold text-navy dark:text-white">{dollars(m.monthlyCents)}<span className="text-sm font-normal text-gray-400">/mo</span></span>
+                </div>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{m.blurb}</p>
+                <ul className="mt-4 space-y-2">
+                  {m.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
+                      <svg className="mt-0.5 h-4 w-4 shrink-0 text-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/signup" className="mt-5 inline-block rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-light dark:bg-slate dark:hover:bg-slate-light">
+                  Start {m.name}
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div id="dfy" className="mt-20 scroll-mt-24">
+          <div className="text-center">
+            <h2 className="font-display text-3xl font-bold text-navy dark:text-white">Done-for-you</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-gray-600 dark:text-gray-300">
+              No time to write it? Our expert writers complete your response — fixed scope, fixed
+              price, well below what proposal-writing firms charge.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {DFY_PACKAGES.map((d) => (
+              <div key={d.id} className="rounded-xl border border-border-light bg-white p-6 dark:border-border-dark dark:bg-surface-dark">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="font-display text-lg font-bold text-navy dark:text-white">{d.name}</h3>
+                  <span className="font-display text-xl font-bold text-navy dark:text-white">{dollars(d.priceCents)}</span>
+                </div>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{d.blurb}</p>
+                <p className="mt-3 text-xs text-gray-400">Turnaround: {d.turnaround}</p>
+                <Link href="/signup" className="mt-5 inline-block rounded-lg border border-border-light px-5 py-2.5 text-sm font-semibold text-navy hover:bg-warm dark:border-border-dark dark:text-white dark:hover:bg-surface-dark">
+                  Request this package
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
 

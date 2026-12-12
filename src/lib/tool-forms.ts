@@ -93,6 +93,23 @@ export const TOOL_FIELDS: Record<string, ToolField[]> = {
     { name: "evalCriteria", label: "Evaluation criteria (Section M)", type: "textarea", placeholder: "The factors and subfactors the evaluators will score against.", required: true },
     { name: "draft", label: "Your proposal draft", type: "textarea", placeholder: "Paste the section(s) to tear apart. The review scores it against the criteria and flags every weakness.", required: true },
   ],
+  "compliance-audit": [
+    { name: "rfpText", label: "RFP / solicitation text", type: "textarea", placeholder: "Paste Section L & M, the SOW/PWS, or the requirement list.", required: true },
+    { name: "draft", label: "Your proposal draft", type: "textarea", placeholder: "Paste your draft. The audit scores how well it covers every Shall/Must and flags the gaps.", required: true },
+  ],
+  "funder-match": [
+    { name: "profile", label: "Your organization", type: "textarea", placeholder: "Mission, what you do, NAICS code(s), set-aside/eligibility, size, geography, and relevant past work.", required: true },
+    { name: "focus", label: "Focus / keywords (optional)", type: "textarea", placeholder: "Sectors, program areas, or keywords to prioritize — e.g. 'rural health, telehealth, HRSA'." },
+    { name: "fundingType", label: "Funding type preference", type: "select", options: ["Any", "Federal grants", "Federal contracts", "State / local", "Foundation grants"] },
+  ],
+  "past-performance": [
+    { name: "target", label: "Target requirement", type: "textarea", placeholder: "The current pursuit — scope, agency, size, complexity — so each effort can be matched to it.", required: true },
+    { name: "contracts", label: "Your prior efforts", type: "textarea", placeholder: "List your prior contracts/projects, one per line — customer, scope, value, period if you have it.", required: true },
+  ],
+  "post-mortem": [
+    { name: "proposal", label: "The losing proposal", type: "textarea", placeholder: "Paste the proposal (or the key sections) that lost.", required: true },
+    { name: "debrief", label: "Agency debrief / feedback", type: "textarea", placeholder: "Paste the debrief, evaluation feedback, or scores if you have them — the sharper the input, the sharper the review." },
+  ],
 };
 
 export function getToolFields(slug: string): ToolField[] {

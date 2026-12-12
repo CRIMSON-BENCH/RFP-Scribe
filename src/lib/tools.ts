@@ -37,13 +37,31 @@ export const STUDIO_TOOLS: StudioTool[] = [
     feature: "compliance-matrix",
   },
   {
+    slug: "compliance-audit",
+    name: "Compliance Auto-Audit",
+    blurb:
+      "Upload the RFP and your draft — the AI scores compliance-matrix coverage, flags every unaddressed Shall/Must, and tells you what to fix before you submit.",
+    price: "$10–$25",
+    tier: "premium",
+    feature: "compliance-audit",
+  },
+  {
     slug: "draft",
     name: "Proposal Drafter",
     blurb:
-      "Draft compliant proposal and grant sections from your capabilities and the solicitation — tech, management, past performance.",
-    price: "Metered",
+      "Draft compliant proposal and grant sections from your capabilities and the solicitation — tech, management, past performance. Or let our writers do it for you.",
+    price: "Metered + DFY",
     tier: "standard",
     feature: "proposal-draft",
+  },
+  {
+    slug: "funder-match",
+    name: "Funder Match",
+    blurb:
+      "Your profile in, ranked grants and RFPs out — matched across SAM.gov and Grants.gov, scored on fit, and auto-drafted. The subscription that replaces the listing sites.",
+    price: "Subscription",
+    tier: "standard",
+    feature: "funder-match",
   },
   {
     slug: "win-loss",
@@ -80,6 +98,24 @@ export const STUDIO_TOOLS: StudioTool[] = [
     price: "$25–$75",
     tier: "premium",
     feature: "red-team",
+  },
+  {
+    slug: "past-performance",
+    name: "Past-Performance Library",
+    blurb:
+      "Turn your prior contracts into a reusable, relevance-matched past-performance library — CPARS-style write-ups the AI tailors to each new pursuit.",
+    price: "Metered",
+    tier: "standard",
+    feature: "past-performance",
+  },
+  {
+    slug: "post-mortem",
+    name: "Rejection Post-Mortem",
+    blurb:
+      "Paste a losing proposal and the debrief — the AI tells you why you lost, which factors cost you, and exactly what to fix so the next bid wins.",
+    price: "$10–$25",
+    tier: "standard",
+    feature: "post-mortem",
   },
 ];
 

@@ -13,7 +13,7 @@ import { getAllComparisonSlugs } from "@/data/comparisons";
 import { getAllToolPageSlugs } from "@/data/tools-pages";
 import { getAllServiceSlugs } from "@/data/services";
 import { getAllBlogSlugs } from "@/data/blog";
-import { getAllCatalogSlugs } from "@/data/catalog";
+import { INDEXED_FAMILY_SLUGS } from "@/data/catalog";
 import { getAllGrantProgramSlugs } from "@/data/grant-programs";
 import { STUDIO_TOOLS } from "@/lib/tools";
 
@@ -69,7 +69,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const catalogPages: MetadataRoute.Sitemap = getAllCatalogSlugs().map((slug) => ({
+  // Only the strong, curated family hubs are indexed. The other families and
+  // every individual /catalog/[family]/[item] page are noindex,follow at 260K
+  // scale (SEO-CONTENT-PLAYBOOK §5 anti-thin gate), so they stay out of the map.
+  const catalogPages: MetadataRoute.Sitemap = INDEXED_FAMILY_SLUGS.map((slug) => ({
     url: `${BASE}/catalog/${slug}`,
     lastModified: now,
     changeFrequency: "weekly",

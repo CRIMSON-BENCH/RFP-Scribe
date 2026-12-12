@@ -149,6 +149,74 @@ export const TOKEN_PACKS: TokenPack[] = [
   { id: "bulk", name: "Capture pack", tokens: 1_000_000, priceCents: 12900, blurb: "Full capture season" },
 ];
 
+/**
+ * Catalog bundles (owner intake 2026-12-11). Individual templates are free; the
+ * paid one-off on-ramp is bundles — a premium single template, a per-agency /
+ * category pack, and all-access. Priced to undercut incumbents 40–60%.
+ */
+export interface Bundle {
+  id: string;
+  name: string;
+  priceCents: number;
+  blurb: string;
+  kind: "single" | "category" | "all-access";
+}
+
+export const BUNDLES: Bundle[] = [
+  { id: "premium-template", name: "Premium template", priceCents: 1900, blurb: "A single premium / agency-specific template, polished and ready.", kind: "single" },
+  { id: "category-pack", name: "Category bundle", priceCents: 4900, blurb: "Every template for one agency or category in one download.", kind: "category" },
+  { id: "all-access", name: "All-access catalog", priceCents: 9900, blurb: "All 260,970 templates across every family — one price, forever.", kind: "all-access" },
+];
+
+/**
+ * Done-for-you packages (owner intake): productized, fixed-scope high-ticket.
+ * Our expert writers complete the response. Priced below proposal-writing
+ * services ($5k–$20k+) by design.
+ */
+export interface DfyPackage {
+  id: string;
+  name: string;
+  priceCents: number;
+  blurb: string;
+  turnaround: string;
+}
+
+export const DFY_PACKAGES: DfyPackage[] = [
+  { id: "capability-statement", name: "Capability statement", priceCents: 50000, blurb: "A buyer-ready, agency-tailored one-pager, written for you.", turnaround: "3–5 business days" },
+  { id: "grant-application", name: "Grant application", priceCents: 150000, blurb: "A complete, reviewer-aligned grant narrative with budget narrative.", turnaround: "7–10 business days" },
+  { id: "full-rfp-response", name: "Full RFP response", priceCents: 250000, blurb: "A compliant, submission-ready federal proposal — all volumes.", turnaround: "10–15 business days" },
+];
+
+/**
+ * Funder Match — the subscription that replaces the listing sites (owner
+ * intake). Ranked, profile-scored grant + RFP matches across SAM.gov and
+ * Grants.gov, auto-drafted. Undercuts Instrumentl ($179–$799/mo).
+ */
+export interface MatchPlan {
+  id: string;
+  name: string;
+  monthlyCents: number;
+  blurb: string;
+  features: string[];
+}
+
+export const MATCH_PLANS: MatchPlan[] = [
+  {
+    id: "match-starter",
+    name: "Funder Match",
+    monthlyCents: 1900,
+    blurb: "Ranked matches for one profile.",
+    features: ["Daily SAM.gov + Grants.gov scan", "Profile-scored fit ranking", "Weekly match digest", "Eligibility checks"],
+  },
+  {
+    id: "match-pro",
+    name: "Funder Match Pro",
+    monthlyCents: 4900,
+    blurb: "Multi-profile + auto-draft.",
+    features: ["Everything in Funder Match", "Up to 5 profiles", "Auto-drafted first response", "Priority opportunity alerts"],
+  },
+];
+
 /** Canonical product id for a plan, e.g. rfp_plan_pro. */
 export function planProductId(plan: PlanId): string {
   return catalogId({ appId: APP_ID, family: "plan", slug: plan });
@@ -157,6 +225,26 @@ export function planProductId(plan: PlanId): string {
 /** Canonical product id for a token pack, e.g. rfp_tokens_pro. */
 export function tokenPackProductId(packId: string): string {
   return catalogId({ appId: APP_ID, family: "tokens", slug: packId });
+}
+
+/** Canonical product id for a bundle, e.g. rfp_bundle_all-access. */
+export function bundleProductId(bundleId: string): string {
+  return catalogId({ appId: APP_ID, family: "bundle", slug: bundleId });
+}
+
+/** Canonical product id for a DFY package, e.g. rfp_dfy_grant-application. */
+export function dfyProductId(pkgId: string): string {
+  return catalogId({ appId: APP_ID, family: "dfy", slug: pkgId });
+}
+
+/** Canonical product id for a Funder Match plan, e.g. rfp_match_match-pro. */
+export function matchProductId(planId: string): string {
+  return catalogId({ appId: APP_ID, family: "match", slug: planId });
+}
+
+/** Canonical product id for a single catalog item, e.g. rfp_catalog_<sku>. */
+export function catalogItemProductId(sku: string): string {
+  return catalogId({ appId: APP_ID, family: "catalog", slug: sku.toLowerCase() });
 }
 
 export function dollars(cents: number): string {

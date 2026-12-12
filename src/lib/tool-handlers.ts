@@ -206,6 +206,77 @@ export const TOOL_HANDLERS: Record<string, ToolHandler> = {
     buildPreview: (input) =>
       `## Fit analysis — free preview\n\nAdd tokens to run the AI fit score and go/no-go for this opportunity against your profile. The free opportunity search and the deterministic keyword-match score above are always free.`,
   },
+
+  "compliance-audit": {
+    maxTokens: 4000,
+    estTokens: 8000,
+    system:
+      "You are a federal proposal compliance auditor. You compare a draft against a solicitation's requirements, score coverage requirement-by-requirement, and flag every unaddressed Shall/Must with a concrete fix. You never invent requirements or claim coverage that isn't in the draft.",
+    buildPrompt: (input) =>
+      `Audit the DRAFT against the SOLICITATION. Output: (1) a coverage table with columns #, Requirement (verbatim/paraphrased), Type (Shall/Must/Should/Will), Addressed? (Yes/Partial/No), Where (section in the draft or "—"), Fix (one concrete sentence if not fully addressed); (2) a coverage score (addressed ÷ total Shall/Must) with the count; (3) the top must-fix gaps in priority order. Markdown.\n\nSOLICITATION:\n"""\n${v(input, "rfpText")}\n"""\n\nDRAFT:\n"""\n${v(input, "draft")}\n"""`,
+    buildPreview: (input) => {
+      const reqs = sentences(v(input, "rfpText")).filter((s) =>
+        /\b(shall|must|will|should|is required to|are required to|required)\b/i.test(s),
+      );
+      if (!reqs.length) {
+        return "No obligation sentences (shall/must/should/will) were detected in the solicitation you pasted. Paste Section L & M or the SOW/PWS plus your draft, then run the AI audit for a scored, requirement-by-requirement coverage report.";
+      }
+      const draft = v(input, "draft").toLowerCase();
+      let hit = 0;
+      const rows = reqs.slice(0, 40).map((s, i) => {
+        const key = s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 5)[0] ?? "";
+        const covered = key && draft.includes(key);
+        if (covered) hit++;
+        const req = s.length > 140 ? s.slice(0, 137) + "…" : s;
+        return `| ${i + 1} | ${req.replace(/\|/g, "\\|")} | ${covered ? "✓ keyword found" : "⚠ not found"} |`;
+      });
+      const pct = reqs.length ? Math.round((hit / Math.min(reqs.length, 40)) * 100) : 0;
+      return `## Compliance auto-audit — free preview\n\n**Deterministic keyword coverage: ~${pct}%** (${hit}/${Math.min(reqs.length, 40)} requirements had a keyword match in your draft)\n\n| # | Requirement | Keyword in draft? |\n| --- | --- | --- |\n${rows.join("\n")}\n\n_This free preview only checks keyword presence. Run the AI audit for a true Yes/Partial/No coverage call per requirement, the section each maps to, and a prioritized fix list._`;
+    },
+  },
+
+  "funder-match": {
+    maxTokens: 2500,
+    estTokens: 5000,
+    system:
+      "You are a funding-match strategist for small businesses and nonprofits. From an organization's profile you identify the grant programs and contract opportunities that fit best, explain the fit, and flag eligibility. You never promise funding.",
+    buildPrompt: (input) =>
+      `From this organization's profile, produce a ranked shortlist of the grant programs and federal/state opportunities that fit best. For each: the program/opportunity, why it fits (mission, NAICS, eligibility), the fit score 0–100, the eligibility check, and the first action. Then name the single best next pursuit. Markdown.\n\nORGANIZATION PROFILE:\n${v(input, "profile")}\n\nFOCUS / KEYWORDS:\n${v(input, "focus") || "(none given — infer from the profile)"}\n\nFUNDING TYPE PREFERENCE: ${v(input, "fundingType") || "any"}`,
+    buildPreview: (input) => {
+      const terms = bullets(v(input, "focus") || v(input, "profile"), 6);
+      const list = terms.length ? terms.map((t) => `- ${t}`).join("\n") : "- [Add your mission, NAICS, and eligibility]";
+      return `## Funder Match — free preview\n\n**Your match signals:**\n${list}\n\n**Where Funder Match looks (live):**\n- SAM.gov active opportunities (federal contracts)\n- Grants.gov open funding (federal grants)\n- Your NAICS, set-aside, and keyword fit, scored\n\nThe free [Radar](/radar) already searches SAM.gov + Grants.gov. Subscribe to Funder Match to get a ranked, profile-scored shortlist with eligibility checks and an auto-drafted first response — refreshed on a schedule.`;
+    },
+  },
+
+  "past-performance": {
+    maxTokens: 3500,
+    estTokens: 6000,
+    system:
+      "You are a past-performance specialist. You turn a contractor's prior work into relevance-matched, CPARS-style write-ups that connect each effort to a current requirement by scope, size, and complexity. You never fabricate contracts, values, or references.",
+    buildPrompt: (input) =>
+      `Build a past-performance library from the prior efforts below, each as a reusable write-up: Customer/Agency, Contract value & period, Scope summary, and a Relevance paragraph tying it to the TARGET requirement by scope/size/complexity. Mark any missing data as [INSERT …]. Then rank the efforts by relevance to the target. Markdown.\n\nTARGET REQUIREMENT:\n${v(input, "target")}\n\nPRIOR EFFORTS:\n${v(input, "contracts")}`,
+    buildPreview: (input) => {
+      const efforts = bullets(v(input, "contracts"), 6);
+      const list = efforts.length
+        ? efforts.map((e, i) => `**${i + 1}. ${e}**\n- Customer/Agency: [INSERT]\n- Value & PoP: [INSERT]\n- Relevance to target: [run AI to connect scope/size/complexity]`).join("\n\n")
+        : "- [List your prior contracts, one per line]";
+      return `## Past-Performance Library — free preview\n\n**Target requirement:** ${v(input, "target") || "—"}\n\n${list}\n\n_This free preview structures your efforts. Run the AI pass for relevance paragraphs tied to the target requirement and a relevance ranking you can reuse across bids._`;
+    },
+  },
+
+  "post-mortem": {
+    maxTokens: 3000,
+    estTokens: 6000,
+    system:
+      "You are a capture coach who runs honest, specific loss reviews. From a losing proposal and the debrief you identify why the bid lost, which evaluation factors cost the award, and exactly what to change next time. You are candid but constructive, and you never blame the evaluators without evidence in the debrief.",
+    buildPrompt: (input) =>
+      `Run a rejection post-mortem. Output: (1) the most likely reasons this bid lost, each tied to evidence in the draft or debrief; (2) a factor-by-factor read of where it fell short; (3) the 5 highest-leverage fixes for the next pursuit, in priority order; (4) what to reuse because it was strong. Markdown.\n\nPROPOSAL (excerpt or full):\n"""\n${v(input, "proposal")}\n"""\n\nDEBRIEF / FEEDBACK:\n"""\n${v(input, "debrief")}\n"""`,
+    buildPreview: (input) => {
+      const hasDebrief = v(input, "debrief").length > 0;
+      return `## Rejection Post-Mortem — free preview\n\n**What the AI pass will tell you:**\n- The most likely reasons you lost, tied to the draft and debrief\n- A factor-by-factor read of where the proposal fell short\n- The 5 highest-leverage fixes for the next bid\n- What was strong enough to reuse\n\n${hasDebrief ? "Your debrief is attached — " : "Add the agency debrief for a sharper read, then "}run the AI pass for a candid, evidence-based loss review. Losing is data; this turns it into your next win.`;
+    },
+  },
 };
 
 export function getToolHandler(slug: string): ToolHandler | undefined {

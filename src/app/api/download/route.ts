@@ -1,14 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { requireUser, isAuthConfigured } from "@/lib/auth";
-import { issueGatedDownload } from "@/lib/blob";
+import { issueGatedDownload, issueTemplateDownload } from "@/lib/blob";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * Gated paid-asset download (BUILD-SPEC §3.5, guardrail #4). Never serves a paid
- * asset to an anonymous user: requires sign-in, checks the Stripe entitlement,
- * logs a download-audit row, and returns a short-lived signed Blob URL.
+ * Gated asset download (BUILD-SPEC §3.5, guardrail #4). Never serves to an
+ * anonymous user: always requires sign-in. Free catalog templates (kind:
+ * "template" + sku) download after sign-in only; paid assets (bundles, DFY,
+ * packs) require a Stripe entitlement. Both log a download-audit row.
  */
 export async function POST(req: NextRequest) {
   if (!isAuthConfigured()) {
@@ -21,17 +22,37 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
   }
 
-  const { productId, pathname } = (await req.json().catch(() => ({}))) as {
+  const body = (await req.json().catch(() => ({}))) as {
+    kind?: string;
+    sku?: string;
     productId?: string;
     pathname?: string;
   };
-  if (!productId || !pathname) {
-    return NextResponse.json({ error: "missing_params" }, { status: 400 });
-  }
-
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+
   try {
-    const dl = await issueGatedDownload({ userId, productId, pathname, ip });
+    if (body.kind === "template") {
+      if (!body.sku) {
+        return NextResponse.json({ error: "missing_params" }, { status: 400 });
+      }
+      const dl = await issueTemplateDownload({ userId, sku: body.sku, ip });
+      if (!dl) {
+        return NextResponse.json({ error: "not_available" }, { status: 404 });
+      }
+      return NextResponse.json({ url: dl.downloadUrl, size: dl.size });
+    }
+
+    // Paid asset path.
+    if (!body.productId || (!body.pathname && !body.sku)) {
+      return NextResponse.json({ error: "missing_params" }, { status: 400 });
+    }
+    const dl = await issueGatedDownload({
+      userId,
+      productId: body.productId,
+      pathname: body.pathname,
+      sku: body.sku,
+      ip,
+    });
     if (!dl) {
       return NextResponse.json({ error: "not_entitled" }, { status: 403 });
     }

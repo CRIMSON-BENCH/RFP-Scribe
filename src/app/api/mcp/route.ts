@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { apiUserId } from "@/lib/api-auth";
+import { apiAuth, rateLimit, meteredHttpStatus } from "@/lib/api-auth";
 import { runMeteredOrPreview } from "@/lib/ai";
 import { getToolHandler } from "@/lib/tool-handlers";
 import { STUDIO_TOOLS, getStudioTool } from "@/lib/tools";
@@ -61,24 +61,28 @@ export async function POST(req: NextRequest) {
       protocolVersion: "2024-11-05",
       serverInfo: { name: "rfpscribe", version: "1.0.0" },
       capabilities: { tools: {} },
-      instructions: "RFPScribe tools for government proposals, grants, and capture. Paid passes are metered against your token balance; free previews need no tokens.",
+      instructions: "RFPScribe tools for government proposals, grants, and capture. Calls are metered against your token balance and rate-limited per key; when you're out of tokens the tool returns a payment-required error (code -32002) — add tokens to run it.",
     });
   }
   if (method === "ping") return rpcResult(id, {});
   if (method === "tools/list") return rpcResult(id, { tools: toolDefs() });
 
   if (method === "tools/call") {
-    const userId = await apiUserId(req);
-    if (!userId) return rpcError(id, -32001, "Unauthorized: send Authorization: Bearer <api key>.", 401);
+    const auth = await apiAuth(req);
+    if (!auth) return rpcError(id, -32001, "Unauthorized: send Authorization: Bearer <api key>.", 401);
+    const rl = await rateLimit(auth.keyPrefix);
+    if (!rl.ok) {
+      return rpcError(id, -32005, `Rate limit ${rl.limit}/min exceeded. Retry in ${rl.retryAfter}s.`, 429);
+    }
     const name = (params?.name as string) ?? "";
     const args = (params?.arguments as Record<string, string>) ?? {};
     const handler = getToolHandler(name);
     const meta = getStudioTool(name);
     if (!handler || !meta) return rpcError(id, -32602, "Unknown tool");
     try {
-      const enriched = handler.enrich ? await handler.enrich(args, { userId }) : args;
+      const enriched = handler.enrich ? await handler.enrich(args, { userId: auth.userId }) : args;
       const outcome = await runMeteredOrPreview<string>({
-        userId,
+        userId: auth.userId,
         feature: meta.feature,
         tier: meta.tier,
         system: handler.system,
@@ -87,8 +91,16 @@ export async function POST(req: NextRequest) {
         estTokens: handler.estTokens,
         preview: () => handler.buildPreview(enriched),
       });
-      const text = outcome.mode === "ai" ? outcome.text : `${outcome.note}\n\n${outcome.preview}`;
-      return rpcResult(id, { content: [{ type: "text", text }], isError: false });
+      // Metered-only: no free preview over the API — out of tokens → payment required.
+      if (outcome.mode === "preview") {
+        const status = meteredHttpStatus(outcome.reason);
+        const msg =
+          status === 402
+            ? `Payment required — this tool is metered. Add tokens: ${outcome.upsellUrl}`
+            : `Service unavailable (${outcome.reason}).`;
+        return rpcError(id, status === 402 ? -32002 : -32010, msg, status);
+      }
+      return rpcResult(id, { content: [{ type: "text", text: outcome.text }], isError: false });
     } catch (e) {
       return rpcError(id, -32603, (e as Error).message);
     }

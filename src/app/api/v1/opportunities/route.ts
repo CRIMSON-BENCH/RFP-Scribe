@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { apiUserId } from "@/lib/api-auth";
+import { apiAuth, rateLimit, rateLimitHeaders } from "@/lib/api-auth";
 import { searchOpportunities, keywordScore } from "@/lib/samgov";
 
 export const runtime = "nodejs";
@@ -7,12 +7,20 @@ export const dynamic = "force-dynamic";
 
 /**
  * Public REST: GET /api/v1/opportunities?q=&naics=&profile= (BUILD-SPEC §3.9).
- * Keyed; free search (no tokens). Feeds GovCon CRMs and agents.
+ * Keyed + per-key rate-limited; free search (no tokens). Feeds GovCon CRMs and agents.
  */
 export async function GET(req: NextRequest) {
-  const userId = await apiUserId(req);
-  if (!userId) {
+  const auth = await apiAuth(req);
+  if (!auth) {
     return NextResponse.json({ error: "unauthorized", hint: "Send Authorization: Bearer <api key>." }, { status: 401 });
+  }
+  const rl = await rateLimit(auth.keyPrefix);
+  const headers = rateLimitHeaders(rl);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "rate_limited", message: `Rate limit ${rl.limit}/min exceeded. Retry in ${rl.retryAfter}s.` },
+      { status: 429, headers: { ...headers, "Retry-After": String(rl.retryAfter) } },
+    );
   }
   const sp = req.nextUrl.searchParams;
   const profile = sp.get("profile") ?? "";
@@ -27,8 +35,8 @@ export async function GET(req: NextRequest) {
       ...o,
       match: profile ? keywordScore(o, profile) : null,
     }));
-    return NextResponse.json({ ...result, opportunities });
+    return NextResponse.json({ ...result, opportunities }, { headers });
   } catch (e) {
-    return NextResponse.json({ error: "search_failed", message: (e as Error).message }, { status: 502 });
+    return NextResponse.json({ error: "search_failed", message: (e as Error).message }, { status: 502, headers });
   }
 }

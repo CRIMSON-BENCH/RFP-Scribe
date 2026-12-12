@@ -3,15 +3,25 @@
   "info": {
     "title": "RFPScribe API",
     "version": "1.0.0",
-    "description": "Keyed, metered access to RFPScribe's AI capture tools (win-probability, compliance, drafting, funder match, and more) and the opportunity radar. All AI calls are metered against the key owner's token wallet; out of tokens returns a deterministic preview, never a silent paid call."
+    "description": "Keyed, metered access to RFPScribe's AI capture tools (win-probability, compliance, drafting, funder match, and more) and the opportunity radar. The API is metered-only: AI calls are charged against the key owner's token wallet, and an unfunded call returns 402 Payment Required (no free preview over the API). Every keyed endpoint is rate-limited per key (429 when exceeded). Start at GET /api/v1 for machine-readable discovery."
   },
   "servers": [{ "url": "https://rfpscribe.com" }],
   "security": [{ "bearerAuth": [] }],
   "paths": {
+    "/api/v1": {
+      "get": {
+        "operationId": "discover",
+        "summary": "API discovery — tool registry, auth, metering, rate limits, and manifest links",
+        "security": [],
+        "responses": {
+          "200": { "description": "Machine-readable index of the API (tools, endpoints, rate-limit policy, OpenAPI + ai-plugin links)." }
+        }
+      }
+    },
     "/api/v1/tools/{tool}": {
       "post": {
         "operationId": "runTool",
-        "summary": "Run an AI capture tool",
+        "summary": "Run an AI capture tool (metered)",
         "parameters": [
           {
             "name": "tool",
@@ -42,7 +52,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "description": "Field map for the tool (see each tool's form fields). Example for win-probability: opportunity, profile, naics, agency, targetPrice.",
+                "description": "Field map for the tool (see each tool's fields in GET /api/v1). Example for win-probability: opportunity, profile, naics, agency, targetPrice.",
                 "additionalProperties": { "type": "string" }
               }
             }
@@ -50,52 +60,54 @@
         },
         "responses": {
           "200": {
-            "description": "AI result or free preview.",
+            "description": "AI result (a paid, metered run).",
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "mode": { "type": "string", "enum": ["ai"] },
-                        "text": { "type": "string" },
-                        "model": { "type": "string" },
-                        "tokensCharged": { "type": "number" },
-                        "ref": { "type": "string" }
-                      }
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "mode": { "type": "string", "enum": ["preview"] },
-                        "reason": { "type": "string" },
-                        "preview": { "type": "string" },
-                        "note": { "type": "string" },
-                        "upsellUrl": { "type": "string" }
-                      }
-                    }
-                  ]
+                  "type": "object",
+                  "properties": {
+                    "mode": { "type": "string", "enum": ["ai"] },
+                    "text": { "type": "string" },
+                    "model": { "type": "string" },
+                    "tokensCharged": { "type": "number" },
+                    "ref": { "type": "string" }
+                  }
                 }
               }
             }
           },
           "401": { "description": "Missing or invalid API key." },
-          "404": { "description": "Unknown tool." }
+          "402": { "description": "Payment required — out of tokens. Add tokens at the returned upsell URL; the API does not return a free preview." },
+          "404": { "description": "Unknown tool." },
+          "429": { "description": "Per-key rate limit exceeded. See Retry-After and X-RateLimit-* headers." },
+          "503": { "description": "AI engine unconfigured or temporarily paused." }
         }
       }
     },
     "/api/v1/opportunities": {
       "get": {
         "operationId": "searchOpportunities",
-        "summary": "Search federal opportunities (SAM.gov contracts + Grants.gov grants)",
+        "summary": "Search federal opportunities (SAM.gov contracts + Grants.gov grants) — free, not metered",
         "parameters": [
           { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Keywords." },
-          { "name": "naics", "in": "query", "schema": { "type": "string" }, "description": "6-digit NAICS (contracts)." }
+          { "name": "naics", "in": "query", "schema": { "type": "string" }, "description": "6-digit NAICS (contracts)." },
+          { "name": "profile", "in": "query", "schema": { "type": "string" }, "description": "Company profile text to score each opportunity's fit." }
         ],
         "responses": {
           "200": { "description": "Ranked opportunities with win-probability scores." },
-          "401": { "description": "Missing or invalid API key." }
+          "401": { "description": "Missing or invalid API key." },
+          "429": { "description": "Per-key rate limit exceeded." }
+        }
+      }
+    },
+    "/api/v1/account": {
+      "get": {
+        "operationId": "getAccount",
+        "summary": "Who am I — plan and token balance for the key owner",
+        "responses": {
+          "200": { "description": "{ userId, plan, tokens }." },
+          "401": { "description": "Missing or invalid API key." },
+          "429": { "description": "Per-key rate limit exceeded." }
         }
       }
     }

@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { runMeteredOrPreview } from "@/lib/ai";
-import { getAuthedUserId, isAuthConfigured } from "@/lib/auth";
+import { getAuthedUserId, getCurrentUser, isAuthConfigured } from "@/lib/auth";
 import { getToolHandler } from "@/lib/tool-handlers";
 import { getStudioTool } from "@/lib/tools";
+import { sendTransactional, emailUrl, primaryEmail } from "@/lib/email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,6 +44,33 @@ export async function POST(
       estTokens: handler.estTokens,
       preview: () => handler.buildPreview(enriched),
     });
+
+    // "Your {artifact} is ready" (§2.2) — the payoff email of the metered-AI
+    // model. Fires only on a successful paid run for a signed-in user; keyed on
+    // the run ref so a client retry never double-sends. Never blocks or fails
+    // the tool response.
+    if (outcome.mode === "ai" && userId) {
+      try {
+        const user = await getCurrentUser().catch(() => null);
+        const to = primaryEmail(user);
+        if (to) {
+          await sendTransactional({
+            to,
+            template: "asset-ready",
+            idempotencyKey: `tool_${tool}_${outcome.ref}`,
+            data: {
+              name: user?.firstName ?? undefined,
+              artifactLabel: meta.name,
+              resultUrl: emailUrl(`/studio/${tool}`),
+              summary: `Charged ${outcome.tokensCharged.toLocaleString()} tokens · ${outcome.model} · ref ${outcome.ref}`,
+            },
+          });
+        }
+      } catch (e) {
+        console.error("[tools] asset-ready email failed:", (e as Error).message);
+      }
+    }
+
     return NextResponse.json(outcome);
   } catch (e) {
     return NextResponse.json(

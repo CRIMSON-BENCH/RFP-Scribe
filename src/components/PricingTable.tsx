@@ -34,7 +34,13 @@ async function startCheckout(id: string, cadence: "monthly" | "yearly") {
   }
 }
 
-export default function PricingTable({ plans }: { plans: PlanView[] }) {
+export default function PricingTable({
+  plans,
+  acknowledgement,
+}: {
+  plans: PlanView[];
+  acknowledgement?: string;
+}) {
   const [yearly, setYearly] = useState(false);
 
   return (
@@ -108,6 +114,12 @@ export default function PricingTable({ plans }: { plans: PlanView[] }) {
           </div>
         ))}
       </div>
+
+      {acknowledgement && (
+        <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-gray-400">
+          {acknowledgement}
+        </p>
+      )}
     </div>
   );
 }

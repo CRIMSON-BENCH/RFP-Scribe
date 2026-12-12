@@ -27,8 +27,15 @@ async function buyPack(id: string) {
   }
 }
 
-export default function TokenPacks({ packs }: { packs: PackView[] }) {
+export default function TokenPacks({
+  packs,
+  acknowledgement,
+}: {
+  packs: PackView[];
+  acknowledgement?: string;
+}) {
   return (
+    <div>
     <div className="grid gap-6 sm:grid-cols-3">
       {packs.map((p) => (
         <div key={p.id} className="flex flex-col rounded-2xl border border-border-light bg-white p-6 dark:border-border-dark dark:bg-surface-dark">
@@ -46,6 +53,12 @@ export default function TokenPacks({ packs }: { packs: PackView[] }) {
           </button>
         </div>
       ))}
+      </div>
+      {acknowledgement && (
+        <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-gray-400">
+          {acknowledgement}
+        </p>
+      )}
     </div>
   );
 }

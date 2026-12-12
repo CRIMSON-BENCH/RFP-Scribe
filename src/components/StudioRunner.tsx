@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Markdown from "@/components/Markdown";
 import AiDisclaimer from "@/components/AiDisclaimer";
@@ -26,6 +26,18 @@ export default function StudioRunner({ slug, name, blurb, price, fields }: Props
   const outRef = useRef<HTMLDivElement>(null);
 
   const set = (n: string, val: string) => setValues((v) => ({ ...v, [n]: val }));
+
+  // Prefill from query params (shareable deep links + the SAM.gov extension).
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const seed: Record<string, string> = {};
+    for (const f of fields) {
+      const val = sp.get(f.name);
+      if (val) seed[f.name] = val;
+    }
+    if (Object.keys(seed).length) setValues((v) => ({ ...seed, ...v }));
+  }, [fields]);
 
   function importFile(name: string, e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];

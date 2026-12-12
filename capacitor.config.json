@@ -1,0 +1,12 @@
+{
+  "appId": "com.crimsonbench.rfpscribe",
+  "appName": "RFPScribe",
+  "webDir": "public",
+  "server": {
+    "url": "https://www.rfpscribe.com",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "ios": { "contentInset": "always" },
+  "android": {}
+}

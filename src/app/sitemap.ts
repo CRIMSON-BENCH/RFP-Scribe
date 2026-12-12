@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { getAllWinSlugs } from "@/data/win-pages";
 import { getAllNaicsSlugs } from "@/data/naics-pages";
 import { getAllIndustrySlugs } from "@/data/industries";
 import { getAllTemplateSlugs } from "@/data/templates";
@@ -13,6 +12,10 @@ import { getAllFarClauseSlugs } from "@/data/far-clauses";
 import { getAllComparisonSlugs } from "@/data/comparisons";
 import { getAllToolPageSlugs } from "@/data/tools-pages";
 import { getAllServiceSlugs } from "@/data/services";
+import { getAllBlogSlugs } from "@/data/blog";
+import { INDEXED_FAMILY_SLUGS } from "@/data/catalog";
+import { getAllGrantProgramSlugs } from "@/data/grant-programs";
+import { STUDIO_TOOLS } from "@/lib/tools";
 
 const BASE = "https://www.rfpscribe.com";
 
@@ -38,16 +41,58 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/tools`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/studio`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/radar`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/grants`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/catalog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/developers`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/license`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/cookies`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${BASE}/acceptable-use`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${BASE}/refunds`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${BASE}/dmca`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
 
-  const winPages: MetadataRoute.Sitemap = getAllWinSlugs().map((slug) => ({
-    url: `${BASE}/win/${slug}`,
+  const studioPages: MetadataRoute.Sitemap = STUDIO_TOOLS.map((t) => ({
+    url: `${BASE}/studio/${t.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const blogPages: MetadataRoute.Sitemap = getAllBlogSlugs().map((slug) => ({
+    url: `${BASE}/blog/${slug}`,
     lastModified: now,
     changeFrequency: "monthly",
     priority: 0.6,
   }));
+
+  // Only the strong, curated family hubs are indexed. The other families and
+  // every individual /catalog/[family]/[item] page are noindex,follow at 260K
+  // scale (SEO-CONTENT-PLAYBOOK §5 anti-thin gate), so they stay out of the map.
+  const catalogPages: MetadataRoute.Sitemap = INDEXED_FAMILY_SLUGS.map((slug) => ({
+    url: `${BASE}/catalog/${slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  const grantPages: MetadataRoute.Sitemap = getAllGrantProgramSlugs().map((slug) => ({
+    url: `${BASE}/grants/${slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  // /win/[agency]-contracts-[state] pages are built but NOT indexed yet
+  // (SEO-CONTENT-PLAYBOOK §5 anti-thin gate): each combines per-agency data
+  // (identical across states) + per-state data (identical across agencies), so
+  // they are near-duplicate with no unique per-pair data point. They stay
+  // noindex + out of the sitemap until fleshed out with real per-(agency,state)
+  // data (e.g. live SAM.gov award volume) in an owner-approved wave.
 
   const naicsPages: MetadataRoute.Sitemap = getAllNaicsSlugs().map((slug) => ({
     url: `${BASE}/naics/${slug}`,
@@ -142,7 +187,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages,
-    ...winPages,
     ...naicsPages,
     ...industryPages,
     ...templatePages,
@@ -156,5 +200,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...comparePages,
     ...toolPages,
     ...servicePages,
+    ...studioPages,
+    ...blogPages,
+    ...catalogPages,
+    ...grantPages,
   ];
 }

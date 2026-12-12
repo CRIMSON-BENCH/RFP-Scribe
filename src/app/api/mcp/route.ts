@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
     const meta = getStudioTool(name);
     if (!handler || !meta) return rpcError(id, -32602, "Unknown tool");
     try {
-      const enriched = handler.enrich ? await handler.enrich(args) : args;
+      const enriched = handler.enrich ? await handler.enrich(args, { userId }) : args;
       const outcome = await runMeteredOrPreview<string>({
         userId,
         feature: meta.feature,

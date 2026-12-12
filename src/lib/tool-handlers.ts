@@ -30,8 +30,13 @@ import {
   diffMarkdown,
   requirementsDigest,
 } from "./compliance";
+import { orgBrainContext } from "./org-brain";
 
 type Input = Record<string, string>;
+
+export interface EnrichCtx {
+  userId: string | null;
+}
 
 export interface ToolHandler {
   maxTokens: number;
@@ -39,10 +44,11 @@ export interface ToolHandler {
   system: string;
   /**
    * Optional async enrichment run before buildPrompt/buildPreview on every
-   * path (free preview included). Used by win-probability to fetch real
-   * comparable awards and stash them in the input. Must never throw.
+   * path (free preview included). Fetches external grounding (real award
+   * comparables) or the signed-in user's Org Brain and stashes it in the
+   * input. Must never throw.
    */
-  enrich?: (input: Input) => Promise<Input>;
+  enrich?: (input: Input, ctx: EnrichCtx) => Promise<Input>;
   buildPrompt: (input: Input) => string;
   buildPreview: (input: Input) => string;
 }
@@ -212,8 +218,21 @@ export const TOOL_HANDLERS: Record<string, ToolHandler> = {
     estTokens: 7000,
     system:
       "You are an expert government proposal and grant writer. You write compliant, evaluator-focused prose that ties every claim to a benefit and an evaluation factor. You do not fabricate past performance or certifications.",
-    buildPrompt: (input) =>
-      `Draft the "${v(input, "sectionType")}" section of a proposal/grant response.\n\nSOLICITATION / REQUIREMENTS:\n${v(input, "solicitation")}\n\nOUR CAPABILITIES & DIFFERENTIATORS:\n${v(input, "capabilities")}\n\nWrite polished, submission-ready markdown with clear headings. Use only the capabilities provided; mark anything that needs a real metric or reference as [INSERT …].`,
+    enrich: async (input, ctx) => {
+      if (!ctx.userId) return input;
+      const lib = await orgBrainContext(
+        ctx.userId,
+        `${v(input, "sectionType")} ${v(input, "solicitation")} ${v(input, "capabilities")}`,
+      );
+      return lib ? { ...input, __library: lib } : input;
+    },
+    buildPrompt: (input) => {
+      const lib = v(input, "__library");
+      const libBlock = lib
+        ? `\n\nREUSABLE LIBRARY (your Org Brain — draw from this in your own voice; do not fabricate beyond it or the capabilities):\n${lib}`
+        : "";
+      return `Draft the "${v(input, "sectionType")}" section of a proposal/grant response.\n\nSOLICITATION / REQUIREMENTS:\n${v(input, "solicitation")}\n\nOUR CAPABILITIES & DIFFERENTIATORS:\n${v(input, "capabilities")}${libBlock}\n\nWrite polished, submission-ready markdown with clear headings. Use the capabilities and library content provided; mark anything that needs a real metric or reference as [INSERT …].`;
+    },
     buildPreview: (input) => {
       const section = v(input, "sectionType") || "Section";
       const caps = bullets(v(input, "capabilities"));
@@ -342,8 +361,18 @@ export const TOOL_HANDLERS: Record<string, ToolHandler> = {
     estTokens: 6000,
     system:
       "You are a past-performance specialist. You turn a contractor's prior work into relevance-matched, CPARS-style write-ups that connect each effort to a current requirement by scope, size, and complexity. You never fabricate contracts, values, or references.",
-    buildPrompt: (input) =>
-      `Build a past-performance library from the prior efforts below, each as a reusable write-up: Customer/Agency, Contract value & period, Scope summary, and a Relevance paragraph tying it to the TARGET requirement by scope/size/complexity. Mark any missing data as [INSERT …]. Then rank the efforts by relevance to the target. Markdown.\n\nTARGET REQUIREMENT:\n${v(input, "target")}\n\nPRIOR EFFORTS:\n${v(input, "contracts")}`,
+    enrich: async (input, ctx) => {
+      if (!ctx.userId) return input;
+      const lib = await orgBrainContext(ctx.userId, v(input, "target"));
+      return lib ? { ...input, __library: lib } : input;
+    },
+    buildPrompt: (input) => {
+      const lib = v(input, "__library");
+      const libBlock = lib
+        ? `\n\nYOUR SAVED LIBRARY (reuse relevant past performance already on file; don't duplicate):\n${lib}`
+        : "";
+      return `Build a past-performance library from the prior efforts below, each as a reusable write-up: Customer/Agency, Contract value & period, Scope summary, and a Relevance paragraph tying it to the TARGET requirement by scope/size/complexity. Mark any missing data as [INSERT …]. Then rank the efforts by relevance to the target. Markdown.\n\nTARGET REQUIREMENT:\n${v(input, "target")}\n\nPRIOR EFFORTS:\n${v(input, "contracts")}${libBlock}`;
+    },
     buildPreview: (input) => {
       const efforts = bullets(v(input, "contracts"), 6);
       const list = efforts.length

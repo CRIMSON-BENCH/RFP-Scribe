@@ -44,8 +44,15 @@ export const TOOL_FIELDS: Record<string, ToolField[]> = {
       label: "RFP / solicitation text",
       type: "textarea",
       placeholder:
-        "Paste Section L & M, the SOW/PWS, or the requirement list. The free preview extracts every Shall/Must/Should sentence; the AI pass maps and verifies each one.",
+        "Paste Section L & M, the SOW/PWS, or the requirement list. The free preview extracts every Shall/Must/Should sentence, tags its section, and gives each a stable traceable ID.",
       required: true,
+    },
+    {
+      name: "amendment",
+      label: "Amended solicitation (optional — paste to diff against the base)",
+      type: "textarea",
+      placeholder:
+        "Paste the amended/revised solicitation to see exactly which requirements were added, dropped, or changed — each tracked by its stable ID.",
     },
   ],
   draft: [

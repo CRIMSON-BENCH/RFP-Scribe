@@ -64,6 +64,17 @@ CREATE TABLE IF NOT EXISTS rfp.org_brain (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS rfp_org_brain_user_idx ON rfp.org_brain (user_id);
+CREATE TABLE IF NOT EXISTS rfp.token_grants (
+  id                TEXT PRIMARY KEY,
+  user_id           TEXT NOT NULL,
+  pack_id           TEXT NOT NULL,
+  tokens            INTEGER NOT NULL,
+  stripe_session_id TEXT UNIQUE,
+  status            TEXT NOT NULL DEFAULT 'pending',
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
+  credited_at       TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS rfp_token_grants_user_idx ON rfp.token_grants (user_id, status);
 `;
 
 export async function ensureSchema(): Promise<void> {

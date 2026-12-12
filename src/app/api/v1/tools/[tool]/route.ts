@@ -29,15 +29,16 @@ export async function POST(
 
   const input = (await req.json().catch(() => ({}))) as Record<string, string>;
   try {
+    const enriched = handler.enrich ? await handler.enrich(input) : input;
     const outcome = await runMeteredOrPreview<string>({
       userId,
       feature: meta.feature,
       tier: meta.tier,
       system: handler.system,
-      prompt: handler.buildPrompt(input),
+      prompt: handler.buildPrompt(enriched),
       maxTokens: handler.maxTokens,
       estTokens: handler.estTokens,
-      preview: () => handler.buildPreview(input),
+      preview: () => handler.buildPreview(enriched),
     });
     return NextResponse.json(outcome);
   } catch (e) {

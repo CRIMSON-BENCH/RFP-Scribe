@@ -20,7 +20,7 @@ export function generateWinPage(agencyAbbr: string, stateSlug: string): WinPage 
     agency,
     state,
     title: `${agency.abbreviation} Contracts in ${state.name} — Find & Win Federal RFPs`,
-    metaDescription: `Search live ${agency.abbreviation} contract opportunities in ${state.name}. Score RFP fit and generate winning proposals with RFP Scribe.`,
+    metaDescription: `Search live ${agency.abbreviation} contract opportunities in ${state.name}. Score RFP fit and generate winning proposals with RFPScribe.`,
   };
 }
 

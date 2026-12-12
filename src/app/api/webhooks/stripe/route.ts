@@ -15,6 +15,7 @@ import {
   type PlanId,
 } from "@/lib/entitlements";
 import { sendTransactional, emailUrl } from "@/lib/email";
+import { track } from "@vercel/analytics/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -92,6 +93,13 @@ export async function POST(req: NextRequest) {
             },
           }),
         );
+      }
+
+      // Conversion funnel (step 3 of signup → checkout → paid). Best-effort.
+      try {
+        await track("paid", { kind: md.kind ?? "", id: md.id ?? "" });
+      } catch {
+        /* analytics is best-effort */
       }
     } else if (event.type === "customer.subscription.created") {
       // Subscription welcome (§1.3) — orient the new subscriber.

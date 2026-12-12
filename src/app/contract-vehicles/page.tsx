@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
-  title: "Government Contract Vehicles — RFP Scribe",
+  title: "Government Contract Vehicles — RFPScribe",
   description: "GWACs, IDIQs, BPAs, and schedules — what each vehicle covers, who can use it, and how to get on. A complete guide to federal contract vehicles.",
 };
 

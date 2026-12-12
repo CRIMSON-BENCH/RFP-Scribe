@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PLANS, dollars } from "@/lib/stripe";
 
 const stats = [
   { label: "Active RFPs on SAM.gov", value: "50,000+" },
@@ -49,7 +50,7 @@ const features = [
 
 const testimonials = [
   {
-    quote: "We went from spending 3 weeks on a proposal to submitting in 2 days. RFP Scribe paid for itself on the first contract we won.",
+    quote: "We went from spending 3 weeks on a proposal to submitting in 2 days. RFPScribe paid for itself on the first contract we won.",
     name: "Marcus T.",
     role: "BD Director, GovCon firm",
     result: "Won $4.2M DOD contract",
@@ -61,84 +62,28 @@ const testimonials = [
     result: "12 proposals/month, 40% win rate",
   },
   {
-    quote: "As a small business, we couldn't afford a full proposal team. RFP Scribe levels the playing field against the big primes.",
+    quote: "As a small business, we couldn't afford a full proposal team. RFPScribe levels the playing field against the big primes.",
     name: "James L.",
     role: "CEO, 8(a) certified firm",
     result: "Won first $1.8M federal contract",
   },
 ];
 
-const pricingPlans = [
-  {
-    name: "Free Trial",
-    price: "$0",
-    period: "",
-    subtitle: "Your first draft is on us.",
-    description: "Sign up, search RFPs, and generate one full proposal — free. No card required.",
-    features: [
-      "1 free proposal draft",
-      "Match-score before you draft",
-      "Word & PDF export",
-      "Full SAM.gov search access",
-      "No credit card required",
-    ],
-    cta: "Get your free draft",
-    href: "/signup",
-    popular: false,
-  },
-  {
-    name: "Pay-Per-Draft",
-    price: "$2",
-    period: "/draft",
-    subtitle: "No subscription. Just win.",
-    description: "Need another draft? Two bucks. No commitment, no card stored.",
-    features: [
-      "1 complete proposal draft",
-      "Match-score before you pay",
-      "Word & PDF export",
-      "Search & start before paying",
-      "No recurring charges",
-    ],
-    cta: "Buy a draft — $2",
-    href: "/signup",
-    popular: false,
-  },
-  {
-    name: "Solo",
-    price: "$19",
-    period: "/mo",
-    subtitle: "For freelance grant writers",
-    description: "Cheaper than 10 pay-per-drafts. One Brain, all your proposals.",
-    features: [
-      "10 proposals / month",
-      "1 Company Brain profile",
-      "Word & PDF export",
-      "Match-score on every RFP",
-      "Standard support",
-    ],
-    cta: "Start Solo",
-    href: "/signup?plan=solo",
-    popular: false,
-  },
-  {
-    name: "Pro",
-    price: "$49",
-    period: "/mo",
-    subtitle: "For full-time consultants",
-    description: "Unlimited drafts, custom voice, everything serious bidders need.",
-    features: [
-      "Unlimited proposals",
-      "2 Company Brain profiles",
-      "Custom AI tone of voice",
-      "Priority generation queue",
-      "Snippets library",
-      "Email support",
-    ],
-    cta: "Start Pro",
-    href: "/signup?plan=pro",
-    popular: true,
-  },
-];
+/**
+ * Pricing cards render straight from the canonical tiers in lib/stripe.ts — the
+ * single source of truth (Free / Starter $29 / Pro $79 / Team $199 / Agency
+ * $399 / Enterprise). No prices are hardcoded here.
+ */
+const pricingPlans = PLANS.map((p) => ({
+  name: p.name,
+  price: p.monthlyCents === 0 ? "$0" : p.monthlyCents < 0 ? "Custom" : dollars(p.monthlyCents),
+  period: p.monthlyCents > 0 ? "/mo" : "",
+  subtitle: p.blurb,
+  features: p.features,
+  cta: p.cta,
+  href: p.id === "free" ? "/signup" : "/pricing",
+  popular: Boolean(p.highlight),
+}));
 
 const faqs = [
   {
@@ -146,8 +91,8 @@ const faqs = [
     a: "Yes. Search live SAM.gov RFPs, save one to your workspace, and see a match-score and outline — all free. You only pay when you want the full generated draft.",
   },
   {
-    q: "Why is it only $2 per draft?",
-    a: "We want you to try it on real RFPs without thinking twice. At $2, just use it. If you're doing more than a few a month, Solo ($19/mo for 10 drafts) saves you money.",
+    q: "How does pricing work?",
+    a: "Start free — every tool has a no-AI preview, and SAM.gov search is open. When you're ready to run the full AI, pick a plan (Starter $29/mo through Agency $399/mo, Enterprise custom) or buy pay-as-you-go token packs from $9. Plans and packs both fund the metered AI tools.",
   },
   {
     q: "What counts as a proposal generation?",
@@ -238,7 +183,7 @@ export default function Home() {
                   href="/pricing"
                   className="rounded-lg border border-border-light px-8 py-3.5 text-center text-base font-semibold text-navy transition hover:bg-gray-50 dark:border-border-dark dark:text-white dark:hover:bg-navy-light/30"
                 >
-                  or buy one draft for $2 &rarr;
+                  See plans &amp; pricing &rarr;
                 </Link>
               </div>
 
@@ -330,7 +275,7 @@ export default function Home() {
               From Live RFP to Winning Proposal in 3 Steps
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-gray-600 dark:text-gray-300">
-              No more staring at empty templates. The RFP Scribe engine structures, writes, and formats your entire proposal.
+              No more staring at empty templates. The RFPScribe engine structures, writes, and formats your entire proposal.
             </p>
           </div>
 
@@ -429,12 +374,12 @@ export default function Home() {
               Start drafting before you pay.
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-gray-600 dark:text-gray-300">
-              Search live federal RFPs and see a match-scored outline for free.
-              Then choose: pay just <strong className="text-navy dark:text-white">$2 per draft</strong>, or subscribe from $19/mo.
+              Search live federal RFPs and preview every tool for free.
+              Then choose a plan from <strong className="text-navy dark:text-white">$29/mo</strong>, or pay as you go with token packs from $9.
             </p>
           </div>
 
-          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {pricingPlans.map((plan) => (
               <div
                 key={plan.name}
@@ -455,7 +400,6 @@ export default function Home() {
                   <span className="text-4xl font-bold text-navy dark:text-white">{plan.price}</span>
                   <span className="ml-1 text-sm text-gray-500">{plan.period}</span>
                 </div>
-                <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">{plan.description}</p>
                 <ul className="mt-6 flex-1 space-y-3">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
@@ -535,15 +479,16 @@ export default function Home() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
-            name: "RFP Scribe",
+            name: "RFPScribe",
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
             description: "AI-powered proposal engine for government contractors. Search live federal RFPs, score fit, and generate winning proposals in minutes.",
             offers: [
-              { "@type": "Offer", price: "29", priceCurrency: "USD", name: "Pay-Per-Proposal" },
-              { "@type": "Offer", price: "49", priceCurrency: "USD", name: "Solo", billingIncrement: "Monthly" },
-              { "@type": "Offer", price: "99", priceCurrency: "USD", name: "Pro", billingIncrement: "Monthly" },
-              { "@type": "Offer", price: "299", priceCurrency: "USD", name: "Agency", billingIncrement: "Monthly" },
+              { "@type": "Offer", price: "0", priceCurrency: "USD", name: "Free" },
+              { "@type": "Offer", price: "29", priceCurrency: "USD", name: "Starter", billingIncrement: "Monthly" },
+              { "@type": "Offer", price: "79", priceCurrency: "USD", name: "Pro", billingIncrement: "Monthly" },
+              { "@type": "Offer", price: "199", priceCurrency: "USD", name: "Team", billingIncrement: "Monthly" },
+              { "@type": "Offer", price: "399", priceCurrency: "USD", name: "Agency", billingIncrement: "Monthly" },
             ],
             aggregateRating: {
               "@type": "AggregateRating",

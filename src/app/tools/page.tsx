@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
-  title: "Free Government Contracting Tools — RFP Scribe",
+  title: "Free Government Contracting Tools — RFPScribe",
   description: "Search RFPs, score opportunities, generate compliance matrices, and more — no account required.",
 };
 

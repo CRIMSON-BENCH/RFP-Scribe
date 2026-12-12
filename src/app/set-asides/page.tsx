@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
-  title: "Set-Aside Types for Federal Contracts — RFP Scribe",
+  title: "Set-Aside Types for Federal Contracts — RFPScribe",
   description: "How each federal set-aside works, who qualifies, and the FAR references that govern them. Covers small business, 8(a), SDVOSB, WOSB, HUBZone, and more.",
 };
 

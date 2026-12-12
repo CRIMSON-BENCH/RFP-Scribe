@@ -22,15 +22,15 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
 
   const faqs = [
     {
-      question: `Is RFP Scribe better than ${comp.competitorName}?`,
+      question: `Is RFPScribe better than ${comp.competitorName}?`,
       answer: comp.verdict,
     },
     {
-      question: `How much can I save switching from ${comp.competitorName} to RFP Scribe?`,
-      answer: `${comp.savings}. RFP Scribe starts with a free trial, then $2/draft or $19–$149/mo, compared to ${comp.competitorName} at ${comp.competitorPricing}.`,
+      question: `How much can I save switching from ${comp.competitorName} to RFPScribe?`,
+      answer: `${comp.savings}. RFPScribe starts with a free trial, then $2/draft or $19–$149/mo, compared to ${comp.competitorName} at ${comp.competitorPricing}.`,
     },
     {
-      question: `What does RFP Scribe offer that ${comp.competitorName} doesn't?`,
+      question: `What does RFPScribe offer that ${comp.competitorName} doesn't?`,
       answer: comp.rfpScribeAdvantages.join(". ") + ".",
     },
   ];
@@ -54,9 +54,9 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
           <nav className="mb-6 text-sm text-gray-400">
             <Link href="/" className="hover:text-navy dark:hover:text-white">Home</Link>{" / "}
             <Link href="/compare" className="hover:text-navy dark:hover:text-white">Compare</Link>{" / "}
-            <span className="text-navy dark:text-white">RFP Scribe vs {comp.competitorName}</span>
+            <span className="text-navy dark:text-white">RFPScribe vs {comp.competitorName}</span>
           </nav>
-          <h1 className="font-display text-3xl font-bold text-navy md:text-4xl dark:text-white">RFP Scribe vs {comp.competitorName}</h1>
+          <h1 className="font-display text-3xl font-bold text-navy md:text-4xl dark:text-white">RFPScribe vs {comp.competitorName}</h1>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">{comp.intro}</p>
         </div>
       </section>
@@ -69,7 +69,7 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
               <span className="mt-1 block text-2xl font-bold text-gray-600 dark:text-gray-300">{comp.competitorPricing}</span>
             </div>
             <div>
-              <span className="block text-sm text-gray-400">RFP Scribe</span>
+              <span className="block text-sm text-gray-400">RFPScribe</span>
               <span className="mt-1 block text-2xl font-bold text-green">{comp.rfpScribePricing}</span>
             </div>
             <div>
@@ -88,7 +88,7 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
               <thead>
                 <tr className="border-b border-border-light dark:border-border-dark">
                   <th className="py-3 pr-4 text-left font-semibold text-navy dark:text-white">Feature</th>
-                  <th className="py-3 px-4 text-left font-semibold text-navy dark:text-white">RFP Scribe</th>
+                  <th className="py-3 px-4 text-left font-semibold text-navy dark:text-white">RFPScribe</th>
                   <th className="py-3 px-4 text-left font-semibold text-navy dark:text-white">{comp.competitorName}</th>
                   <th className="py-3 pl-4 text-center font-semibold text-navy dark:text-white">Winner</th>
                 </tr>
@@ -101,7 +101,7 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
                     <td className="py-3 px-4 text-gray-600 dark:text-gray-300">{f.competitor}</td>
                     <td className="py-3 pl-4 text-center">
                       {f.winner === "rfpscribe" && (
-                        <span className="inline-block rounded-full bg-green/10 px-2 py-0.5 text-xs font-semibold text-green">RFP Scribe</span>
+                        <span className="inline-block rounded-full bg-green/10 px-2 py-0.5 text-xs font-semibold text-green">RFPScribe</span>
                       )}
                       {f.winner === "competitor" && (
                         <span className="inline-block rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-600 dark:bg-gray-700 dark:text-gray-300">{comp.competitorName}</span>
@@ -121,7 +121,7 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
       <section className="bg-warm py-16 dark:bg-navy-dark/50">
         <div className="mx-auto max-w-4xl px-6 grid gap-8 md:grid-cols-2">
           <div>
-            <h2 className="mb-4 font-display text-xl font-bold text-navy dark:text-white">RFP Scribe Advantages</h2>
+            <h2 className="mb-4 font-display text-xl font-bold text-navy dark:text-white">RFPScribe Advantages</h2>
             <ul className="space-y-2">
               {comp.rfpScribeAdvantages.map((adv) => (
                 <li key={adv} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
@@ -148,7 +148,7 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
       <section className="bg-white py-16 dark:bg-navy-dark">
         <div className="mx-auto max-w-4xl px-6 grid gap-8 md:grid-cols-2">
           <div className="rounded-xl border border-border-light bg-warm p-6 dark:border-border-dark dark:bg-surface-dark">
-            <h3 className="font-display text-lg font-bold text-navy dark:text-white">RFP Scribe Is Best For</h3>
+            <h3 className="font-display text-lg font-bold text-navy dark:text-white">RFPScribe Is Best For</h3>
             <p className="mt-2 text-sm text-gray-600 leading-relaxed dark:text-gray-300">{comp.bestFor.rfpScribe}</p>
           </div>
           <div className="rounded-xl border border-border-light bg-warm p-6 dark:border-border-dark dark:bg-surface-dark">
@@ -180,7 +180,7 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
       </section>
 
       <ServiceUpsell
-        headline="See RFP Scribe in Action"
+        headline="See RFPScribe in Action"
         subheadline="Try the AI-powered tools that set us apart from the competition."
         services={[
           { name: "Free Proposal Draft", price: "Free", desc: "Generate your first full proposal draft — on the house.", href: "/signup" },
@@ -191,8 +191,8 @@ export default async function CompareDetail({ params }: { params: Promise<{ slug
 
       <section className="bg-navy py-12 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="font-display text-2xl font-bold text-white">Try RFP Scribe Free</h2>
-          <p className="mt-3 text-gray-300">See why teams switch from {comp.competitorName} to RFP Scribe for their proposal work.</p>
+          <h2 className="font-display text-2xl font-bold text-white">Try RFPScribe Free</h2>
+          <p className="mt-3 text-gray-300">See why teams switch from {comp.competitorName} to RFPScribe for their proposal work.</p>
           <Link href="/signup" className="mt-6 inline-block rounded-lg bg-white px-8 py-3.5 font-semibold text-navy transition hover:bg-gray-100">Get Started Free</Link>
         </div>
       </section>

@@ -10,22 +10,22 @@ import { rfpOrganizationLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
-    default: "RFP Scribe — AI Proposal Engine for Government Contracts",
-    template: "%s | RFP Scribe",
+    default: "RFPScribe — AI Proposal Engine for Government Contracts",
+    template: "%s | RFPScribe",
   },
   description:
-    "Search live federal RFPs on SAM.gov, score the fit against your Company Brain, and generate winning proposals in minutes. Start free — pay $29 per draft.",
+    "Search live federal RFPs on SAM.gov, score the fit against your Company Brain, and generate winning proposals in minutes. Start free — plans from $29/mo or pay-as-you-go token packs.",
   metadataBase: new URL("https://www.rfpscribe.com"),
   openGraph: {
     type: "website",
-    siteName: "RFP Scribe",
-    title: "RFP Scribe — AI Proposal Engine for Government Contracts",
+    siteName: "RFPScribe",
+    title: "RFPScribe — AI Proposal Engine for Government Contracts",
     description:
       "Search live federal RFPs, score fit, and generate winning proposals in minutes.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "RFP Scribe — AI Proposal Engine for Government Contracts",
+    title: "RFPScribe — AI Proposal Engine for Government Contracts",
     description:
       "Search live federal RFPs, score fit, and generate winning proposals in minutes.",
   },

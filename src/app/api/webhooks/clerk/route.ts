@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { verifyWebhook } from "@clerk/nextjs/webhooks";
+import { track } from "@vercel/analytics/server";
 import { sendTransactional, emailUrl } from "@/lib/email";
 
 export const runtime = "nodejs";
@@ -34,6 +35,12 @@ export async function POST(req: NextRequest) {
 
   try {
     if (evt.type === "user.created") {
+      // Conversion funnel (step 1 of signup → checkout → paid). Best-effort.
+      try {
+        await track("signup", { source: "clerk" });
+      } catch {
+        /* analytics is best-effort */
+      }
       const data = evt.data as unknown as ClerkUserCreated;
       const emails = data.email_addresses ?? [];
       const primary =

@@ -11,7 +11,7 @@ const steps = [
   {
     number: "1",
     title: "Find or Drop In Your RFP",
-    description: "Search 50,000+ live federal opportunities on SAM.gov, or drag and drop any PDF, Word doc, or paste raw requirements. RFP Scribe automatically extracts every section, requirement, and evaluation criterion from the solicitation.",
+    description: "Search 50,000+ live federal opportunities on SAM.gov, or drag and drop any PDF, Word doc, or paste raw requirements. RFPScribe automatically extracts every section, requirement, and evaluation criterion from the solicitation.",
     details: [
       "Search by keyword, agency, NAICS code, or set-aside type",
       "Upload state, local, or private-sector RFPs in any format",
@@ -54,7 +54,7 @@ export default function HowItWorksPage() {
               Federal RFPs to winning drafts — in under 10 minutes.
             </h1>
             <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-              RFP Scribe connects directly to SAM.gov, scores every opportunity against your
+              RFPScribe connects directly to SAM.gov, scores every opportunity against your
               Company Brain, and generates a compliant proposal draft you can edit and export.
             </p>
           </div>

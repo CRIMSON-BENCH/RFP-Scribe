@@ -17,7 +17,7 @@ const totalSmallBusinessSetAside: SetAside = {
   name: "Total Small Business Set-Aside",
   abbreviation: "SB",
   title:
-    "Total Small Business Set-Aside — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "Total Small Business Set-Aside — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Learn Total Small Business Set-Aside eligibility, dollar thresholds, FAR 19.502-2 rules, and proven strategies to compete and win federal small business contracts.",
   description:
@@ -51,7 +51,7 @@ const partialSmallBusinessSetAside: SetAside = {
   name: "Partial Small Business Set-Aside",
   abbreviation: "SBP",
   title:
-    "Partial Small Business Set-Aside — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "Partial Small Business Set-Aside — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Understand Partial Small Business Set-Asides under FAR 19.502-3. Learn how partial set-asides work, eligibility criteria, and strategies to win reserved portions.",
   description:
@@ -84,7 +84,7 @@ const eightASoleSource: SetAside = {
   name: "8(a) Sole Source",
   abbreviation: "8AN",
   title:
-    "8(a) Sole Source — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "8(a) Sole Source — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Master 8(a) Sole Source contracting under FAR 19.805-1. Learn dollar thresholds, SBA program requirements, and strategies to win non-competitive 8(a) awards.",
   description:
@@ -118,7 +118,7 @@ const eightACompetitive: SetAside = {
   name: "8(a) Competitive",
   abbreviation: "8A",
   title:
-    "8(a) Competitive — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "8(a) Competitive — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Navigate 8(a) Competitive set-asides under FAR 19.805-2. Learn eligibility, dollar thresholds, and proven strategies to win competitive 8(a) contract awards.",
   description:
@@ -153,7 +153,7 @@ const sdvosbSetAside: SetAside = {
   name: "SDVOSB Set-Aside",
   abbreviation: "SDVOSB",
   title:
-    "SDVOSB Set-Aside — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "SDVOSB Set-Aside — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Complete guide to SDVOSB set-aside contracts under FAR 19.1405. Learn SBA VetCert requirements, VA Veterans First rules, and tips to win veteran-owned awards.",
   description:
@@ -187,7 +187,7 @@ const sdvosbSoleSource: SetAside = {
   name: "SDVOSB Sole Source",
   abbreviation: "SDVOSBN",
   title:
-    "SDVOSB Sole Source — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "SDVOSB Sole Source — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Win SDVOSB Sole Source contracts under FAR 19.1406. Learn dollar thresholds, VetCert eligibility, and positioning strategies for non-competitive veteran-owned awards.",
   description:
@@ -222,7 +222,7 @@ const hubzoneSetAside: SetAside = {
   name: "HUBZone Set-Aside",
   abbreviation: "HZC",
   title:
-    "HUBZone Set-Aside — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "HUBZone Set-Aside — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Navigate HUBZone set-aside contracting under FAR 19.1305. Learn SBA certification, principal office rules, 35% employee residency, and winning proposal strategies.",
   description:
@@ -257,7 +257,7 @@ const hubzoneSoleSource: SetAside = {
   name: "HUBZone Sole Source",
   abbreviation: "HZS",
   title:
-    "HUBZone Sole Source — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "HUBZone Sole Source — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Secure HUBZone Sole Source contracts under FAR 19.1306. Learn dollar thresholds, SBA certification requirements, and positioning strategies for non-competitive awards.",
   description:
@@ -290,7 +290,7 @@ const wosbSetAside: SetAside = {
   name: "WOSB Set-Aside",
   abbreviation: "WOSB",
   title:
-    "WOSB Set-Aside — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "WOSB Set-Aside — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Master WOSB set-aside contracting under FAR 19.1505. Learn certification requirements, eligible NAICS codes, and strategies for women-owned small business awards.",
   description:
@@ -323,7 +323,7 @@ const edwosbSetAside: SetAside = {
   name: "EDWOSB Set-Aside",
   abbreviation: "EDWOSB",
   title:
-    "EDWOSB Set-Aside — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "EDWOSB Set-Aside — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Navigate EDWOSB set-aside contracting under FAR 19.1505. Learn economic disadvantage thresholds, expanded NAICS eligibility, and strategies for women-owned awards.",
   description:
@@ -357,7 +357,7 @@ const edwosbSoleSource: SetAside = {
   name: "EDWOSB Sole Source",
   abbreviation: "EDWOSBN",
   title:
-    "EDWOSB Sole Source — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "EDWOSB Sole Source — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Secure EDWOSB Sole Source awards under FAR 19.1506. Learn dollar thresholds, economic disadvantage requirements, and strategies for non-competitive EDWOSB contracts.",
   description:
@@ -391,7 +391,7 @@ const indianEconomicEnterprise: SetAside = {
   name: "Indian Economic Enterprise (IEE)",
   abbreviation: "IEE",
   title:
-    "Indian Economic Enterprise Set-Aside — Thresholds, Eligibility & How to Compete | RFP Scribe",
+    "Indian Economic Enterprise Set-Aside — Thresholds, Eligibility & How to Compete | RFPScribe",
   metaDescription:
     "Understand Indian Economic Enterprise (IEE) set-asides under the Buy Indian Act. Learn BIA and IHS eligibility rules for Native-owned businesses and award strategies.",
   description:

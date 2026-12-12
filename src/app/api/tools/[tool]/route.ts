@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { runMeteredOrPreview } from "@/lib/ai";
+import { getAuthedUserId, isAuthConfigured } from "@/lib/auth";
 import { getToolHandler } from "@/lib/tool-handlers";
 import { getStudioTool } from "@/lib/tools";
 
@@ -30,8 +31,10 @@ export async function POST(
   }
 
   try {
-    const enriched = handler.enrich ? await handler.enrich(input) : input;
+    const userId = isAuthConfigured() ? await getAuthedUserId().catch(() => null) : null;
+    const enriched = handler.enrich ? await handler.enrich(input, { userId }) : input;
     const outcome = await runMeteredOrPreview<string>({
+      userId,
       feature: meta.feature,
       tier: meta.tier,
       system: handler.system,

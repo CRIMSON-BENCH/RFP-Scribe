@@ -29,7 +29,7 @@ export async function POST(
 
   const input = (await req.json().catch(() => ({}))) as Record<string, string>;
   try {
-    const enriched = handler.enrich ? await handler.enrich(input) : input;
+    const enriched = handler.enrich ? await handler.enrich(input, { userId }) : input;
     const outcome = await runMeteredOrPreview<string>({
       userId,
       feature: meta.feature,

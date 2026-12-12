@@ -52,6 +52,18 @@ CREATE TABLE IF NOT EXISTS rfp.download_audit (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS rfp_download_audit_user_idx ON rfp.download_audit (user_id);
+CREATE TABLE IF NOT EXISTS rfp.org_brain (
+  id         TEXT PRIMARY KEY,
+  app_id     TEXT NOT NULL DEFAULT 'rfp',
+  user_id    TEXT NOT NULL,
+  kind       TEXT NOT NULL,
+  title      TEXT NOT NULL,
+  content    TEXT NOT NULL,
+  tags       TEXT[] NOT NULL DEFAULT '{}',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS rfp_org_brain_user_idx ON rfp.org_brain (user_id);
 `;
 
 export async function ensureSchema(): Promise<void> {

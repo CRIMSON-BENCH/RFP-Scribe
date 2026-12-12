@@ -19,14 +19,13 @@
  * so a run can be stopped and restarted safely.
  *
  * Env (set in the shell / Vercel env — never commit):
+ *   DATABASE_URL           RFPScribe's dedicated Neon Postgres (both phases)
  *   BLOB_READ_WRITE_TOKEN  RFPScribe's OWN writable Vercel Blob token (files phase)
- *   SUPABASE_URL           the catalog Supabase project URL
- *   SUPABASE_SERVICE_KEY   service-role key (bypasses RLS for the bulk upsert)
  *
  * Usage:
  *   node scripts/catalog-upload.mjs --inventory <csv> [--zips <dir>] [options]
  *
- *   # Metadata only (no Blob/creds needed beyond Supabase) — makes the pages real:
+ *   # Metadata only (no Blob/creds needed beyond DATABASE_URL) — makes the pages real:
  *   node scripts/catalog-upload.mjs --mode metadata \
  *     --inventory ../catalog/rfpscribe-v2-inventory.csv
  *
@@ -43,6 +42,8 @@ import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
 import { put } from "@vercel/blob";
+import pg from "pg";
+const { Pool } = pg;
 
 // ── args ────────────────────────────────────────────────────────────────────
 function parseArgs(argv) {
@@ -107,23 +108,52 @@ async function* csvRecords(file) {
   if (field.length || row.length) { row.push(field); yield row; }
 }
 
-// ── Supabase REST bulk upsert (service-role; merge on PK) ─────────────────────
-async function upsert(supabaseUrl, serviceKey, table, rows) {
+// ── Postgres bulk upsert (Neon; merge on PK via ON CONFLICT) ──────────────────
+const CATALOG_COLS = [
+  "app_id", "sku_id", "product_name", "family", "subfamily",
+  "agency_code", "agency_name", "naics_code", "naics_name",
+  "proposal_type", "proposal_type_name", "complexity_tier", "complexity_name",
+  "price_usd", "seo_slug", "seo_title", "seo_description", "keywords",
+  "page_count_min", "page_count_max", "section_count", "certification",
+  "state_code", "sbir_phase", "grant_program", "revenue_hooks",
+  "zip_filename", "zip_size_kb",
+];
+const FILE_COLS = ["sku_id", "domain", "family", "blob_url", "blob_path", "size_bytes", "content_type"];
+const JSONB_COLS = new Set(["revenue_hooks"]);
+
+/** Dedupe a batch by its conflict key (last write wins) so a single ON CONFLICT
+ *  statement never tries to affect the same row twice. */
+function dedupe(rows, keyCols) {
+  const m = new Map();
+  for (const r of rows) m.set(keyCols.map((k) => r[k]).join("\u0000"), r);
+  return [...m.values()];
+}
+
+/** One parameterized multi-row INSERT … ON CONFLICT DO UPDATE. Column counts
+ *  stay well under Postgres' 65,535-param cap at the default --batch 500
+ *  (catalog_items: 28×500 = 14,000). */
+async function pgUpsert(pool, table, columns, conflictCols, rows) {
   if (!rows.length) return;
-  const res = await fetch(`${supabaseUrl}/rest/v1/${table}`, {
-    method: "POST",
-    headers: {
-      apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`,
-      "Content-Type": "application/json",
-      Prefer: "resolution=merge-duplicates,return=minimal",
-    },
-    body: JSON.stringify(rows),
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Supabase upsert ${table} failed: ${res.status} ${text.slice(0, 300)}`);
+  const clean = dedupe(rows, conflictCols);
+  const params = [];
+  const tuples = [];
+  let i = 1;
+  for (const r of clean) {
+    const ph = [];
+    for (const c of columns) {
+      if (JSONB_COLS.has(c)) { params.push(JSON.stringify(r[c] ?? [])); ph.push(`$${i++}::jsonb`); }
+      else { params.push(r[c] ?? null); ph.push(`$${i++}`); }
+    }
+    tuples.push(`(${ph.join(",")})`);
   }
+  const setClause = columns
+    .filter((c) => !conflictCols.includes(c))
+    .map((c) => `${c} = EXCLUDED.${c}`)
+    .join(", ");
+  const sql =
+    `INSERT INTO ${table} (${columns.join(", ")}) VALUES ${tuples.join(", ")} ` +
+    `ON CONFLICT (${conflictCols.join(", ")}) DO UPDATE SET ${setClause}`;
+  await pool.query(sql, params);
 }
 
 // ── progress log (sku set) for --resume on the files phase ────────────────────
@@ -147,14 +177,20 @@ async function main() {
   const doMeta = a.mode === "all" || a.mode === "metadata";
   const doFiles = a.mode === "all" || a.mode === "files";
 
-  const supabaseUrl = process.env.SUPABASE_URL || "";
-  const serviceKey = process.env.SUPABASE_SERVICE_KEY || "";
+  const databaseUrl = process.env.DATABASE_URL || "";
   const blobToken = process.env.BLOB_READ_WRITE_TOKEN || "";
 
-  if (!a.dryRun && !supabaseUrl) throw new Error("Set SUPABASE_URL (the catalog Supabase project).");
-  if (!a.dryRun && !serviceKey) throw new Error("Set SUPABASE_SERVICE_KEY (service-role; bypasses RLS).");
+  if (!a.dryRun && !databaseUrl) throw new Error("Set DATABASE_URL (RFPScribe's dedicated Neon Postgres).");
   if (!a.dryRun && doFiles && !blobToken) throw new Error("Set BLOB_READ_WRITE_TOKEN (RFPScribe's own writable Blob store).");
   if (doFiles && !a.zips) throw new Error("--zips <dir> is required for the files phase.");
+
+  const db = a.dryRun
+    ? null
+    : new Pool({
+        connectionString: databaseUrl,
+        ssl: databaseUrl.includes("localhost") ? undefined : { rejectUnauthorized: false },
+        max: 4,
+      });
 
   const progressFile = a.progress || (a.zips ? path.join(a.zips, ".upload-progress.csv") : "");
   const alreadyDone = a.resume ? loadProgress(progressFile) : new Set();
@@ -173,12 +209,12 @@ async function main() {
   const flushMeta = async () => {
     if (!doMeta || a.dryRun || !metaBuf.length) { metaBuf.length = 0; return; }
     const rows = metaBuf.splice(0, metaBuf.length);
-    await upsert(supabaseUrl, serviceKey, "catalog_items", rows);
+    await pgUpsert(db, "public.catalog_items", CATALOG_COLS, ["app_id", "sku_id"], rows);
   };
   const flushFiles = async () => {
     if (!doFiles || a.dryRun || !fileBuf.length) { fileBuf.length = 0; return; }
     const rows = fileBuf.splice(0, fileBuf.length);
-    await upsert(supabaseUrl, serviceKey, "product_files", rows);
+    await pgUpsert(db, "public.product_files", FILE_COLS, ["sku_id"], rows);
   };
 
   const uploadOne = async (sku, family, zipName) => {
@@ -261,6 +297,7 @@ async function main() {
   await flushMeta();
   await flushFiles();
   if (progressOut) progressOut.end();
+  if (db) await db.end();
 
   const el = (Date.now() - started) / 1000;
   console.log("\n" + "=".repeat(60));

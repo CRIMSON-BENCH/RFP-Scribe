@@ -76,15 +76,16 @@ export async function POST(req: NextRequest) {
     const meta = getStudioTool(name);
     if (!handler || !meta) return rpcError(id, -32602, "Unknown tool");
     try {
+      const enriched = handler.enrich ? await handler.enrich(args) : args;
       const outcome = await runMeteredOrPreview<string>({
         userId,
         feature: meta.feature,
         tier: meta.tier,
         system: handler.system,
-        prompt: handler.buildPrompt(args),
+        prompt: handler.buildPrompt(enriched),
         maxTokens: handler.maxTokens,
         estTokens: handler.estTokens,
-        preview: () => handler.buildPreview(args),
+        preview: () => handler.buildPreview(enriched),
       });
       const text = outcome.mode === "ai" ? outcome.text : `${outcome.note}\n\n${outcome.preview}`;
       return rpcResult(id, { content: [{ type: "text", text }], isError: false });

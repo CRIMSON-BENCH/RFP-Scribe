@@ -35,6 +35,8 @@ export const TOOL_FIELDS: Record<string, ToolField[]> = {
     { name: "pricePosition", label: "Where will you price?", type: "select", options: ["Below the likely band", "At the likely band", "Above the likely band", "Unknown"], required: true },
     { name: "capacity", label: "Capacity to deliver now", type: "select", options: ["High", "Medium", "Low"] },
     { name: "targetPrice", label: "Target price (optional, for the PTW band)", type: "text", placeholder: "e.g. $450,000 or $185/hr" },
+    { name: "naics", label: "NAICS code (optional — grounds the score in real award history)", type: "text", placeholder: "e.g. 541512" },
+    { name: "agency", label: "Awarding agency (optional — grounds comparables)", type: "text", placeholder: "e.g. Department of Defense" },
   ],
   "compliance-matrix": [
     {

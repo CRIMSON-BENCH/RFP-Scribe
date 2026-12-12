@@ -13,6 +13,16 @@ import {
   type PricePosition,
   type Capacity,
 } from "./winprob";
+import {
+  getMarketContext,
+  marketContextMarkdown,
+  priceToWinFromMarket,
+  extractNaics,
+  extractAgency,
+  inferKind,
+  type MarketContext,
+  type MarketQuery,
+} from "./award-data";
 
 type Input = Record<string, string>;
 
@@ -20,6 +30,12 @@ export interface ToolHandler {
   maxTokens: number;
   estTokens: number;
   system: string;
+  /**
+   * Optional async enrichment run before buildPrompt/buildPreview on every
+   * path (free preview included). Used by win-probability to fetch real
+   * comparable awards and stash them in the input. Must never throw.
+   */
+  enrich?: (input: Input) => Promise<Input>;
   buildPrompt: (input: Input) => string;
   buildPreview: (input: Input) => string;
 }
@@ -72,23 +88,90 @@ function winSignals(input: Input): {
   return { signals, targetCents, pos };
 }
 
+const MARKET_KEY = "__market";
+
+function parseMarket(input: Input): MarketContext | null {
+  const raw = input[MARKET_KEY];
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as MarketContext;
+  } catch {
+    return null;
+  }
+}
+
+const STOP = new Set(
+  "the a an and or for of to in on with from your our this that services service support system program grant contract federal agency".split(
+    /\s+/,
+  ),
+);
+
+function keywordsFrom(text: string, max = 2): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const w of text.toLowerCase().split(/[^a-z0-9]+/)) {
+    if (w.length >= 5 && !STOP.has(w) && !seen.has(w)) {
+      seen.add(w);
+      out.push(w);
+      if (out.length >= max) break;
+    }
+  }
+  return out;
+}
+
+/** Resolve the USASpending query from the win-probability inputs (explicit
+ *  NAICS/agency fields first, else parsed from the opportunity blurb). */
+function marketQueryFrom(input: Input): MarketQuery | null {
+  const opp = v(input, "opportunity");
+  const naics = v(input, "naics") || extractNaics(opp) || undefined;
+  const agency = v(input, "agency") || extractAgency(opp) || undefined;
+  const kind = inferKind(opp);
+  const keywords = naics ? [] : keywordsFrom(opp);
+  if (!naics && !agency && keywords.length === 0) return null;
+  return { naics, agency, kind, keywords, windowYears: 5, limit: 25 };
+}
+
 export const TOOL_HANDLERS: Record<string, ToolHandler> = {
   "win-probability": {
     maxTokens: 2500,
     estTokens: 5000,
     system:
-      "You are a transparent capture strategist for small businesses and nonprofits. You explain your win-probability reasoning in plain language, state assumptions, and never present a probability or price as a guarantee.",
+      "You are a transparent capture strategist for small businesses and nonprofits. You explain your win-probability reasoning in plain language, state assumptions, cite the real comparable awards you are given by name/amount/year, and never present a probability or price as a guarantee.",
+    enrich: async (input) => {
+      const q = marketQueryFrom(input);
+      if (!q) return input;
+      const ctx = await getMarketContext(q);
+      return ctx ? { ...input, [MARKET_KEY]: JSON.stringify(ctx) } : input;
+    },
     buildPrompt: (input) => {
       const { signals, targetCents, pos } = winSignals(input);
       const model = scoreWinProbability(signals);
-      const ptw = estimatePriceToWin(targetCents, pos);
+      const market = parseMarket(input);
+      const ptw = market
+        ? priceToWinFromMarket(targetCents, pos, market)
+        : estimatePriceToWin(targetCents, pos);
+      const marketBlock = market
+        ? `\n\nREAL AWARD HISTORY (${market.source}, ${market.count} comparable ${market.kind === "assistance" ? "awards" : "contracts"}${market.naics ? `, NAICS ${market.naics}` : ""}${market.agency ? `, ${market.agency}` : ""}):\n- Competitive band (p25–p75): $${Math.round(market.amounts.p25Cents / 100)}–$${Math.round(market.amounts.p75Cents / 100)}, median $${Math.round(market.amounts.medianCents / 100)}\n- ${market.distinctRecipients} distinct winners across ${market.count} awards\n- Comparable awards you MUST cite by recipient and amount:\n${market.comparables
+            .map(
+              (c) =>
+                `  • ${c.recipient} — $${Math.round(c.amountCents / 100)} (${c.date ? c.date.slice(0, 4) : "year n/a"}, ${c.id})`,
+            )
+            .join("\n")}`
+        : `\n\nNo comparable awards were retrievable for this NAICS/agency — reason from the factors and say plainly that no award-history comparables were found.`;
       return `A transparent model scored this pursuit at ${model.score}% (${model.band}) from these factors:\n${model.factors
         .map((f) => `- ${f.name}: ${f.points}/${f.weight} — ${f.note}`)
-        .join("\n")}\nPrice-to-win band: ${ptw ? `$${Math.round(ptw.low / 100)}–$${Math.round(ptw.high / 100)}` : "n/a"}\n\nOPPORTUNITY:\n${v(input, "opportunity")}\n\nOUR ORGANIZATION:\n${v(input, "profile")}\n\nWrite a reasoned assessment that (1) states the win probability with your reasoning, (2) gives a refined price-to-win with assumptions and award-history context, (3) gives a clear go/no-go, and (4) lists the top 3 actions that would most raise the probability. Markdown.`;
+        .join("\n")}\nPrice-to-win band: ${ptw ? `$${Math.round(ptw.low / 100)}–$${Math.round(ptw.high / 100)} (median $${Math.round(ptw.mid / 100)})` : "n/a"}${marketBlock}\n\nOPPORTUNITY:\n${v(input, "opportunity")}\n\nOUR ORGANIZATION:\n${v(input, "profile")}\n\nWrite a reasoned assessment that (1) states the win probability with your reasoning, (2) gives a refined price-to-win that CITES the specific comparable awards above (recipient, amount, year) and states its assumptions, (3) gives a clear go/no-go, and (4) lists the top 3 actions that would most raise the probability. Never present the probability or price as a guarantee. Markdown.`;
     },
     buildPreview: (input) => {
       const { signals, targetCents, pos } = winSignals(input);
-      return winMarkdown(scoreWinProbability(signals), estimatePriceToWin(targetCents, pos));
+      const market = parseMarket(input);
+      const ptw = market
+        ? priceToWinFromMarket(targetCents, pos, market)
+        : estimatePriceToWin(targetCents, pos);
+      const base = winMarkdown(scoreWinProbability(signals), ptw);
+      return market
+        ? `${base}\n\n${marketContextMarkdown(market)}`
+        : `${base}\n\n_Add a 6-digit NAICS and the awarding agency to ground this score in real USASpending.gov award history — median award size, competition density, and cited comparable awards._`;
     },
   },
 

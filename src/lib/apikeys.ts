@@ -10,6 +10,8 @@ import { APP_ID } from "./app";
 export interface ApiKeyRecord {
   userId: string;
   name: string | null;
+  /** Stable, non-secret key identifier (first 14 chars) — used for rate-limiting. */
+  keyPrefix: string;
 }
 
 const PREFIX = "rfp_sk_";
@@ -39,14 +41,18 @@ export async function verifyApiKey(
 ): Promise<ApiKeyRecord | null> {
   if (!isDbConfigured() || !key || !key.startsWith(PREFIX)) return null;
   const hash = hashKey(key);
-  const r = await queryRaw<{ user_id: string; name: string | null }>(
-    `SELECT user_id, name FROM public.api_keys
+  const r = await queryRaw<{ user_id: string; name: string | null; key_prefix: string | null }>(
+    `SELECT user_id, name, key_prefix FROM public.api_keys
      WHERE key_hash = $1 AND active = true AND app_id = $2 LIMIT 1`,
     [hash, APP_ID],
   );
   if (!r.rowCount) return null;
   await queryRaw(`UPDATE public.api_keys SET last_used_at = now() WHERE key_hash = $1`, [hash]);
-  return { userId: r.rows[0].user_id, name: r.rows[0].name };
+  return {
+    userId: r.rows[0].user_id,
+    name: r.rows[0].name,
+    keyPrefix: r.rows[0].key_prefix ?? key.slice(0, 14),
+  };
 }
 
 export async function listApiKeys(userId: string) {

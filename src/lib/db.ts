@@ -90,6 +90,12 @@ CREATE TABLE IF NOT EXISTS rfp.pipeline (
   updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS rfp_pipeline_user_idx ON rfp.pipeline (user_id, stage);
+CREATE TABLE IF NOT EXISTS rfp.api_rate (
+  key_prefix   TEXT NOT NULL,
+  window_start BIGINT NOT NULL,
+  count        INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (key_prefix, window_start)
+);
 `;
 
 export async function ensureSchema(): Promise<void> {

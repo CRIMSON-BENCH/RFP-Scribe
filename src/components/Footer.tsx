@@ -7,6 +7,8 @@ const footerSections = [
     title: "Product",
     links: [
       { label: "AI Studio", href: "/studio" },
+      { label: "Pipeline", href: "/pipeline" },
+      { label: "Org Brain", href: "/org-brain" },
       { label: "Catalog", href: "/catalog" },
       { label: "Pricing", href: "/pricing" },
       { label: "How It Works", href: "/how-it-works" },

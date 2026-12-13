@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
  * from one URL.
  */
 export function GET() {
-  const limit = Number(process.env.API_RATE_LIMIT_PER_MIN ?? 120);
+  const limit = Number(process.env.API_RATE_LIMIT_PER_MIN ?? 60);
   const tools = STUDIO_TOOLS.map((t) => ({
     slug: t.slug,
     name: t.name,

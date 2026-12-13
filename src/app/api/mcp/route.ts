@@ -4,6 +4,9 @@ import { runMeteredOrPreview } from "@/lib/ai";
 import { getToolHandler } from "@/lib/tool-handlers";
 import { STUDIO_TOOLS, getStudioTool } from "@/lib/tools";
 import { getToolFields } from "@/lib/tool-forms";
+import { searchOpportunities, keywordScore } from "@/lib/samgov";
+import { getBalance } from "@/lib/wallet";
+import { getActivePlan } from "@/lib/entitlements";
 import { SITE_URL } from "@/lib/app";
 
 export const runtime = "nodejs";
@@ -11,19 +14,52 @@ export const dynamic = "force-dynamic";
 
 /**
  * RFPScribe MCP server (BUILD-SPEC §3.9) — minimal JSON-RPC over HTTP:
- * initialize, tools/list, tools/call. Every studio tool is exposed as an MCP
- * tool; tools/call is keyed (Authorization: Bearer <api key>) and metered
- * against the key owner's wallet, same house rule as the app and REST API.
- * Add as a Claude connector at {SITE_URL}/api/mcp.
+ * initialize, tools/list, tools/call. At parity with the public REST API: every
+ * studio tool is a metered MCP tool (keyed + per-key rate-limited, charged
+ * against the key owner's wallet), and the two free REST GET endpoints are
+ * mirrored as free MCP tools — `search-opportunities` (GET /api/v1/opportunities)
+ * and `account` (GET /api/v1/account). Same auth + metering + rate limit as the
+ * app and REST API. Add as a Claude connector at {SITE_URL}/api/mcp.
  */
 interface JsonSchema {
   type: "object";
   properties: Record<string, { type: string; description: string }>;
   required: string[];
 }
+type McpToolDef = { name: string; description: string; inputSchema: JsonSchema };
 
-function toolDefs() {
-  return STUDIO_TOOLS.map((t) => {
+/**
+ * Free (non-metered) read tools mirroring the public REST GET endpoints, so an
+ * MCP client has the same surface as a REST client. Still keyed + rate-limited
+ * like every tools/call, but they never spend tokens.
+ */
+const FREE_TOOL_DEFS: McpToolDef[] = [
+  {
+    name: "search-opportunities",
+    description:
+      "Search federal opportunities (SAM.gov contracts + Grants.gov grants). Free — not metered. Mirrors GET /api/v1/opportunities.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        q: { type: "string", description: "Keywords." },
+        naics: { type: "string", description: "6-digit NAICS code (contracts)." },
+        setAside: { type: "string", description: "Set-aside filter (e.g. SBA, 8A, WOSB)." },
+        profile: { type: "string", description: "Company profile text — scores each opportunity's fit (0-100)." },
+        limit: { type: "number", description: "Max results (default 20)." },
+      },
+      required: [],
+    },
+  },
+  {
+    name: "account",
+    description:
+      "Your RFPScribe plan and token balance (whoami). Free — not metered. Mirrors GET /api/v1/account.",
+    inputSchema: { type: "object", properties: {}, required: [] },
+  },
+];
+
+function toolDefs(): McpToolDef[] {
+  const studio: McpToolDef[] = STUDIO_TOOLS.map((t) => {
     const properties: JsonSchema["properties"] = {};
     const required: string[] = [];
     if (t.slug === "opportunities") {
@@ -38,6 +74,7 @@ function toolDefs() {
     }
     return { name: t.slug, description: t.blurb, inputSchema: { type: "object", properties, required } };
   });
+  return [...studio, ...FREE_TOOL_DEFS];
 }
 
 function rpcResult(id: unknown, result: unknown) {
@@ -61,7 +98,8 @@ export async function POST(req: NextRequest) {
       protocolVersion: "2024-11-05",
       serverInfo: { name: "rfpscribe", version: "1.0.0" },
       capabilities: { tools: {} },
-      instructions: "RFPScribe tools for government proposals, grants, and capture. Calls are metered against your token balance and rate-limited per key; when you're out of tokens the tool returns a payment-required error (code -32002) — add tokens to run it.",
+      instructions:
+        "RFPScribe tools for government proposals, grants, and capture. search-opportunities and account are free; the capture tools are metered against your token balance. Every call is keyed (Authorization: Bearer <api key>) and rate-limited per key; when you're out of tokens a metered tool returns a payment-required error (code -32002) — add tokens to run it.",
     });
   }
   if (method === "ping") return rpcResult(id, {});
@@ -76,6 +114,39 @@ export async function POST(req: NextRequest) {
     }
     const name = (params?.name as string) ?? "";
     const args = (params?.arguments as Record<string, string>) ?? {};
+
+    // Free (non-metered) read tools — MCP parity with the public REST GET endpoints.
+    if (name === "search-opportunities") {
+      try {
+        const result = await searchOpportunities({
+          q: args.q || undefined,
+          naics: args.naics || undefined,
+          setAside: args.setAside || undefined,
+          limit: args.limit ? Number(args.limit) : 20,
+        });
+        const profile = (args.profile || "").trim();
+        const opportunities = profile
+          ? result.opportunities.map((o) => ({ ...o, match: keywordScore(o, profile) }))
+          : result.opportunities;
+        return rpcResult(id, {
+          content: [{ type: "text", text: JSON.stringify({ ...result, opportunities }, null, 2) }],
+          isError: false,
+        });
+      } catch (e) {
+        return rpcError(id, -32603, (e as Error).message);
+      }
+    }
+    if (name === "account") {
+      const [plan, tokens] = await Promise.all([
+        getActivePlan(auth.userId).catch(() => "free"),
+        getBalance(auth.userId),
+      ]);
+      return rpcResult(id, {
+        content: [{ type: "text", text: JSON.stringify({ userId: auth.userId, plan, tokens }, null, 2) }],
+        isError: false,
+      });
+    }
+
     const handler = getToolHandler(name);
     const meta = getStudioTool(name);
     if (!handler || !meta) return rpcError(id, -32602, "Unknown tool");
@@ -115,6 +186,7 @@ export function GET() {
     transport: "http",
     endpoint: `${SITE_URL}/api/mcp`,
     methods: ["initialize", "tools/list", "tools/call"],
+    tools: "11 metered capture tools + 2 free read tools (search-opportunities, account) — call tools/list for schemas",
     auth: "Authorization: Bearer <api key> (create one at /account)",
   });
 }

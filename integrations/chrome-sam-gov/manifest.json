@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "RFPScribe for SAM.gov",
+  "version": "0.1.0",
+  "description": "Analyze any SAM.gov opportunity with RFPScribe — win probability (grounded in real award data), compliance, and a first draft.",
+  "icons": { "128": "icon.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://sam.gov/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": ["https://sam.gov/*"]
+}

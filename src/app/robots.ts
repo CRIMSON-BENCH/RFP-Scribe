@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/signup", "/login", "/dashboard/"],
+        disallow: ["/api/", "/signup", "/login", "/dashboard", "/account"],
       },
     ],
     sitemap: "https://www.rfpscribe.com/sitemap.xml",

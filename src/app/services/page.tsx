@@ -3,7 +3,7 @@ import { services } from "@/data/services";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AI-Powered Services for Government Contractors | RFP Scribe",
+  title: "AI-Powered Services for Government Contractors | RFPScribe",
   description:
     "30+ AI services for government contractors — proposal drafts, past performance narratives, bid scoring, competitive intelligence, team collaboration, and training.",
 };

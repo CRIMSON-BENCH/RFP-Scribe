@@ -84,7 +84,7 @@ export default async function GlossaryDetail({ params }: { params: Promise<{ ter
       <section className="bg-navy py-12 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className="font-display text-2xl font-bold text-white">Stop Guessing, Start Winning</h2>
-          <p className="mt-3 text-gray-300">RFP Scribe explains every acronym in your RFP and drafts a compliant response.</p>
+          <p className="mt-3 text-gray-300">RFPScribe explains every acronym in your RFP and drafts a compliant response.</p>
           <Link href="/signup" className="mt-6 inline-block rounded-lg bg-white px-8 py-3.5 font-semibold text-navy transition hover:bg-gray-100">Get Started Free</Link>
         </div>
       </section>

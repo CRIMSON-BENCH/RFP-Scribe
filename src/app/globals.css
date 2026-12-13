@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Scan @crimson-bench/core's built components so their utility classes
+   (brand-*, etc.) are generated in RFPScribe's Tailwind build (§3.1). */
+@source "../../node_modules/@crimson-bench/core/dist";
+
+/* Class-based dark mode so a user toggle (and the no-FOUC script) control it. */
+@custom-variant dark (&:is(.dark *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -20,6 +27,18 @@
   --color-green-bg: #EDF7F0;
   --color-amber: #B8780A;
   --color-red: #C43A31;
+  /* @crimson-bench/core brand scale (BUILD-SPEC §3.1) — portfolio base, paired
+     with RFPScribe's government-grade navy/slate accent above. */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
   --font-mono: "SF Mono", "Fira Code", Consolas, monospace;
@@ -30,11 +49,9 @@
   --foreground: #1A2744;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0F1829;
-    --foreground: #E2E0DB;
-  }
+.dark {
+  --background: #0F1829;
+  --foreground: #E2E0DB;
 }
 
 html {

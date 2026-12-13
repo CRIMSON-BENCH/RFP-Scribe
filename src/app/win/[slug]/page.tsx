@@ -23,6 +23,10 @@ export async function generateMetadata({
     title: page.title,
     description: page.metaDescription,
     openGraph: { title: page.title, description: page.metaDescription },
+    // Built but not indexed until fleshed out with real per-(agency,state) data
+    // (SEO-CONTENT-PLAYBOOK §5 anti-thin gate). noindex,follow preserves link
+    // equity to the indexed hubs while keeping thin pages out of the index.
+    robots: { index: false, follow: true },
   };
 }
 

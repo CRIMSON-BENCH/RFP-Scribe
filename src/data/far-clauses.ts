@@ -19,7 +19,7 @@ export const farClauses: FarClause[] = [
     slug: "52-215-1",
     number: "52.215-1",
     title: "Instructions to Offerors — Competitive Acquisition",
-    metaTitle: "FAR 52.215-1 Instructions to Offerors — RFP Scribe",
+    metaTitle: "FAR 52.215-1 Instructions to Offerors — RFPScribe",
     metaDescription:
       "Plain-English guide to FAR 52.215-1 Instructions to Offerors: what it requires, how it affects your proposal, and common compliance mistakes.",
     category: "Competition",
@@ -48,7 +48,7 @@ export const farClauses: FarClause[] = [
     slug: "52-215-2",
     number: "52.215-2",
     title: "Audit and Records — Negotiation",
-    metaTitle: "FAR 52.215-2 Audit and Records — RFP Scribe",
+    metaTitle: "FAR 52.215-2 Audit and Records — RFPScribe",
     metaDescription:
       "Understand FAR 52.215-2 Audit and Records: government audit rights, record retention, and what contractors must maintain for negotiated contracts.",
     category: "Competition",
@@ -78,7 +78,7 @@ export const farClauses: FarClause[] = [
     slug: "52-215-10",
     number: "52.215-10",
     title: "Price Reduction for Defective Certified Cost or Pricing Data",
-    metaTitle: "FAR 52.215-10 Price Reduction for Defective Data — RFP Scribe",
+    metaTitle: "FAR 52.215-10 Price Reduction for Defective Data — RFPScribe",
     metaDescription:
       "Learn about FAR 52.215-10: price reduction remedies when contractors submit defective cost or pricing data in government proposals.",
     category: "Pricing",
@@ -106,7 +106,7 @@ export const farClauses: FarClause[] = [
     slug: "52-215-12",
     number: "52.215-12",
     title: "Subcontractor Certified Cost or Pricing Data",
-    metaTitle: "FAR 52.215-12 Subcontractor Cost or Pricing Data — RFP Scribe",
+    metaTitle: "FAR 52.215-12 Subcontractor Cost or Pricing Data — RFPScribe",
     metaDescription:
       "Understand FAR 52.215-12: when subcontractors must submit certified cost or pricing data and prime contractor flow-down obligations.",
     category: "Pricing",
@@ -136,7 +136,7 @@ export const farClauses: FarClause[] = [
     slug: "52-219-6",
     number: "52.219-6",
     title: "Notice of Total Small Business Set-Aside",
-    metaTitle: "FAR 52.219-6 Total Small Business Set-Aside — RFP Scribe",
+    metaTitle: "FAR 52.219-6 Total Small Business Set-Aside — RFPScribe",
     metaDescription:
       "Guide to FAR 52.219-6: what a total small business set-aside means for your proposal, eligibility requirements, and size standard compliance.",
     category: "Socioeconomic",
@@ -164,7 +164,7 @@ export const farClauses: FarClause[] = [
     slug: "52-219-14",
     number: "52.219-14",
     title: "Limitations on Subcontracting",
-    metaTitle: "FAR 52.219-14 Limitations on Subcontracting — RFP Scribe",
+    metaTitle: "FAR 52.219-14 Limitations on Subcontracting — RFPScribe",
     metaDescription:
       "Understand FAR 52.219-14: subcontracting limits for set-aside contracts, percentage requirements, and compliance strategies for small businesses.",
     category: "Socioeconomic",
@@ -192,7 +192,7 @@ export const farClauses: FarClause[] = [
     slug: "52-219-28",
     number: "52.219-28",
     title: "Post-Award Small Business Program Rerepresentation",
-    metaTitle: "FAR 52.219-28 Small Business Rerepresentation — RFP Scribe",
+    metaTitle: "FAR 52.219-28 Small Business Rerepresentation — RFPScribe",
     metaDescription:
       "Learn about FAR 52.219-28: when and how contractors must rerepresent their small business size status during contract performance.",
     category: "Socioeconomic",
@@ -220,7 +220,7 @@ export const farClauses: FarClause[] = [
     slug: "52-219-3",
     number: "52.219-3",
     title: "Notice of HUBZone Set-Aside or Sole-Source Award",
-    metaTitle: "FAR 52.219-3 HUBZone Set-Aside — RFP Scribe",
+    metaTitle: "FAR 52.219-3 HUBZone Set-Aside — RFPScribe",
     metaDescription:
       "Guide to FAR 52.219-3: HUBZone set-aside requirements, eligibility, employee residence rules, and maintaining certification for proposals.",
     category: "Socioeconomic",
@@ -250,7 +250,7 @@ export const farClauses: FarClause[] = [
     slug: "52-204-7",
     number: "52.204-7",
     title: "System for Award Management",
-    metaTitle: "FAR 52.204-7 SAM Registration — RFP Scribe",
+    metaTitle: "FAR 52.204-7 SAM Registration — RFPScribe",
     metaDescription:
       "Understand FAR 52.204-7: SAM.gov registration requirements for government contractors and how it affects proposal eligibility.",
     category: "Representations",
@@ -278,7 +278,7 @@ export const farClauses: FarClause[] = [
     slug: "52-212-1",
     number: "52.212-1",
     title: "Instructions to Offerors — Commercial Products and Services",
-    metaTitle: "FAR 52.212-1 Commercial Instructions to Offerors — RFP Scribe",
+    metaTitle: "FAR 52.212-1 Commercial Instructions to Offerors — RFPScribe",
     metaDescription:
       "Guide to FAR 52.212-1: simplified proposal instructions for commercial product and service acquisitions under FAR Part 12.",
     category: "Representations",
@@ -306,7 +306,7 @@ export const farClauses: FarClause[] = [
     slug: "52-212-3",
     number: "52.212-3",
     title: "Offeror Representations and Certifications — Commercial",
-    metaTitle: "FAR 52.212-3 Commercial Reps and Certs — RFP Scribe",
+    metaTitle: "FAR 52.212-3 Commercial Reps and Certs — RFPScribe",
     metaDescription:
       "Understand FAR 52.212-3: required representations and certifications for commercial acquisitions, SAM.gov completion, and compliance tips.",
     category: "Representations",
@@ -334,7 +334,7 @@ export const farClauses: FarClause[] = [
     slug: "52-212-4",
     number: "52.212-4",
     title: "Contract Terms and Conditions — Commercial Products and Services",
-    metaTitle: "FAR 52.212-4 Commercial Contract Terms — RFP Scribe",
+    metaTitle: "FAR 52.212-4 Commercial Contract Terms — RFPScribe",
     metaDescription:
       "Guide to FAR 52.212-4: standard contract terms for commercial acquisitions including payment, disputes, and termination provisions.",
     category: "Representations",
@@ -364,7 +364,7 @@ export const farClauses: FarClause[] = [
     slug: "52-222-41",
     number: "52.222-41",
     title: "Service Contract Labor Standards",
-    metaTitle: "FAR 52.222-41 Service Contract Labor Standards — RFP Scribe",
+    metaTitle: "FAR 52.222-41 Service Contract Labor Standards — RFPScribe",
     metaDescription:
       "Understand FAR 52.222-41: Service Contract Act wage requirements, prevailing wages, fringe benefits, and pricing impact for service proposals.",
     category: "Labor",
@@ -392,7 +392,7 @@ export const farClauses: FarClause[] = [
     slug: "52-222-42",
     number: "52.222-42",
     title: "Statement of Equivalent Rates for Federal Hires",
-    metaTitle: "FAR 52.222-42 Equivalent Rates for Federal Hires — RFP Scribe",
+    metaTitle: "FAR 52.222-42 Equivalent Rates for Federal Hires — RFPScribe",
     metaDescription:
       "Learn about FAR 52.222-42: equivalent federal pay rates for service contract workers and how they affect your proposal pricing strategy.",
     category: "Labor",
@@ -418,7 +418,7 @@ export const farClauses: FarClause[] = [
     slug: "52-222-43",
     number: "52.222-43",
     title: "Fair Labor Standards Act and Service Contract Labor Standards — Price Adjustment",
-    metaTitle: "FAR 52.222-43 SCA Price Adjustment — RFP Scribe",
+    metaTitle: "FAR 52.222-43 SCA Price Adjustment — RFPScribe",
     metaDescription:
       "Guide to FAR 52.222-43: how SCA wage determination changes trigger contract price adjustments and what contractors must do to request increases.",
     category: "Labor",
@@ -446,7 +446,7 @@ export const farClauses: FarClause[] = [
     slug: "52-222-26",
     number: "52.222-26",
     title: "Equal Opportunity",
-    metaTitle: "FAR 52.222-26 Equal Opportunity — RFP Scribe",
+    metaTitle: "FAR 52.222-26 Equal Opportunity — RFPScribe",
     metaDescription:
       "Understand FAR 52.222-26 Equal Opportunity: nondiscrimination requirements, affirmative action obligations, and contractor compliance for federal contracts.",
     category: "Labor",
@@ -476,7 +476,7 @@ export const farClauses: FarClause[] = [
     slug: "52-204-21",
     number: "52.204-21",
     title: "Basic Safeguarding of Covered Contractor Information Systems",
-    metaTitle: "FAR 52.204-21 Basic Safeguarding — RFP Scribe",
+    metaTitle: "FAR 52.204-21 Basic Safeguarding — RFPScribe",
     metaDescription:
       "Guide to FAR 52.204-21: basic cybersecurity requirements for federal contractors, 15 security controls, and compliance strategies.",
     category: "Cybersecurity",
@@ -506,7 +506,7 @@ export const farClauses: FarClause[] = [
     slug: "52-204-23",
     number: "52.204-23",
     title: "Prohibition on Contracting for Hardware, Software, and Services Developed by Kaspersky Lab",
-    metaTitle: "FAR 52.204-23 Kaspersky Lab Prohibition — RFP Scribe",
+    metaTitle: "FAR 52.204-23 Kaspersky Lab Prohibition — RFPScribe",
     metaDescription:
       "Understand FAR 52.204-23: the prohibition on Kaspersky Lab products in government contracts and how to ensure supply chain compliance.",
     category: "Cybersecurity",
@@ -534,7 +534,7 @@ export const farClauses: FarClause[] = [
     slug: "52-204-25",
     number: "52.204-25",
     title: "Prohibition on Contracting for Certain Telecommunications and Video Surveillance",
-    metaTitle: "FAR 52.204-25 Telecom Prohibition — RFP Scribe",
+    metaTitle: "FAR 52.204-25 Telecom Prohibition — RFPScribe",
     metaDescription:
       "Learn about FAR 52.204-25: Section 889 telecommunications equipment bans, covered entities, and supply chain compliance for government contractors.",
     category: "Cybersecurity",
@@ -564,7 +564,7 @@ export const farClauses: FarClause[] = [
     slug: "52-216-7",
     number: "52.216-7",
     title: "Allowable Cost and Payment",
-    metaTitle: "FAR 52.216-7 Allowable Cost and Payment — RFP Scribe",
+    metaTitle: "FAR 52.216-7 Allowable Cost and Payment — RFPScribe",
     metaDescription:
       "Understand FAR 52.216-7: allowable cost rules for cost-reimbursement contracts, billing procedures, and what costs the government will and won't pay.",
     category: "Contract Administration",
@@ -592,7 +592,7 @@ export const farClauses: FarClause[] = [
     slug: "52-232-25",
     number: "52.232-25",
     title: "Prompt Payment",
-    metaTitle: "FAR 52.232-25 Prompt Payment — RFP Scribe",
+    metaTitle: "FAR 52.232-25 Prompt Payment — RFPScribe",
     metaDescription:
       "Guide to FAR 52.232-25 Prompt Payment: invoice requirements, payment timelines, interest penalties, and how to get paid faster on government contracts.",
     category: "Contract Administration",
@@ -620,7 +620,7 @@ export const farClauses: FarClause[] = [
     slug: "52-232-33",
     number: "52.232-33",
     title: "Payment by Electronic Funds Transfer — System for Award Management",
-    metaTitle: "FAR 52.232-33 EFT Payment via SAM — RFP Scribe",
+    metaTitle: "FAR 52.232-33 EFT Payment via SAM — RFPScribe",
     metaDescription:
       "Understand FAR 52.232-33: electronic payment requirements, SAM.gov banking setup, and ensuring smooth government contract payments.",
     category: "Contract Administration",
@@ -648,7 +648,7 @@ export const farClauses: FarClause[] = [
     slug: "52-244-2",
     number: "52.244-2",
     title: "Subcontracts",
-    metaTitle: "FAR 52.244-2 Subcontracts — RFP Scribe",
+    metaTitle: "FAR 52.244-2 Subcontracts — RFPScribe",
     metaDescription:
       "Guide to FAR 52.244-2: subcontract consent requirements, when government approval is needed, and managing subcontractor relationships on federal contracts.",
     category: "Contract Administration",
@@ -678,7 +678,7 @@ export const farClauses: FarClause[] = [
     slug: "52-227-14",
     number: "52.227-14",
     title: "Rights in Data — General",
-    metaTitle: "FAR 52.227-14 Rights in Data — RFP Scribe",
+    metaTitle: "FAR 52.227-14 Rights in Data — RFPScribe",
     metaDescription:
       "Understand FAR 52.227-14: government data rights, unlimited vs. limited rights, and protecting your intellectual property in federal contracts.",
     category: "Intellectual Property",
@@ -706,7 +706,7 @@ export const farClauses: FarClause[] = [
     slug: "52-227-16",
     number: "52.227-16",
     title: "Additional Data Requirements",
-    metaTitle: "FAR 52.227-16 Additional Data Requirements — RFP Scribe",
+    metaTitle: "FAR 52.227-16 Additional Data Requirements — RFPScribe",
     metaDescription:
       "Learn about FAR 52.227-16: the government's right to request additional data during contract performance and how to protect your proprietary information.",
     category: "Intellectual Property",
@@ -736,7 +736,7 @@ export const farClauses: FarClause[] = [
     slug: "252-204-7012",
     number: "252.204-7012",
     title: "Safeguarding Covered Defense Information and Cyber Incident Reporting",
-    metaTitle: "DFARS 252.204-7012 Cyber Incident Reporting — RFP Scribe",
+    metaTitle: "DFARS 252.204-7012 Cyber Incident Reporting — RFPScribe",
     metaDescription:
       "Guide to DFARS 252.204-7012: NIST 800-171 cybersecurity requirements for DoD contractors, cyber incident reporting, and CUI protection obligations.",
     category: "DFARS",
@@ -764,7 +764,7 @@ export const farClauses: FarClause[] = [
     slug: "252-204-7019",
     number: "252.204-7019",
     title: "Notice of NIST SP 800-171 DoD Assessment Requirements",
-    metaTitle: "DFARS 252.204-7019 NIST Assessment Requirements — RFP Scribe",
+    metaTitle: "DFARS 252.204-7019 NIST Assessment Requirements — RFPScribe",
     metaDescription:
       "Understand DFARS 252.204-7019: DoD NIST 800-171 assessment requirements, SPRS scores, and how assessment results affect contract eligibility.",
     category: "DFARS",
@@ -792,7 +792,7 @@ export const farClauses: FarClause[] = [
     slug: "252-204-7020",
     number: "252.204-7020",
     title: "NIST SP 800-171 DoD Assessment Requirements",
-    metaTitle: "DFARS 252.204-7020 NIST DoD Assessment — RFP Scribe",
+    metaTitle: "DFARS 252.204-7020 NIST DoD Assessment — RFPScribe",
     metaDescription:
       "Guide to DFARS 252.204-7020: contractor obligations during DoD NIST 800-171 assessments, access requirements, and post-assessment compliance.",
     category: "DFARS",
@@ -822,7 +822,7 @@ export const farClauses: FarClause[] = [
     slug: "52-212-5",
     number: "52.212-5",
     title: "Contract Terms and Conditions Required to Implement Statutes or Executive Orders — Commercial",
-    metaTitle: "FAR 52.212-5 Statutory Flow-Downs (Commercial) — RFP Scribe",
+    metaTitle: "FAR 52.212-5 Statutory Flow-Downs (Commercial) — RFPScribe",
     metaDescription:
       "Understand FAR 52.212-5: the statutory and executive order clauses that apply to commercial contracts and your compliance obligations.",
     category: "Representations",
@@ -850,7 +850,7 @@ export const farClauses: FarClause[] = [
     slug: "52-222-35",
     number: "52.222-35",
     title: "Equal Opportunity for Veterans",
-    metaTitle: "FAR 52.222-35 Equal Opportunity for Veterans — RFP Scribe",
+    metaTitle: "FAR 52.222-35 Equal Opportunity for Veterans — RFPScribe",
     metaDescription:
       "Learn about FAR 52.222-35: contractor obligations for veteran employment, VETS-4212 reporting, and affirmative action for protected veterans.",
     category: "Labor",
@@ -878,7 +878,7 @@ export const farClauses: FarClause[] = [
     slug: "52-222-36",
     number: "52.222-36",
     title: "Equal Opportunity for Workers with Disabilities",
-    metaTitle: "FAR 52.222-36 Equal Opportunity for Disabled Workers — RFP Scribe",
+    metaTitle: "FAR 52.222-36 Equal Opportunity for Disabled Workers — RFPScribe",
     metaDescription:
       "Guide to FAR 52.222-36: Section 503 disability employment requirements, utilization goals, and affirmative action obligations for federal contractors.",
     category: "Labor",
@@ -906,7 +906,7 @@ export const farClauses: FarClause[] = [
     slug: "52-222-46",
     number: "52.222-46",
     title: "Evaluation of Compensation for Professional Employees",
-    metaTitle: "FAR 52.222-46 Professional Employee Compensation — RFP Scribe",
+    metaTitle: "FAR 52.222-46 Professional Employee Compensation — RFPScribe",
     metaDescription:
       "Understand FAR 52.222-46: how the government evaluates proposed compensation for professional employees in service contracts.",
     category: "Labor",
@@ -936,7 +936,7 @@ export const farClauses: FarClause[] = [
     slug: "52-227-17",
     number: "52.227-17",
     title: "Rights in Data — Special Works",
-    metaTitle: "FAR 52.227-17 Rights in Data — Special Works — RFP Scribe",
+    metaTitle: "FAR 52.227-17 Rights in Data — Special Works — RFPScribe",
     metaDescription:
       "Learn about FAR 52.227-17: government rights in specially commissioned works, work-for-hire provisions, and copyright implications for contractors.",
     category: "Intellectual Property",

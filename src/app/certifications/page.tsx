@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import ServiceUpsell from "@/components/ServiceUpsell";
 
 export const metadata: Metadata = {
-  title: "Small Business Certifications for Government Contracting — RFP Scribe",
+  title: "Small Business Certifications for Government Contracting — RFPScribe",
   description: "Every small business certification for federal contracting: 8(a), HUBZone, WOSB, SDVOSB, SDB, and Mentor-Protege. Eligibility, benefits, and how to apply.",
 };
 

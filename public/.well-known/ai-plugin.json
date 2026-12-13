@@ -1,0 +1,18 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "RFPScribe",
+  "name_for_model": "rfpscribe",
+  "description_for_human": "Win more government contracts and grants: AI win-probability, compliance matrices, drafting, and an opportunity radar.",
+  "description_for_model": "Run RFPScribe's capture tools and search federal opportunities. Start at GET /api/v1 for machine-readable discovery (the full tool registry + field schemas). Tools (POST /api/v1/tools/{tool}): win-probability (grounded in real USASpending award data), compliance-matrix, compliance-audit, draft, win-loss, teaming, red-team, opportunities, funder-match, past-performance, post-mortem. GET /api/v1/opportunities searches SAM.gov + Grants.gov (free). GET /api/v1/account returns plan + token balance. The API is metered-only: AI tools are charged against the key owner's token wallet, and an unfunded call returns HTTP 402 Payment Required (no free preview over the API). Keyed endpoints are rate-limited per key (HTTP 429 when exceeded).",
+  "auth": {
+    "type": "user_http",
+    "authorization_type": "bearer"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://rfpscribe.com/openapi.json"
+  },
+  "logo_url": "https://rfpscribe.com/icon.png",
+  "contact_email": "support@rfpscribe.com",
+  "legal_info_url": "https://rfpscribe.com/terms"
+}

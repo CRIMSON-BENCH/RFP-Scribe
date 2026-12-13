@@ -69,7 +69,7 @@ export default function FeaturesPage() {
               A proposal engine, not a writing assistant.
             </h1>
             <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-              RFP Scribe replaces five tools: your SAM.gov browser, your capability database,
+              RFPScribe replaces five tools: your SAM.gov browser, your capability database,
               your proposal template library, your formatting tool, and your compliance checker.
             </p>
             <Link

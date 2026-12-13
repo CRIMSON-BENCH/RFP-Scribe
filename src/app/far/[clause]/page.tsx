@@ -119,7 +119,7 @@ export default async function FarClauseDetail({ params }: { params: Promise<{ cl
       <section className="bg-navy py-12 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className="font-display text-2xl font-bold text-white">Check Your Proposal&apos;s Compliance</h2>
-          <p className="mt-3 text-gray-300">RFP Scribe checks every FAR and DFARS clause in your solicitation and helps you draft a compliant response.</p>
+          <p className="mt-3 text-gray-300">RFPScribe checks every FAR and DFARS clause in your solicitation and helps you draft a compliant response.</p>
           <Link href="/signup" className="mt-6 inline-block rounded-lg bg-white px-8 py-3.5 font-semibold text-navy transition hover:bg-gray-100">Get Started Free</Link>
         </div>
       </section>

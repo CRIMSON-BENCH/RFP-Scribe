@@ -16,7 +16,7 @@ export const toolPages: ToolPage[] = [
   {
     slug: "sam-gov-search",
     name: "SAM.gov Opportunity Search",
-    title: "Free SAM.gov Search Tool | Find Government Contracts | RFP Scribe",
+    title: "Free SAM.gov Search Tool | Find Government Contracts | RFPScribe",
     metaDescription:
       "Search and filter active SAM.gov contract opportunities by keyword, NAICS code, set-aside type, agency, and location. Updated daily. No account required to browse.",
     description:
@@ -47,7 +47,7 @@ export const toolPages: ToolPage[] = [
     slug: "naics-code-finder",
     name: "NAICS Code Finder",
     title:
-      "NAICS Code Lookup Tool | Find Your Industry Code | RFP Scribe",
+      "NAICS Code Lookup Tool | Find Your Industry Code | RFPScribe",
     metaDescription:
       "Find the right NAICS codes for your business. Search by keyword or browse by category to identify codes that match your products and services, with size standards included.",
     description:
@@ -78,7 +78,7 @@ export const toolPages: ToolPage[] = [
     slug: "match-score-calculator",
     name: "RFP Match Score Calculator",
     title:
-      "RFP Match Score Calculator | Evaluate Your Fit | RFP Scribe",
+      "RFP Match Score Calculator | Evaluate Your Fit | RFPScribe",
     metaDescription:
       "Paste an RFP or enter key requirements and get an instant score showing how well your company matches. Identify gaps before you invest time writing a proposal.",
     description:
@@ -109,7 +109,7 @@ export const toolPages: ToolPage[] = [
     slug: "compliance-matrix-generator",
     name: "Compliance Matrix Generator",
     title:
-      "Free Compliance Matrix Generator | RFP Compliance Tool | RFP Scribe",
+      "Free Compliance Matrix Generator | RFP Compliance Tool | RFPScribe",
     metaDescription:
       "Upload or paste an RFP and automatically extract every requirement into a structured compliance matrix. Ensure 100% compliance coverage and never miss a requirement.",
     description:
@@ -140,7 +140,7 @@ export const toolPages: ToolPage[] = [
     slug: "capability-statement-generator",
     name: "Capability Statement Builder",
     title:
-      "Free Capability Statement Generator | Gov Con Tool | RFP Scribe",
+      "Free Capability Statement Generator | Gov Con Tool | RFPScribe",
     metaDescription:
       "Create a professional one-page capability statement for government contracting. Fill in your details and download a formatted PDF ready for agency meetings and industry days.",
     description:
@@ -171,7 +171,7 @@ export const toolPages: ToolPage[] = [
     slug: "past-performance-tracker",
     name: "Past Performance Tracker",
     title:
-      "Past Performance Tracker | Organize Contract History | RFP Scribe",
+      "Past Performance Tracker | Organize Contract History | RFPScribe",
     metaDescription:
       "Organize your past performance records so they are ready when you need them for proposals. Track contracts, outcomes, references, and CPARS ratings in one place.",
     description:
@@ -202,7 +202,7 @@ export const toolPages: ToolPage[] = [
     slug: "bid-no-bid-calculator",
     name: "Bid/No-Bid Calculator",
     title:
-      "Bid/No-Bid Decision Tool | Should You Bid? | RFP Scribe",
+      "Bid/No-Bid Decision Tool | Should You Bid? | RFPScribe",
     metaDescription:
       "Make smarter bid decisions with a structured evaluation framework. Score opportunities across weighted criteria to focus your proposal resources on winnable contracts.",
     description:
@@ -233,7 +233,7 @@ export const toolPages: ToolPage[] = [
     slug: "proposal-readability-scorer",
     name: "Proposal Readability Scorer",
     title:
-      "Proposal Readability Checker | Score Your Writing | RFP Scribe",
+      "Proposal Readability Checker | Score Your Writing | RFPScribe",
     metaDescription:
       "Paste your proposal text and get instant feedback on readability, clarity, and government writing best practices. Catch issues before you submit to evaluators.",
     description:
@@ -264,7 +264,7 @@ export const toolPages: ToolPage[] = [
     slug: "rfp-deadline-tracker",
     name: "RFP Deadline Tracker",
     title:
-      "RFP Deadline Tracker | Never Miss a Submission | RFP Scribe",
+      "RFP Deadline Tracker | Never Miss a Submission | RFPScribe",
     metaDescription:
       "Track all your active RFP deadlines in one dashboard. Get reminders, manage your proposal calendar, and never miss a submission deadline again.",
     description:
@@ -295,7 +295,7 @@ export const toolPages: ToolPage[] = [
     slug: "win-rate-calculator",
     name: "Win Rate Calculator",
     title:
-      "Proposal Win Rate Calculator | Track Your Success | RFP Scribe",
+      "Proposal Win Rate Calculator | Track Your Success | RFPScribe",
     metaDescription:
       "Track your proposal submissions and wins to calculate your win rate. Benchmark against industry averages and identify patterns in your wins and losses.",
     description:

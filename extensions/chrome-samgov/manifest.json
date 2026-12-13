@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "RFPScribe — Score SAM.gov Opportunities",
+  "version": "1.0.0",
+  "description": "Score any SAM.gov opportunity against your company profile and jump into a draft with RFPScribe.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://sam.gov/*", "https://www.rfpscribe.com/*"],
+  "action": { "default_popup": "popup.html", "default_title": "RFPScribe" },
+  "icons": { "128": "icon128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://sam.gov/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -81,7 +81,7 @@ export default async function GuideDetail({ params }: { params: Promise<{ slug: 
       <section className="bg-navy py-12 dark:bg-navy-light/20">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className="font-display text-2xl font-bold text-white">Put This Into Practice</h2>
-          <p className="mt-3 text-gray-300">Upload your next RFP and let RFP Scribe draft a compliant, compelling proposal.</p>
+          <p className="mt-3 text-gray-300">Upload your next RFP and let RFPScribe draft a compliant, compelling proposal.</p>
           <Link href="/signup" className="mt-6 inline-block rounded-lg bg-white px-8 py-3.5 font-semibold text-navy transition hover:bg-gray-100">Get Started Free</Link>
         </div>
       </section>

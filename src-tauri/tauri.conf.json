@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "RFPScribe",
+  "version": "0.1.0",
+  "identifier": "com.crimsonbench.rfpscribe",
+  "build": {
+    "frontendDist": "https://www.rfpscribe.com",
+    "devUrl": "http://localhost:3000"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "RFPScribe",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["dmg", "nsis", "deb", "appimage"],
+    "icon": ["icons/icon.png"],
+    "category": "Business",
+    "shortDescription": "AI proposals, grants & government contracts.",
+    "longDescription": "RFPScribe — search SAM.gov and Grants.gov, score win probability, and draft compliant proposals and grants. A Crimson Bench app."
+  }
+}

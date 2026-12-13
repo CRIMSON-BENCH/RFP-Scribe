@@ -39,7 +39,7 @@ export interface RateResult {
   retryAfter: number;
 }
 
-const DEFAULT_LIMIT = Number(process.env.API_RATE_LIMIT_PER_MIN ?? 120);
+const DEFAULT_LIMIT = Number(process.env.API_RATE_LIMIT_PER_MIN ?? 60);
 const WINDOW_MS = 60_000;
 
 /**

@@ -4,9 +4,9 @@
 -- 260,970 items. The app reads this table in lib/catalog.ts::getItemFromDb()
 -- for any item not in the committed slice (src/data/catalog-items.json).
 --
--- Shared Supabase project (public schema), keyed by app_id = 'rfp'. Blob paths
--- for the downloadable ZIPs live in public.product_files (see catalog/
--- product_files_schema.sql); downloads go through /api/download only.
+-- RFPScribe's dedicated Neon Postgres (public schema), keyed by app_id = 'rfp'.
+-- Blob paths for the downloadable ZIPs live in public.product_files
+-- (db/product_files.sql); downloads go through /api/download only.
 
 CREATE TABLE IF NOT EXISTS public.catalog_items (
   app_id             TEXT NOT NULL DEFAULT 'rfp',

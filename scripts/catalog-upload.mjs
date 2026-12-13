@@ -217,15 +217,34 @@ async function main() {
     await pgUpsert(db, "public.product_files", FILE_COLS, ["sku_id"], rows);
   };
 
+  // Vercel Blob throttles bursts with a 429 ("Too many requests"); transient
+  // network errors also happen over a 56k-object run. Retry with exponential
+  // backoff so a run self-heals to zero failures instead of cascading.
+  const putWithRetry = async (blobPath, data, opts, tries = 7) => {
+    let delay = 2000;
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await put(blobPath, data, opts);
+      } catch (e) {
+        const msg = String((e && e.message) || e);
+        const transient = /too many requests|rate.?limit|\b429\b|ETIMEDOUT|ECONNRESET|EAI_AGAIN|socket hang up|fetch failed|network/i.test(msg);
+        if (!transient || attempt >= tries) throw e;
+        await new Promise((r) => setTimeout(r, delay));
+        delay = Math.min(delay * 2, 60000);
+      }
+    }
+  };
+
   const uploadOne = async (sku, family, zipName) => {
     const zipPath = path.join(a.zips, zipName);
     if (!fs.existsSync(zipPath)) { filesFail++; console.error(`  MISSING ZIP: ${zipName}`); return; }
     const blobPath = `${a.domain}/catalog/${family}/${sku}.zip`;
     const data = fs.readFileSync(zipPath);
     const size = data.length;
-    const { url, pathname } = await put(blobPath, data, {
+    const { url, pathname } = await putWithRetry(blobPath, data, {
       access: "private",
       addRandomSuffix: false,
+      allowOverwrite: true, // re-running the same SKU overwrites rather than erroring → true idempotency
       contentType: "application/zip",
       token: blobToken,
     });

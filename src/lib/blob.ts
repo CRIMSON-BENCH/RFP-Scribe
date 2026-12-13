@@ -4,8 +4,8 @@
  * entitlement, write a download-audit row, then hand back a short-lived signed
  * URL. Individual catalog templates are FREE lead magnets (owner intake): they
  * still require sign-in and still log an audit row — never anonymous — but no
- * entitlement. The 260,970-ZIP catalog is uploaded to Blob separately (via the
- * catalog/upload_to_blob.py script); its paths live in public.product_files.
+ * entitlement. The catalog ZIPs are uploaded to Blob separately (via the
+ * scripts/catalog-upload.mjs loader); their paths live in public.product_files.
  */
 import { head, issueSignedToken, presignUrl } from "@vercel/blob";
 import { hasEntitlement } from "./entitlements";
@@ -66,8 +66,8 @@ const DOWNLOAD_TTL_MS = 5 * 60_000;
 
 /**
  * Mint a short-lived SIGNED download URL for a PRIVATE blob. The store is
- * private (catalog/upload_to_blob.py uploads with x-vercel-blob-access:
- * private), so a blob's own URL is never publicly reachable; the only way to
+ * private (scripts/catalog-upload.mjs uploads with access: "private"), so a
+ * blob's own URL is never publicly reachable; the only way to
  * read it is a signed URL we issue here, scoped to this one pathname, GET only,
  * and valid for DOWNLOAD_TTL_MS. The client fetches the bytes straight from
  * Blob storage with that URL — we never return a permanent or public link, and
@@ -100,7 +100,7 @@ async function signed(pathname: string): Promise<GatedDownload> {
 }
 
 const NOT_ACTIVATED =
-  "This download isn't live yet. The catalog ZIPs upload to Vercel Blob (catalog/upload_to_blob.py → public.product_files) at launch; set BLOB_READ_WRITE_TOKEN + DATABASE_URL in the RFPScribe Vercel env.";
+  "This download isn't live yet. The catalog ZIPs upload to Vercel Blob (scripts/catalog-upload.mjs → public.product_files) at launch; set BLOB_READ_WRITE_TOKEN + DATABASE_URL in the RFPScribe Vercel env.";
 
 /**
  * FREE catalog template download. Requires sign-in (never anonymous) and logs

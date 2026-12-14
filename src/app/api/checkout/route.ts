@@ -13,6 +13,7 @@ import { requireUser, isAuthConfigured } from "@/lib/auth";
 import { SITE_URL } from "@/lib/app";
 import { recordConsent } from "@/lib/consent";
 import { track } from "@vercel/analytics/server";
+import { isIOSCompanionUA } from "@/lib/companion";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,6 +28,12 @@ export const dynamic = "force-dynamic";
  *   tokens: rfp_tokens_<id>  (single one-time price)
  */
 export async function POST(req: NextRequest) {
+  // Free-companion (iOS): no in-app purchase path (Apple App Store Guideline
+  // 3.1.1). Plans and token packs are bought on the web; the app only consumes
+  // tokens. Android and web are unaffected.
+  if (isIOSCompanionUA(req.headers.get("user-agent"))) {
+    return NextResponse.json({ error: "not_available_in_app" }, { status: 403 });
+  }
   if (!isStripeConfigured()) {
     return NextResponse.json({ error: "stripe_unconfigured" }, { status: 503 });
   }

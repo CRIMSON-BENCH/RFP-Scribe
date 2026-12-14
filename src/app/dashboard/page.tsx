@@ -73,10 +73,10 @@ export default async function DashboardPage() {
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/pricing#tokens" className="rounded-lg bg-slate px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-light">
+        <Link data-commerce href="/pricing#tokens" className="rounded-lg bg-slate px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-light">
           Add tokens
         </Link>
-        <Link href="/pricing" className="rounded-lg border border-border-light px-5 py-2.5 text-sm font-semibold text-navy hover:bg-warm dark:border-border-dark dark:text-white dark:hover:bg-surface-dark">
+        <Link data-commerce href="/pricing" className="rounded-lg border border-border-light px-5 py-2.5 text-sm font-semibold text-navy hover:bg-warm dark:border-border-dark dark:text-white dark:hover:bg-surface-dark">
           Upgrade plan
         </Link>
         <Link href="/account" className="rounded-lg border border-border-light px-5 py-2.5 text-sm font-semibold text-navy hover:bg-warm dark:border-border-dark dark:text-white dark:hover:bg-surface-dark">

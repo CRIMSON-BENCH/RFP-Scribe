@@ -64,3 +64,16 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
+
+/*
+ * Free-companion (iOS Capacitor shell). The root layout runs a pre-paint inline
+ * script that adds `.ios-companion` to <html> when the WebView User-Agent carries
+ * the iOS marker (capacitor.config.json -> ios.appendUserAgent "RFPScribeiOS").
+ * Under that flag every pricing / purchase / checkout / token-buy surface
+ * (tagged data-commerce) is hidden -- Apple App Store Guideline 3.1.1 -- and the
+ * web-only notice (data-companion-only) is shown instead. Android and normal web
+ * get neither rule, so in-app commerce there is unchanged.
+ */
+[data-companion-only] { display: none; }
+.ios-companion [data-commerce] { display: none !important; }
+.ios-companion [data-companion-only] { display: block; }

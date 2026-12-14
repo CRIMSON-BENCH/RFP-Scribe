@@ -7,6 +7,6 @@
     "cleartext": false,
     "androidScheme": "https"
   },
-  "ios": { "contentInset": "always" },
-  "android": {}
+  "ios": { "contentInset": "always", "appendUserAgent": "RFPScribeiOS" },
+  "android": { "appendUserAgent": "RFPScribeAndroid" }
 }

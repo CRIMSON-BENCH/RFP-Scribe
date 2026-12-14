@@ -65,7 +65,7 @@ export default function Header() {
           <Dropdown label="Government Contracting" links={GOVCON} />
           <Dropdown label="Resources" links={RESOURCES} />
           {TOP.map((l) => (
-            <Link key={l.href} href={l.href} className="text-sm font-medium text-navy-light hover:text-navy dark:text-gray-300 dark:hover:text-white">
+            <Link key={l.href} data-commerce={l.href === "/pricing" ? "" : undefined} href={l.href} className="text-sm font-medium text-navy-light hover:text-navy dark:text-gray-300 dark:hover:text-white">
               {l.label}
             </Link>
           ))}
@@ -93,7 +93,7 @@ export default function Header() {
         <nav className="max-h-[80vh] overflow-y-auto border-t border-border-light bg-white px-6 py-4 lg:hidden dark:border-border-dark dark:bg-navy-dark">
           <div className="flex flex-col gap-1">
             {TOP.map((l) => (
-              <Link key={l.href} href={l.href} className="rounded-lg px-2 py-2 text-sm font-semibold text-navy dark:text-white" onClick={() => setOpen(false)}>{l.label}</Link>
+              <Link key={l.href} data-commerce={l.href === "/pricing" ? "" : undefined} href={l.href} className="rounded-lg px-2 py-2 text-sm font-semibold text-navy dark:text-white" onClick={() => setOpen(false)}>{l.label}</Link>
             ))}
             <p className="mt-3 px-2 text-xs font-semibold uppercase tracking-wider text-gray-400">Government Contracting</p>
             {GOVCON.map((l) => (

@@ -1,5 +1,5 @@
 {
-  "appId": "com.crimsonbench.rfpscribe",
+  "appId": "com.rfpscribe.app",
   "appName": "RFPScribe",
   "webDir": "public",
   "server": {

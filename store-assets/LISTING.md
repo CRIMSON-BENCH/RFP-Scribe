@@ -2,7 +2,7 @@
 
 **App name:** RFPScribe
 **Subtitle / short:** Win government contracts & grants
-**Bundle / app id:** com.crimsonbench.rfpscribe
+**Bundle / app id:** com.rfpscribe.app
 **Category:** Business / Productivity
 **Publisher:** Crimson Bench
 

@@ -6,7 +6,7 @@ to the stores** — assets and accounts are the owner's to finalize.
 
 ## Mobile (Capacitor → iOS + Android)
 
-Config: `capacitor.config.json` (appId `com.crimsonbench.rfpscribe`, loads
+Config: `capacitor.config.json` (appId `com.rfpscribe.app`, loads
 `https://www.rfpscribe.com`).
 
 ```bash

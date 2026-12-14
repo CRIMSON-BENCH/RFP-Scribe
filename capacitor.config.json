@@ -7,6 +7,7 @@
     "cleartext": false,
     "androidScheme": "https"
   },
-  "ios": { "contentInset": "always", "appendUserAgent": "RFPScribeiOS" },
-  "android": { "appendUserAgent": "RFPScribeAndroid" }
+  "ios": { "contentInset": "never", "backgroundColor": "#0F1829", "appendUserAgent": "RFPScribeiOS" },
+  "android": { "appendUserAgent": "RFPScribeAndroid" },
+  "plugins": { "StatusBar": { "overlaysWebView": true, "style": "DARK", "backgroundColor": "#00000000" } }
 }

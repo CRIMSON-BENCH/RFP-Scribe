@@ -55,7 +55,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border-light bg-white/90 backdrop-blur-sm dark:border-border-dark dark:bg-navy-dark/90">
+    <header className="app-header sticky top-0 z-50 border-b border-border-light bg-white/90 backdrop-blur-sm dark:border-border-dark dark:bg-navy-dark/90">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
         <Link href="/" className="text-xl font-bold tracking-tight text-navy dark:text-white">
           RFP<span className="text-slate dark:text-slate-light">Scribe</span>

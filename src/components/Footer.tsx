@@ -75,7 +75,7 @@ export default function Footer() {
               </h3>
               <ul className="mt-4 space-y-3">
                 {section.links.map((link) => (
-                  <li key={link.href}>
+                  <li key={link.href} data-commerce={link.href === "/pricing" ? "" : undefined}>
                     <Link href={link.href} className="text-sm text-gray-600 hover:text-navy dark:text-gray-400 dark:hover:text-white">
                       {link.label}
                     </Link>

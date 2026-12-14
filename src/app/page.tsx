@@ -180,6 +180,7 @@ export default function Home() {
                   Start Free — No Card Required
                 </Link>
                 <Link
+                  data-commerce
                   href="/pricing"
                   className="rounded-lg border border-border-light px-8 py-3.5 text-center text-base font-semibold text-navy transition hover:bg-gray-50 dark:border-border-dark dark:text-white dark:hover:bg-navy-light/30"
                 >
@@ -367,7 +368,7 @@ export default function Home() {
       </section>
 
       {/* Pricing */}
-      <section className="bg-warm py-20 dark:bg-navy-dark/50" id="pricing">
+      <section data-commerce className="bg-warm py-20 dark:bg-navy-dark/50" id="pricing">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center">
             <h2 className="font-display text-3xl font-bold text-navy md:text-4xl dark:text-white">

@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cap:sync": "cap sync",
+    "mobile:add": "cap add ios && cap add android"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

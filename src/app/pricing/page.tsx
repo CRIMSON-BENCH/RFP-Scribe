@@ -65,7 +65,15 @@ export default function PricingPage() {
   return (
     <>
       <JsonLd data={faqLd(FAQS)} />
-      <section className="mx-auto max-w-6xl px-6 py-16">
+      <section data-companion-only className="mx-auto max-w-2xl px-6 py-24 text-center">
+        <h1 className="font-display text-3xl font-bold text-navy dark:text-white">Plans &amp; tokens are managed on the web</h1>
+        <p className="mx-auto mt-4 max-w-xl text-gray-600 dark:text-gray-300">
+          RFPScribe is free on iPhone and iPad. To start a plan, buy a token pack, or change your
+          subscription, open <strong className="text-navy dark:text-white">rfpscribe.com</strong> in your
+          browser. Your balance and plan sync automatically &mdash; sign in here to put them to work.
+        </p>
+      </section>
+      <section data-commerce className="mx-auto max-w-6xl px-6 py-16">
         <div className="text-center">
           <h1 className="font-display text-4xl font-bold text-navy dark:text-white">Simple pricing for winning work</h1>
           <p className="mx-auto mt-3 max-w-2xl text-gray-600 dark:text-gray-300">

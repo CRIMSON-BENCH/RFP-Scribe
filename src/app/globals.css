@@ -64,3 +64,38 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
+
+/*
+ * Free-companion (iOS Capacitor shell). The root layout runs a pre-paint inline
+ * script that adds `.ios-companion` to <html> when the WebView User-Agent carries
+ * the iOS marker (capacitor.config.json -> ios.appendUserAgent "RFPScribeiOS").
+ * Under that flag every pricing / purchase / checkout / token-buy surface
+ * (tagged data-commerce) is hidden -- Apple App Store Guideline 3.1.1 -- and the
+ * web-only notice (data-companion-only) is shown instead. Android and normal web
+ * get neither rule, so in-app commerce there is unchanged.
+ */
+[data-companion-only] { display: none; }
+.ios-companion [data-commerce] { display: none !important; }
+.ios-companion [data-companion-only] { display: block; }
+
+/*
+ * Mobile safe-area insets (iOS Capacitor shell, overlay StatusBar model).
+ * capacitor.config.json sets ios.contentInset "never" + StatusBar.overlaysWebView,
+ * and layout.tsx sets viewport-fit=cover, so env(safe-area-inset-*) resolves to the
+ * real notch / Dynamic Island / home-indicator insets. On the web and on
+ * non-notched devices these are 0, so nothing changes there.
+ */
+:root {
+  --sat: env(safe-area-inset-top);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+  --sar: env(safe-area-inset-right);
+}
+/* Sticky top nav sits fully below the status bar / Dynamic Island. */
+header.app-header { padding-top: var(--sat); }
+/* Page body respects the notch in landscape. */
+main { padding-left: var(--sal); padding-right: var(--sar); }
+/* Anything pinned to the bottom clears the home indicator. */
+.fab, [data-floating-bottom] { bottom: calc(1rem + var(--sab)); }
+/* URL-less WebView: dynamic viewport height so content is never clipped. */
+html, body { min-height: 100dvh; }

@@ -19,7 +19,7 @@ export default function ServiceUpsell({
   services,
 }: ServiceUpsellProps) {
   return (
-    <section className="bg-warm py-12 dark:bg-navy-dark/50">
+    <section data-commerce className="bg-warm py-12 dark:bg-navy-dark/50">
       <div className="mx-auto max-w-5xl px-6">
         <h2 className="font-display text-xl font-bold text-navy dark:text-white">{headline}</h2>
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{subheadline}</p>

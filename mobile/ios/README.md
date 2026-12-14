@@ -39,12 +39,14 @@ ASC (store-localized); the **token grant per product** is set in the shared wall
 | `com.rfpscribe.app.sub.pro` | auto-renew | Pro | $79/mo | $79.99/mo | Pro entitlement — unlimited drafting/compliance |
 | `com.rfpscribe.app.sub.team` | auto-renew | Team | $199/mo | $199.99/mo | Team entitlement (5 seats) |
 | `com.rfpscribe.app.sub.agency` | auto-renew | Agency | $399/mo | $399.99/mo | Agency entitlement (multi-client) |
+| `com.rfpscribe.app.sub.match-starter` | auto-renew | Funder Match | $19/mo | $19.99/mo | Funder Match entitlement |
+| `com.rfpscribe.app.sub.match-pro` | auto-renew | Funder Match Pro | $49/mo | $49.99/mo | Funder Match Pro entitlement |
 
 Enterprise is custom / contact-sales (not an IAP product); Free is not a purchase. Funder Match
-($19 / $49 mo) is a separate subscription line — add as
-`com.rfpscribe.app.sub.match-{starter,pro}` only if the owner wants it sold in-app. Apple price
-points are the nearest `.99` tier to the web price; confirm final amounts + the per-sub token
-grants with the owner before creating the ASC products.
+($19 / $49 mo) is sold in-app too (owner-confirmed) as `com.rfpscribe.app.sub.match-{starter,pro}`.
+Apple price points are the nearest `.99` tier to the web price; yearly sub products are skipped for
+now (monthly first). The owner reviews/tweaks the final amounts in App Store Connect before launch,
+and the per-sub monthly token grants are set in the shared wallet config.
 
 ## Server notifications
 

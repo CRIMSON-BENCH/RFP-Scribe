@@ -18,7 +18,7 @@ import type { ReactNode } from "react";
  * Needs the native `CbStoreKit` plugin in the iOS project (see mobile/ios/) and the
  * matching App Store Connect products:
  *   com.rfpscribe.app.tokens.{small,medium,large}
- *   com.rfpscribe.app.sub.{starter,pro,team,agency}
+ *   com.rfpscribe.app.sub.{starter,pro,team,agency,match-starter,match-pro}
  *
  * See side-session-notes iap-mobile-client-handover.md for the full contract.
  */

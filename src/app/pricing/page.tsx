@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { faqLd } from "@/lib/seo";
 import PricingTable, { type PlanView } from "@/components/PricingTable";
 import TokenPacks, { type PackView } from "@/components/TokenPacks";
+import { MobileTokenStoreRfp } from "@/components/MobileTokenStoreRfp";
 import { PLANS, TOKEN_PACKS, BUNDLES, DFY_PACKAGES, MATCH_PLANS, dollars, yearlyPerMonth } from "@/lib/stripe";
 import { RIDER_SHORT, APP_NAME } from "@/lib/app";
 import { acknowledgementText } from "@crimson-bench/core/legal";
@@ -65,14 +66,24 @@ export default function PricingPage() {
   return (
     <>
       <JsonLd data={faqLd(FAQS)} />
-      <section data-companion-only className="mx-auto max-w-2xl px-6 py-24 text-center">
-        <h1 className="font-display text-3xl font-bold text-navy dark:text-white">Plans &amp; tokens are managed on the web</h1>
-        <p className="mx-auto mt-4 max-w-xl text-gray-600 dark:text-gray-300">
-          RFPScribe is free on iPhone and iPad. To start a plan, buy a token pack, or change your
-          subscription, open <strong className="text-navy dark:text-white">rfpscribe.com</strong> in your
-          browser. Your balance and plan sync automatically &mdash; sign in here to put them to work.
-        </p>
-      </section>
+      {/* Capacitor iOS: real StoreKit 2 in-app purchases crediting the shared token
+          wallet (same ledger as Stripe), rendered OUTSIDE the data-commerce web gate.
+          On iOS → buy buttons; on web + Android → the fallback below. The fallback is
+          the web/companion notice, which the free-companion CSS hides on web + Android
+          (the full grid shows instead, unchanged) and shows on iOS only when IAP is
+          unavailable. */}
+      <MobileTokenStoreRfp
+        fallback={
+          <section data-companion-only className="mx-auto max-w-2xl px-6 py-24 text-center">
+            <h1 className="font-display text-3xl font-bold text-navy dark:text-white">Plans &amp; tokens are managed on the web</h1>
+            <p className="mx-auto mt-4 max-w-xl text-gray-600 dark:text-gray-300">
+              RFPScribe is free on iPhone and iPad. To start a plan, buy a token pack, or change your
+              subscription, open <strong className="text-navy dark:text-white">rfpscribe.com</strong> in your
+              browser. Your balance and plan sync automatically &mdash; sign in here to put them to work.
+            </p>
+          </section>
+        }
+      />
       <section data-commerce className="mx-auto max-w-6xl px-6 py-16">
         <div className="text-center">
           <h1 className="font-display text-4xl font-bold text-navy dark:text-white">Simple pricing for winning work</h1>

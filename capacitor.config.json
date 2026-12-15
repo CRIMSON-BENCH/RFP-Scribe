@@ -9,5 +9,9 @@
   },
   "ios": { "contentInset": "never", "backgroundColor": "#0F1829", "appendUserAgent": "RFPScribeiOS" },
   "android": { "appendUserAgent": "RFPScribeAndroid" },
-  "plugins": { "StatusBar": { "overlaysWebView": true, "style": "DARK", "backgroundColor": "#00000000" } }
+  "plugins": {
+    "StatusBar": { "overlaysWebView": true, "style": "DARK", "backgroundColor": "#00000000" },
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#0F1829" },
+    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+  }
 }

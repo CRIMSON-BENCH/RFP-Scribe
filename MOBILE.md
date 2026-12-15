@@ -4,7 +4,7 @@ Thin native wrappers around the live RFPScribe web app. The shells do **not**
 bundle the site — the WebView loads production directly, so shipping web changes
 ships the app. This mirrors the PolySim OS pattern used across the portfolio.
 
-- **appId:** `com.crimsonbench.rfpscribe`
+- **appId:** `com.rfpscribe.app`
 - **Loads:** `https://www.rfpscribe.com` (the app's canonical host; the brand
   domain `rfpscribe.com` redirects there). Config: `capacitor.config.json`.
 - **iOS User-Agent marker:** `RFPScribeiOS` (`ios.appendUserAgent`)

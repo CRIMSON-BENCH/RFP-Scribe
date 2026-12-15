@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import ThemeToggle from "./ThemeToggle";
+import { cbHaptic } from "@crimson-bench/core";
 
 type NavLink = { label: string; href: string };
 
@@ -105,7 +106,7 @@ export default function Header() {
             ))}
             <div className="mt-4 flex flex-col gap-2 border-t border-border-light pt-4 dark:border-border-dark">
               <Link href="/login" className="rounded-lg px-2 py-2 text-sm font-medium text-navy dark:text-gray-300" onClick={() => setOpen(false)}>Sign in</Link>
-              <Link href="/signup" className="rounded-lg bg-navy px-5 py-2.5 text-center text-sm font-semibold text-white dark:bg-slate" onClick={() => setOpen(false)}>Get Started Free</Link>
+              <Link href="/signup" className="rounded-lg bg-navy px-5 py-2.5 text-center text-sm font-semibold text-white dark:bg-slate" onClick={() => { setOpen(false); cbHaptic("light"); }}>Get Started Free</Link>
             </div>
           </div>
         </nav>

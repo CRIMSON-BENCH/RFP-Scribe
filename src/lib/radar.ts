@@ -13,6 +13,7 @@ import { searchOpportunities, type Opportunity } from "./samgov";
 import { searchGrants } from "./grantsgov";
 import { autoSignals, scoreWinProbability, type WinResult } from "./winprob";
 import { getMarketContext } from "./award-data";
+import { matchTemplatesForOpportunity, type TemplateMatch } from "./catalog";
 
 export type Source = "sam" | "grants";
 
@@ -28,6 +29,7 @@ export interface RadarItem extends Opportunity {
   source: Source;
   win: WinResult;
   band?: PriceBand;
+  templates?: TemplateMatch[];
 }
 
 export interface RadarResult {
@@ -97,7 +99,11 @@ export async function searchRadar(params: {
   const tag = (o: Opportunity, source: Source): RadarItem => ({
     ...o,
     source,
-    win: scoreWinProbability(autoSignals(o, profile)),
+    win: scoreWinProbability(autoSignals(o, profile), { inferred: true }),
+    templates: matchTemplatesForOpportunity(
+      { title: o.title, agency: o.agency, naics: o.naics, description: o.description, source },
+      3,
+    ),
   });
 
   const items = [

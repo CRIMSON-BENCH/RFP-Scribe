@@ -1,17 +1,28 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Markdown from "@/components/Markdown";
 import AiDisclaimer from "@/components/AiDisclaimer";
+import { tapFeedback } from "@/lib/haptics";
 
 interface Factor { name: string; weight: number; points: number; note: string }
-interface Win { score: number; band: string; factors: Factor[] }
+interface Confidence { level: "high" | "medium" | "low"; pct: number; note: string }
+interface Lever { name: string; gap: number; action: string }
+interface Win { score: number; band: string; factors: Factor[]; confidence?: Confidence; topLevers?: Lever[] }
 interface Band { lowCents: number; medianCents: number; highCents: number; count: number; source: string }
+interface Template { name: string; href: string; family: string }
 interface Item {
   id: string; title: string; agency: string; type: string; naics: string;
   setAside: string; posted: string; deadline: string; url: string; description?: string;
-  source: "sam" | "grants"; win: Win; band?: Band;
+  source: "sam" | "grants"; win: Win; band?: Band; templates?: Template[];
 }
+
+const CONFIDENCE_STYLE: Record<Confidence["level"], string> = {
+  high: "bg-green-bg text-green",
+  medium: "bg-sky text-slate dark:bg-sky-dark dark:text-slate-light",
+  low: "bg-amber/10 text-amber",
+};
 
 function usd(cents: number): string {
   return `$${Math.round(cents / 100).toLocaleString("en-US")}`;
@@ -98,7 +109,7 @@ export default function RadarClient() {
           <label className="flex items-center gap-2"><input type="checkbox" checked={sam} onChange={(e) => setSam(e.target.checked)} /> SAM.gov (contracts)</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={grants} onChange={(e) => setGrants(e.target.checked)} /> Grants.gov (grants)</label>
         </div>
-        <button type="submit" disabled={loading} className="rounded-lg bg-navy px-5 py-3 font-semibold text-white hover:bg-navy-light disabled:opacity-60 dark:bg-slate dark:hover:bg-slate-light">
+        <button type="submit" onClick={() => tapFeedback()} disabled={loading} className="rounded-lg bg-navy px-5 py-3 font-semibold text-white transition active:scale-[0.98] hover:bg-navy-light disabled:opacity-60 dark:bg-slate dark:hover:bg-slate-light">
           {loading ? "Scanning…" : "Scan the radar (free)"}
         </button>
       </form>
@@ -131,8 +142,42 @@ export default function RadarClient() {
               <div className="shrink-0 text-right">
                 <div className="font-display text-2xl font-bold text-navy dark:text-white">{o.win.score}%</div>
                 <div className="text-[11px] text-gray-400">{o.win.band}</div>
+                {o.win.confidence && (
+                  <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${CONFIDENCE_STYLE[o.win.confidence.level]}`}>
+                    {o.win.confidence.level} confidence · {o.win.confidence.pct}%
+                  </span>
+                )}
               </div>
             </div>
+
+            {o.win.topLevers && o.win.topLevers.length > 0 && (
+              <div className="mt-3 rounded-lg border border-slate/20 bg-sky/40 p-3 text-xs dark:border-slate/30 dark:bg-slate/10">
+                <p className="font-semibold text-slate dark:text-slate-light">What moves the needle most</p>
+                <ul className="mt-1 space-y-1 text-gray-600 dark:text-gray-300">
+                  {o.win.topLevers.map((l) => (
+                    <li key={l.name}>• <strong>{l.name}</strong> (+{l.gap} available) — {l.action}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {o.templates && o.templates.length > 0 && (
+              <div className="mt-3">
+                <p className="text-xs font-semibold text-navy dark:text-gray-200">Start from a matching template</p>
+                <div className="mt-1 flex flex-wrap gap-2">
+                  {o.templates.map((t) => (
+                    <Link
+                      key={t.href}
+                      href={t.href}
+                      onClick={() => tapFeedback()}
+                      className="rounded-full border border-border-light bg-white px-3 py-1 text-[11px] text-slate transition active:scale-95 hover:border-slate hover:bg-warm dark:border-border-dark dark:bg-surface-dark dark:text-slate-light dark:hover:bg-navy-light"
+                    >
+                      {t.name} ↗
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <details className="mt-3">
               <summary className="cursor-pointer text-xs font-medium text-slate dark:text-slate-light">Why this score</summary>
@@ -141,13 +186,14 @@ export default function RadarClient() {
                   <li key={f.name}>• {f.name}: {f.points}/{f.weight} — {f.note}</li>
                 ))}
               </ul>
+              {o.win.confidence && <p className="mt-2 text-[11px] text-gray-400">{o.win.confidence.note}</p>}
             </details>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <button onClick={() => autoDraft(o, "Executive Summary", "draft")} disabled={busy === `${o.id}:draft`} className="rounded-lg bg-slate px-4 py-2 text-xs font-semibold text-white hover:bg-slate-light disabled:opacity-60">
+              <button onClick={() => { tapFeedback(); autoDraft(o, "Executive Summary", "draft"); }} disabled={busy === `${o.id}:draft`} className="rounded-lg bg-slate px-4 py-2 text-xs font-semibold text-white transition active:scale-95 hover:bg-slate-light disabled:opacity-60">
                 {busy === `${o.id}:draft` ? "Drafting…" : "Auto-draft first pass"}
               </button>
-              <button onClick={() => autoDraft(o, "Capability Statement", "cap")} disabled={busy === `${o.id}:cap`} className="rounded-lg border border-border-light px-4 py-2 text-xs font-semibold text-navy hover:bg-warm disabled:opacity-60 dark:border-border-dark dark:text-white dark:hover:bg-navy-light">
+              <button onClick={() => { tapFeedback(); autoDraft(o, "Capability Statement", "cap"); }} disabled={busy === `${o.id}:cap`} className="rounded-lg border border-border-light px-4 py-2 text-xs font-semibold text-navy transition active:scale-95 hover:bg-warm disabled:opacity-60 dark:border-border-dark dark:text-white dark:hover:bg-navy-light">
                 {busy === `${o.id}:cap` ? "Drafting…" : "Capability statement"}
               </button>
             </div>

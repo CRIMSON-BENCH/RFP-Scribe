@@ -25,10 +25,26 @@ export interface WinFactor {
   note: string;
 }
 
+export type ConfidenceLevel = "high" | "medium" | "low";
+
+export interface Confidence {
+  level: ConfidenceLevel;
+  pct: number; // 0..100 — how grounded the score is in confirmed signals
+  note: string;
+}
+
+export interface WinLever {
+  name: string; // the factor to improve
+  gap: number; // points left on the table (weight - points)
+  action: string; // the concrete move that closes it
+}
+
 export interface WinResult {
   score: number; // 0..100
   band: string;
   factors: WinFactor[];
+  confidence: Confidence;
+  topLevers: WinLever[];
 }
 
 export function band(score: number): string {
@@ -38,7 +54,58 @@ export function band(score: number): string {
   return "Unlikely — consider teaming or no-bid";
 }
 
-export function scoreWinProbability(s: WinSignals): WinResult {
+/** The single highest-leverage action for each factor that's short of full points. */
+const LEVER_ACTIONS: Record<string, string> = {
+  "Set-aside / eligibility fit":
+    "Confirm your set-aside/eligibility registration (SAM, SBA certification) — or team with an eligible prime to compete in the right pool.",
+  "Domain / NAICS / program fit":
+    "Lead with the two projects closest to this exact scope and name the matching NAICS/program up front.",
+  "Relevant past performance":
+    "Add one more directly-relevant reference — evaluators score relevance, not contract size.",
+  "Incumbency / relationship":
+    "Request a capability briefing or a prior-award debrief with the program office before the deadline.",
+  "Price position":
+    "Run price-to-win against real award history to place your bid inside the competitive band.",
+  "Capacity to deliver":
+    "Name key personnel and a staffing/transition plan that shows day-one performance.",
+};
+
+function confidenceFrom(s: WinSignals, inferred: boolean): Confidence {
+  let pct = 50;
+  if (s.pricePosition !== "unknown") pct += 25;
+  if (s.pastPerfCount >= 1) pct += 15;
+  if (s.incumbency !== "none") pct += 10;
+  pct = Math.min(100, pct);
+
+  if (inferred) {
+    // Radar scores are read off a free-text profile, not a confirmed intake.
+    pct = Math.min(45, Math.round(pct * 0.6));
+    return {
+      level: "low",
+      pct,
+      note: "Inferred from your free-text profile. Open the Win-Probability studio and confirm set-aside, past performance, price position, and capacity for a calibrated score.",
+    };
+  }
+
+  const gaps: string[] = [];
+  if (s.pricePosition === "unknown") gaps.push("your price position");
+  if (s.pastPerfCount < 1) gaps.push("relevant past performance");
+  const level: ConfidenceLevel = pct >= 75 ? "high" : pct >= 50 ? "medium" : "low";
+  const note = gaps.length
+    ? `Grounded on what you provided — add ${gaps.join(" and ")} to raise confidence.`
+    : "Grounded on a complete profile — set-aside, domain, past performance, incumbency, price, and capacity all provided.";
+  return { level, pct, note };
+}
+
+function topLeversFrom(factors: WinFactor[]): WinLever[] {
+  return factors
+    .map((f) => ({ name: f.name, gap: f.weight - f.points, action: LEVER_ACTIONS[f.name] ?? "" }))
+    .filter((l) => l.gap >= 3 && l.action)
+    .sort((a, b) => b.gap - a.gap)
+    .slice(0, 2);
+}
+
+export function scoreWinProbability(s: WinSignals, opts?: { inferred?: boolean }): WinResult {
   const factors: WinFactor[] = [];
 
   factors.push({
@@ -105,7 +172,13 @@ export function scoreWinProbability(s: WinSignals): WinResult {
   });
 
   const score = Math.round(factors.reduce((a, f) => a + f.points, 0));
-  return { score, band: band(score), factors };
+  return {
+    score,
+    band: band(score),
+    factors,
+    confidence: confidenceFrom(s, Boolean(opts?.inferred)),
+    topLevers: topLeversFrom(factors),
+  };
 }
 
 export interface Ptw {
@@ -163,13 +236,19 @@ export function winMarkdown(result: WinResult, ptw: Ptw | null): string {
   const ptwBlock = ptw
     ? `\n\n**Price-to-win band:** ${dollars(ptw.low)} – ${dollars(ptw.high)} (midpoint ${dollars(ptw.mid)}).\n${ptw.note}`
     : "";
+  const confBlock = `\n\n**Confidence: ${result.confidence.level} (${result.confidence.pct}%).** ${result.confidence.note}`;
+  const leverBlock = result.topLevers.length
+    ? `\n\n**What moves the needle most:**\n${result.topLevers
+        .map((l) => `- **${l.name}** (+${l.gap} available) — ${l.action}`)
+        .join("\n")}`
+    : "";
   return `## Win probability: ${result.score}% — ${result.band}
 
 How we got there — every factor, shown:
 
 | Factor | Score | Why |
 | --- | --- | --- |
-${rows}${ptwBlock}
+${rows}${confBlock}${leverBlock}${ptwBlock}
 
 _This transparent model is free. The AI pass adds reasoned narrative, award-history context, and a sharper price-to-win._`;
 }

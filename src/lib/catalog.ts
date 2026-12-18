@@ -127,6 +127,69 @@ export function searchCatalogItems(q: string, limit = 40): CatalogItem[] {
   return scored.slice(0, limit).map((s) => s.it);
 }
 
+export interface TemplateMatch {
+  name: string;
+  href: string;
+  family: string;
+  agencyName: string;
+  proposalTypeName: string;
+}
+
+/**
+ * Deterministic opportunity → template match (flagship catalog loop). Given a
+ * live SAM.gov/Grants.gov opportunity, score the catalog by NAICS, awarding
+ * agency, and scope keywords so a bidder goes match → win-odds → matching
+ * template → tailored draft in one view. Real catalog data only — returns
+ * nothing (never a guess) when no item clears the relevance bar.
+ */
+export function matchTemplatesForOpportunity(
+  opp: { title: string; agency?: string; naics?: string; description?: string; source?: "sam" | "grants" },
+  limit = 3,
+): TemplateMatch[] {
+  const naicsDigits = (opp.naics || "").replace(/[^0-9]/g, "");
+  const agency = (opp.agency || "").trim().toLowerCase();
+  const text = `${opp.title} ${opp.description ?? ""}`.toLowerCase();
+  const terms = Array.from(new Set(text.split(/[^a-z0-9]+/).filter((w) => w.length > 4))).slice(0, 12);
+  const grantsFirst = opp.source === "grants";
+
+  const scored: { it: CatalogItem; score: number }[] = [];
+  for (const it of items) {
+    let score = 0;
+    const itNaics = (it.naics || "").replace(/[^0-9]/g, "");
+    if (naicsDigits && itNaics) {
+      if (itNaics === naicsDigits) score += 6;
+      else if (itNaics.slice(0, 4) === naicsDigits.slice(0, 4)) score += 3;
+      else if (itNaics.slice(0, 2) === naicsDigits.slice(0, 2)) score += 1;
+    }
+    const itAgency = (it.agencyName || "").toLowerCase();
+    if (agency && itAgency && (itAgency.includes(agency) || agency.includes(itAgency))) score += 4;
+    const hay = `${it.name} ${it.naicsName} ${it.proposalTypeName} ${it.keywords}`.toLowerCase();
+    for (const t of terms) if (hay.includes(t)) score += 1;
+    if (grantsFirst && (it.family.includes("grant") || it.grantProgram)) score += 2;
+    if (score >= 3) scored.push({ it, score });
+  }
+  scored.sort((a, b) => b.score - a.score);
+
+  // De-duplicate by display name so the bidder sees distinct templates, not the
+  // same title three times.
+  const out: TemplateMatch[] = [];
+  const seen = new Set<string>();
+  for (const s of scored) {
+    const key = s.it.name.trim().toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      name: s.it.name,
+      href: `/catalog/${s.it.family}/${s.it.seoSlug}`,
+      family: s.it.family,
+      agencyName: s.it.agencyName,
+      proposalTypeName: s.it.proposalTypeName,
+    });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
 /** Params for generateStaticParams — only the committed slice is prerendered. */
 export function committedItemParams(): { family: string; item: string }[] {
   return items.map((it) => ({ family: it.family, item: it.seoSlug }));

@@ -268,6 +268,54 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Win Intelligence — flagship */}
+      <section className="bg-white py-20 dark:bg-navy-dark">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="rounded-2xl border border-border-light bg-gradient-to-br from-sky/60 to-warm p-8 md:p-12 dark:border-border-dark dark:from-slate/15 dark:to-navy-dark">
+            <div className="grid items-center gap-8 md:grid-cols-2">
+              <div>
+                <span className="inline-block rounded-full bg-navy px-3 py-1 text-xs font-semibold text-white dark:bg-slate">Win Intelligence</span>
+                <h2 className="mt-4 font-display text-3xl font-bold text-navy md:text-4xl dark:text-white">
+                  Know your odds before you spend a day writing
+                </h2>
+                <p className="mt-4 text-gray-600 dark:text-gray-300">
+                  Scan SAM.gov contracts and Grants.gov grants in one radar. Every match gets a
+                  transparent win-probability score — every factor shown — with a calibrated
+                  confidence rating, the single move that most raises your odds, the real
+                  award-history price band, and a matching proposal template to start from.
+                  The scan and the score are free.
+                </p>
+                <Link
+                  href="/radar"
+                  className="mt-6 inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3 font-semibold text-white transition active:scale-[0.98] hover:bg-navy-light dark:bg-slate dark:hover:bg-slate-light"
+                >
+                  Scan the radar — free →
+                </Link>
+              </div>
+              <div className="rounded-xl border border-border-light bg-white p-5 shadow-sm dark:border-border-dark dark:bg-surface-dark">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-navy dark:text-white">Cybersecurity support services</p>
+                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Dept. of Homeland Security · NAICS 541512 · SDVOSB set-aside</p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div className="font-display text-2xl font-bold text-navy dark:text-white">74%</div>
+                    <span className="mt-1 inline-block rounded-full bg-green-bg px-2 py-0.5 text-[10px] font-semibold text-green">high confidence · 90%</span>
+                  </div>
+                </div>
+                <div className="mt-3 rounded-lg border border-slate/20 bg-sky/40 p-3 text-xs dark:border-slate/30 dark:bg-slate/10">
+                  <p className="font-semibold text-slate dark:text-slate-light">What moves the needle most</p>
+                  <p className="mt-1 text-gray-600 dark:text-gray-300">• <strong>Relevant past performance</strong> — add one more directly-relevant reference.</p>
+                </div>
+                <p className="mt-3 text-xs text-slate dark:text-slate-light">
+                  Award band (USASpending): <strong>$480K–$2.1M</strong> · median $1.1M · 25 comparable awards
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* How it works */}
       <section className="bg-white py-20 dark:bg-navy-dark" id="how-it-works">
         <div className="mx-auto max-w-7xl px-6">
